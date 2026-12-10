@@ -117,25 +117,29 @@ export default function Home() {
       <div className="mx-auto max-w-5xl px-4">
         <div className="grid gap-x-12 md:grid-cols-2">
           <Section title="Longest queues">
-            <p className="text-sm text-ink-2">Months of cases waiting, {quarterEnd(national.asOf)}</p>
-            <Ledger
-              rows={byBacklog.slice(0, 6).map((c) => ({
-                href: `/courts/${c.slug}`,
-                name: c.name,
-                value: c.caseload.backlogMonths!.toFixed(1),
-                unit: "months",
-              }))}
-            />
+            <div className="rounded-lg border border-rule bg-surface px-5 pb-1.5 pt-4 shadow-soft">
+              <p className="text-sm text-ink-2">Months of cases waiting, {quarterEnd(national.asOf)}</p>
+              <Ledger
+                rows={byBacklog.slice(0, 6).map((c) => ({
+                  href: `/courts/${c.slug}`,
+                  name: shortName(c.name),
+                  value: c.caseload.backlogMonths!.toFixed(1),
+                  unit: "months",
+                }))}
+              />
+            </div>
           </Section>
           <Section title="Trials not going ahead">
-            <p className="text-sm text-ink-2">Share of listed trials that couldn’t start, {national.trials.period}</p>
-            <Ledger
-              rows={byIneffective.slice(0, 6).map((c) => ({
-                href: `/courts/${c.slug}`,
-                name: c.name,
-                value: fmtPct(c.trials.ineffectiveRate),
-              }))}
-            />
+            <div className="rounded-lg border border-rule bg-surface px-5 pb-1.5 pt-4 shadow-soft">
+              <p className="text-sm text-ink-2">Share of listed trials that couldn’t start, {national.trials.period}</p>
+              <Ledger
+                rows={byIneffective.slice(0, 6).map((c) => ({
+                  href: `/courts/${c.slug}`,
+                  name: shortName(c.name),
+                  value: fmtPct(c.trials.ineffectiveRate),
+                }))}
+              />
+            </div>
           </Section>
         </div>
         <p className="mt-6">
@@ -143,49 +147,69 @@ export default function Home() {
             Compare all {courts.length} Crown Courts
           </Link>
         </p>
+      </div>
 
-        <Section title="What sentences do people get?">
-          <p className="max-w-2xl text-ink-2">
-            Every person sentenced in England and Wales, {sentencing.latestLabel}: who went to prison, for how long, and
-            how much the fines were.
-          </p>
-          <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {POPULAR.map((slug) => getOffence(slug))
-              .filter((o) => o != null)
-              .map((o) => {
-                const r = o.latest.custodyRate ?? 0;
-                return (
-                  <li key={o.slug} className="border-t-2 border-ink pt-3">
-                    <Link href={`/sentencing/${o.slug}`} className="group block">
-                      <span className="font-serif text-xl font-semibold group-hover:underline group-hover:decoration-ribbon group-hover:underline-offset-4">
-                        {o.name}
-                      </span>
-                      <span className="mt-1 flex items-baseline gap-2">
-                        <span className="font-serif text-3xl font-medium tabular">
-                          {fmtPct(r, r > 0 && r < 0.01 ? 1 : 0)}
+      <div className="mt-16 border-y border-rule bg-paper-2 pb-14 dark:bg-[#111216]">
+        <div className="mx-auto max-w-5xl px-4">
+          <Section title="What sentences do people get?">
+            <p className="max-w-2xl text-ink-2">
+              Every person sentenced in England and Wales, {sentencing.latestLabel}: who went to prison, for how long,
+              and how much the fines were.
+            </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {POPULAR.map((slug) => getOffence(slug))
+                .filter((o) => o != null)
+                .map((o) => {
+                  const r = o.latest.custodyRate ?? 0;
+                  return (
+                    <li
+                      key={o.slug}
+                      className="rounded-lg border border-rule bg-surface shadow-soft transition-shadow hover:shadow-md"
+                    >
+                      <Link href={`/sentencing/${o.slug}`} className="group block h-full p-4">
+                        <span className="font-serif text-xl font-semibold group-hover:underline group-hover:decoration-ribbon group-hover:underline-offset-4">
+                          {o.name}
                         </span>
-                        <span className="text-sm text-ink-2">sent straight to prison</span>
-                      </span>
-                      <span className="mt-1 block text-sm text-ink-3 tabular">
-                        {fmtInt(o.latest.sentenced)} people sentenced
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-          </ul>
-          <p className="mt-6">
-            <Link href="/sentencing" className="link">
-              All {getOffences().length} offences
-            </Link>
-          </p>
-        </Section>
+                        <span className="mt-1 flex items-baseline gap-2">
+                          <span className="font-serif text-3xl font-medium tabular">
+                            {fmtPct(r, r > 0 && r < 0.01 ? 1 : 0)}
+                          </span>
+                          <span className="text-sm text-ink-2">sent straight to prison</span>
+                        </span>
+                        <span aria-hidden className="mt-3 block h-1.5 overflow-hidden rounded-full bg-rule/70">
+                          <span
+                            className="block h-full rounded-full bg-ribbon"
+                            style={{ width: `${Math.max(r * 100, 1)}%` }}
+                          />
+                        </span>
+                        <span className="mt-2 block text-sm text-ink-3 tabular">
+                          {fmtInt(o.latest.sentenced)} people sentenced
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+            </ul>
+            <p className="mt-6">
+              <Link href="/sentencing" className="link">
+                All {getOffences().length} offences
+              </Link>
+            </p>
+          </Section>
+        </div>
+      </div>
 
+      <div className="mx-auto max-w-5xl px-4">
         <Section title="Find your court">
           <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {REGIONS.map((region) => (
               <div key={region}>
-                <h3 className="eyebrow border-b border-rule pb-2">{region}</h3>
+                <h3 className="eyebrow flex items-baseline justify-between border-b-2 border-ink pb-2">
+                  {region}
+                  <span className="font-serif text-sm normal-case italic tracking-normal text-ink-3">
+                    {courts.filter((c) => c.region === region).length}
+                  </span>
+                </h3>
                 <ul className="mt-2 space-y-1.5 text-[0.95rem]">
                   {courts
                     .filter((c) => c.region === region)
