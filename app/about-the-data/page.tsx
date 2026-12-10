@@ -19,8 +19,8 @@ export default function AboutTheData() {
           About the data
         </h1>
         <p className="mt-4 border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">
-          Everything on Court Check comes from official statistics. Here is where each figure comes from, what it means
-          and where it falls short.
+          Every figure on Court Check comes from official statistics. This page lists the sources, defines each measure
+          and sets out its limits.
         </p>
 
         <Section id="sources" title="Sources">

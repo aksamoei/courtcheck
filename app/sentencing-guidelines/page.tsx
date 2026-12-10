@@ -8,7 +8,7 @@ import { GROUPS, getOffences, sentencing } from "@/lib/sentencing";
 export const metadata: Metadata = {
   title: "Sentencing guidelines for magistrates’ and Crown Courts",
   description:
-    "Sentencing guideline ranges for ABH, drink driving, theft and 30+ offences, magistrates’ fine bands and guilty plea discounts, with what courts actually gave.",
+    "Sentencing guideline ranges for ABH, drink driving, theft and 30+ offences, magistrates’ fine bands and guilty plea discounts, with the sentences courts gave.",
   alternates: { canonical: "/sentencing-guidelines" },
 };
 
@@ -118,9 +118,9 @@ export default function SentencingGuidelinesPage() {
           Sentencing guidelines: how courts decide a sentence
         </h1>
         <p className="mt-3 max-w-3xl text-lg text-ink-2">
-          Magistrates and judges in England and Wales must follow the Sentencing Council’s guidelines. Here is how they
-          work, the guideline range for {offences.filter((o) => getGuideline(o.slug)).length} common offences, and what
-          courts actually gave from {sentencing.latestLabel}.
+          Magistrates and judges in England and Wales must follow the Sentencing Council’s guidelines. This page sets
+          out the steps a court follows, the guideline range for {offences.filter((o) => getGuideline(o.slug)).length}{" "}
+          common offences and the sentences courts gave from {sentencing.latestLabel}.
         </p>
       </header>
 
@@ -141,8 +141,8 @@ export default function SentencingGuidelinesPage() {
       <Section id="offences" title="Guideline ranges by offence">
         <p className="mb-4 max-w-3xl text-ink-2">
           The maximum is set by law. The guideline range covers almost all cases of a single offence, before any guilty
-          plea reduction. The last column is the share of people actually sent straight to prison, which is lower than
-          the ranges suggest because most cases fall in the lower categories and most people plead guilty.
+          plea reduction. The last column is the share of people sent straight to prison, which is lower than the ranges
+          suggest because most cases fall in the lower categories and most people plead guilty.
         </p>
         {GROUPS.map((grp) => {
           const list = offences.filter((o) => o.group === grp && getGuideline(o.slug));

@@ -104,7 +104,7 @@ function faqs(o: Offence, g?: Guideline) {
         ? `No one sentenced for ${name} in this period received immediate custody.`
         : `${share(custody)} of people sentenced for ${name} received immediate custody${
             custody >= MIN_PART && l.avgCustodyMonths != null
-              ? `, with an average sentence of ${fmtTerm(l.avgCustodyMonths)}. That is the length the court gave, not the time actually spent in prison, which is usually shorter because of release on licence`
+              ? `, with an average sentence of ${fmtTerm(l.avgCustodyMonths)}. That is the length the court gave, not the time spent in prison, which is usually shorter because of release on licence`
               : ""
           }.${
             custody >= MIN_PART && l.avgCustodyMonths == null

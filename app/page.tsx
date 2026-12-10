@@ -92,7 +92,7 @@ export default function Home() {
               {/* the ribbon */}
               <div aria-hidden className="absolute -right-10 top-5 w-40 rotate-45 bg-ribbon py-1" />
               <div className="border-b-2 border-ink px-5 py-3">
-                <p className="eyebrow">The docket</p>
+                <p className="eyebrow">Latest figures</p>
                 <p className="font-serif text-lg">England and Wales, {quarterEnd(national.asOf)}</p>
               </div>
               <dl className="divide-y divide-rule px-5">
