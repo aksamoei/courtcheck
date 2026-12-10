@@ -5,6 +5,8 @@ import { ColumnChart, LineChart } from "@/components/charts";
 import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile } from "@/components/ui";
 import { SITE, fmtInt, fmtPct, jsonLd } from "@/lib/format";
 import { getOpenCourts, shortName } from "@/lib/courts";
+import { GuidelineSection } from "@/components/guideline";
+import { explainMaximum, getGuideline, type Guideline } from "@/lib/guidelines";
 import { fmtGbp, fmtTerm, getOffence, getOffences, pfaForLcjb, sentencing, type Offence } from "@/lib/sentencing";
 
 const MIN_PART = 20; // fewer cases than this in a sub-group: don’t break it down
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/sentencing/[offen
   if (!o) return {};
   const { custody } = counts(o);
   const l = o.latest;
-  const title = `${o.name}: sentences and prison rates`;
+  const title = getGuideline(o.slug) ? `${o.name}: sentencing guidelines` : `${o.name}: sentences and prison rates`;
   const bits = [`${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} (${sentencing.latestLabel}).`];
   if (l.custodyRate != null)
     bits.push(`${fmtPct(l.custodyRate, l.custodyRate < 0.01 ? 1 : 0)} went straight to prison`);
@@ -79,7 +81,7 @@ function headline(o: Offence): string {
   return parts.join(" ");
 }
 
-function faqs(o: Offence) {
+function faqs(o: Offence, g?: Guideline) {
   const l = o.latest;
   const { by, top, custody, fines } = counts(o);
   const name = lower(o.name);
@@ -130,6 +132,15 @@ function faqs(o: Offence) {
       a: `Yes, though some of the difference reflects the mix of cases. Among police force areas with at least ${sentencing.minArea} people sentenced, the share sent to prison ranged from ${fmtPct(lo.custodyRate)} in ${lo.name} to ${fmtPct(hi.custodyRate)} in ${hi.name}.`,
     });
   }
+  if (g)
+    list.push({
+      q: `What is the maximum sentence for ${name}?`,
+      a: `The maximum sentence for ${name} is ${lower(explainMaximum(g.maximum))}.${
+        g.source === "Sentencing Council"
+          ? ` The Sentencing Council guideline sets a range of ${lower(g.offenceRange)} for a single offence, before any reduction for a guilty plea.`
+          : ` ${g.note ?? ""}`
+      }`,
+    });
   list.push({
     q: `How do courts decide the sentence for ${name}?`,
     a: `Courts in England and Wales must follow the Sentencing Council’s guidelines. These set out how to assess the harm caused and how blameworthy the offender was, then adjust for factors such as previous convictions and an early guilty plea. These figures show what happened across all cases, not what will happen in any one case. If you are facing a charge, get advice from a solicitor.`,
@@ -147,7 +158,8 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
 
   const l = o.latest;
   const { by, custody, fines } = counts(o);
-  const qa = faqs(o);
+  const g = getGuideline(o.slug);
+  const qa = faqs(o, g);
   const showCustody = custody >= MIN_PART;
   const lifeCount = l.custodyLengths.find((b) => b.label === "Life")?.count ?? 0;
   const mostlyLife = lifeCount > 0 && lifeCount >= l.custodyLengths.reduce((s, b) => s + b.count, 0) / 2;
@@ -292,6 +304,35 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
             of bans where recorded:
           </p>
           <BarList items={l.banLengths} total={l.banLengths.reduce((s, b) => s + b.count, 0)} />
+        </Section>
+      )}
+
+      {g && (
+        <Section
+          id="guideline"
+          title={g.source === "Sentencing Council" ? "What the sentencing guideline says" : "What the law says"}
+        >
+          <GuidelineSection
+            g={g}
+            name={lower(o.name)}
+            inPractice={
+              <>
+                In practice, from {sentencing.latestLabel},{" "}
+                {custody > 0 ? (
+                  <>
+                    {pctShort(l.custodyRate)} of people sentenced were sent straight to prison
+                    {showCustody && l.avgCustodyMonths != null
+                      ? `, for an average of ${fmtTerm(l.avgCustodyMonths)}`
+                      : ""}
+                    {by.suspended ? `, and ${pctShort(by.suspended / l.sentenced)} got a suspended sentence` : ""}.
+                  </>
+                ) : (
+                  <>no one sentenced received immediate prison.</>
+                )}
+                {showFines && l.avgFine != null ? ` The average fine was ${fmtGbp(l.avgFine)}.` : ""}
+              </>
+            }
+          />
         </Section>
       )}
 

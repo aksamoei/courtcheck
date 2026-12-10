@@ -38,7 +38,11 @@ export default function SentencingIndex() {
       <p className="mt-3 max-w-3xl text-lg text-ink-2">
         Official figures for every person sentenced in England and Wales, offence by offence: how many went to prison,
         for how long, how much they were fined and, for driving offences, how many were banned. From{" "}
-        {sentencing.latestLabel}.
+        {sentencing.latestLabel}. To see the ranges courts work within, read our guide to{" "}
+        <Link href="/sentencing-guidelines" className="link">
+          sentencing guidelines
+        </Link>
+        .
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">

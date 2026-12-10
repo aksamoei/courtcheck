@@ -43,6 +43,14 @@ export default function AboutTheData() {
               force area and outcome. We exclude companies and public bodies.
             </li>
             <li>
+              <strong>Sentencing guidelines:</strong>{" "}
+              <a className="link" href="https://www.sentencingcouncil.org.uk/">
+                Sentencing Council for England and Wales
+              </a>
+              . We summarise the maximum sentence, guideline range and starting points for each offence, and link to the
+              full guideline. The murder entry summarises Schedule 21 of the Sentencing Code.
+            </li>
+            <li>
               <strong>Addresses, phone numbers, opening times and facilities:</strong>{" "}
               <a className="link" href="https://www.find-court-tribunal.service.gov.uk/">
                 GOV.UK Find a court or tribunal

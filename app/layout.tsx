@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 const NAV: NavItem[] = [
   { href: "/crown-courts", label: "Crown Courts", short: "Crown", match: ["/crown-courts", "/courts"] },
   { href: "/magistrates-courts", label: "Magistrates", match: ["/magistrates-courts", "/courts/*-magistrates-court"] },
-  { href: "/sentencing", label: "Sentencing", match: ["/sentencing"] },
+  { href: "/sentencing", label: "Sentencing", match: ["/sentencing", "/sentencing-guidelines"] },
   { href: "/about-the-data", label: "About the data", short: "About", match: ["/about-the-data"] },
 ];
 
@@ -81,13 +81,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/sentencing-guidelines" className="link">
+                    Sentencing guidelines
+                  </Link>
+                </li>
               </ul>
             </div>
             <div className="space-y-3">
               <p>
                 Court statistics: Ministry of Justice, Criminal court statistics quarterly. Sentencing: Ministry of
-                Justice, Criminal Justice System statistics. Court details: GOV.UK Find a court or tribunal. All used
-                under the{" "}
+                Justice, Criminal Justice System statistics. Court details: GOV.UK Find a court or tribunal. Guideline
+                ranges: Sentencing Council. All used under the{" "}
                 <a className="link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">
                   Open Government Licence v3.0
                 </a>
