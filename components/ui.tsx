@@ -142,7 +142,7 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
 
 function sharePct(r: number): string {
   if (r > 0 && r < 0.001) return "<0.1%";
-  return `${(r * 100).toFixed(r > 0 && r < 0.01 ? 1 : 0)}%`;
+  return `${(r * 100).toFixed(r > 0 && r < 0.0095 ? 1 : 0)}%`;
 }
 
 /** Horizontal bars for parts of one whole: label, bar, count and share. */

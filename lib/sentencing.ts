@@ -66,3 +66,30 @@ export function fmtTerm(months: number | null | undefined): string {
 }
 
 export const fmtGbp = (n: number | null | undefined) => (n == null ? "–" : `£${Math.round(n).toLocaleString("en-GB")}`);
+
+/** Police force area (as named in the sentencing data) for a Crown Court's local criminal justice board area. */
+export function pfaForLcjb(lcjb: string): string | null {
+  const name = lcjb.replace(/ LCJB$/, "");
+  if (/London$/.test(name)) return "Metropolitan";
+  if (name === "Hampshire and Isle of Wight") return "Hampshire";
+  return data.offences[0]?.areas.some((a) => a.name === name) ? name : null;
+}
+
+/** Friendly label for a police force area. */
+export function pfaLabel(pfa: string): string {
+  return pfa === "Metropolitan" ? "London (Metropolitan Police area)" : `the ${pfa} police force area`;
+}
+
+/** Offences most often dealt with at the Crown Court, shown on court pages. */
+export const CROWN_COURT_OFFENCES = [
+  "actual-bodily-harm",
+  "gbh-without-intent",
+  "gbh-with-intent",
+  "burglary-of-a-home",
+  "robbery",
+  "supplying-class-a-drugs",
+  "possession-of-a-knife",
+  "coercive-control",
+  "dangerous-driving",
+  "fraud-by-false-representation",
+];

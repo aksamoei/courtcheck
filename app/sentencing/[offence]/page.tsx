@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
 import { BarList, Breadcrumbs, DataTable, Section, StatTile } from "@/components/ui";
 import { SITE, fmtInt, fmtPct, jsonLd } from "@/lib/format";
-import { fmtGbp, fmtTerm, getOffence, getOffences, sentencing, type Offence } from "@/lib/sentencing";
+import { getCourts } from "@/lib/courts";
+import { fmtGbp, fmtTerm, getOffence, getOffences, pfaForLcjb, sentencing, type Offence } from "@/lib/sentencing";
 
 const MIN_PART = 20; // fewer cases than this in a sub-group: don't break it down
 
@@ -145,6 +146,11 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
   const trendFine = o.trend.filter((t) => t.avgFine != null);
   const first = o.trend[0];
   const areas = [...o.areas].sort((a, b) => b.sentenced - a.sentenced);
+  const courtsByArea = new Map<string, { slug: string; name: string }[]>();
+  for (const c of getCourts()) {
+    const p = pfaForLcjb(c.lcjb);
+    if (p) courtsByArea.set(p, [...(courtsByArea.get(p) ?? []), { slug: c.slug, name: c.name.replace(/ Crown Court$/, "") }]);
+  }
   const related = getOffences().filter((x) => x.group === o.group && x.slug !== o.slug);
   const url = `${SITE.url}/sentencing/${o.slug}`;
   const pctShort = (r: number | null) => fmtPct(r, r != null && r > 0 && r < 0.01 ? 1 : 0);
@@ -369,7 +375,22 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
               </tr>
               {areas.map((a) => (
                 <tr key={a.name}>
-                  <td className="border-b border-rule px-3 py-2">{a.name}</td>
+                  <td className="border-b border-rule px-3 py-2">
+                    {a.name}
+                    {courtsByArea.has(a.name) && (
+                      <div className="mt-0.5 text-xs text-ink-3">
+                        Crown Court{courtsByArea.get(a.name)!.length > 1 ? "s" : ""}:{" "}
+                        {courtsByArea.get(a.name)!.map((c, i) => (
+                          <span key={c.slug}>
+                            {i > 0 && ", "}
+                            <Link href={`/courts/${c.slug}`} className="hover:text-ink hover:underline">
+                              {c.name}
+                            </Link>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </td>
                   <td className="border-b border-rule px-3 py-2 text-right">{fmtInt(a.sentenced)}</td>
                   <td className="border-b border-rule px-3 py-2 text-right">{pctShort(a.custodyRate)}</td>
                   {showCustody && l.avgCustodyMonths != null && (

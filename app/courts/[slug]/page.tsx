@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
 import { Breadcrumbs, DataTable, Section, StatTile, TrialOutcomeBar } from "@/components/ui";
 import { dataset, getCourt, getCourts, national, nearbyCourts, type Court } from "@/lib/courts";
+import { CROWN_COURT_OFFENCES, fmtTerm, getOffence, pfaForLcjb, pfaLabel, sentencing } from "@/lib/sentencing";
 import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
 
 export function generateStaticParams() {
@@ -108,6 +109,25 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
   const openChange = cl.openYearAgo ? (cl.open - cl.openYearAgo) / cl.openYearAgo : null;
   const nearby = nearbyCourts(c);
   const qa = faqs(c);
+  const pfa = pfaForLcjb(c.lcjb);
+  const pct = (r: number | null | undefined) => fmtPct(r, r != null && r > 0 && r < 0.01 ? 1 : 0);
+  // Same unit for both figures in a row, so they compare at a glance.
+  const termPair = (here: number | null, ew: number | null) => {
+    if (here == null || ew == null) return fmtTerm(here);
+    const years = Math.max(here, ew) >= 24;
+    const f = (m: number) => (years ? `${(m / 12).toFixed(1)} years` : `${m.toFixed(1)} months`);
+    return (
+      <>
+        {f(here)} <span className="text-ink-3">({f(ew)})</span>
+      </>
+    );
+  };
+  const sentRows = pfa
+    ? CROWN_COURT_OFFENCES.map((slug) => getOffence(slug))
+        .filter((o) => o != null)
+        .map((o) => ({ o, a: o.areas.find((x) => x.name === pfa) }))
+        .filter((r) => r.a && r.a.custodyRate != null)
+    : [];
   const enquiries = c.phones.find((p) => /enquir/i.test(p.label)) ?? c.phones[0];
   const govuk = c.govukSlug ? `https://www.find-court-tribunal.service.gov.uk/courts/${c.govukSlug}` : null;
   const mapUrl =
@@ -364,6 +384,54 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
           </p>
         )}
       </Section>
+
+      {pfa && sentRows.length > 0 && (
+        <Section id="sentencing" title="Sentences in this area">
+          <p className="max-w-3xl text-ink-2">
+            Sentencing figures are published by police force area, not by court. {c.name} is in {pfaLabel(pfa)}. These are
+            sentences for common Crown Court offences there from {sentencing.latestLabel}, from all courts in the area
+            (including magistrates&apos; courts), compared with England and Wales.
+          </p>
+          <div className="mt-4 overflow-x-auto rounded-lg border border-rule bg-surface">
+            <table className="w-full min-w-[38rem] border-collapse text-sm tabular">
+              <thead>
+                <tr className="text-left text-ink-2">
+                  <th className="border-b border-rule px-3 py-2 font-medium">Offence</th>
+                  <th className="border-b border-rule px-3 py-2 text-right font-medium">Sentenced here</th>
+                  <th className="border-b border-rule px-3 py-2 text-right font-medium">Sent to prison (E&amp;W)</th>
+                  <th className="border-b border-rule px-3 py-2 text-right font-medium">Average prison sentence (E&amp;W)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sentRows.map(({ o, a }) => (
+                  <tr key={o.slug}>
+                    <td className="border-b border-rule px-3 py-2">
+                      <Link href={`/sentencing/${o.slug}#areas`} className="link">
+                        {o.name}
+                      </Link>
+                    </td>
+                    <td className="border-b border-rule px-3 py-2 text-right">{fmtInt(a!.sentenced)}</td>
+                    <td className="border-b border-rule px-3 py-2 text-right">
+                      {pct(a!.custodyRate)} <span className="text-ink-3">({pct(o.latest.custodyRate)})</span>
+                    </td>
+                    <td className="border-b border-rule px-3 py-2 text-right">
+                      {termPair(a!.avgCustodyMonths, o.latest.avgCustodyMonths)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-ink-3">
+            Differences partly reflect the mix of cases, not just how strict local courts are. Offences with fewer than{" "}
+            {sentencing.minArea} people sentenced in the area are left out.{" "}
+            <Link href="/sentencing" className="link">
+              All offences
+            </Link>
+            .
+          </p>
+        </Section>
+      )}
 
       <Section id="faq" title="Common questions">
         <div className="max-w-3xl space-y-5">
