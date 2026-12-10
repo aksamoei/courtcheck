@@ -50,7 +50,12 @@ export function Links({ items, current = () => false }: { items: NavItem[]; curr
             ) : (
               n.label
             )}
-            {on && <span aria-hidden className="absolute inset-x-0 -bottom-[3px] h-[2px] bg-ribbon" />}
+            {/* Always rendered, toggled by class: the static 404 page is prerendered for a path
+                that matches no link, so an element that came and went would break hydration there. */}
+            <span
+              aria-hidden
+              className={`absolute inset-x-0 -bottom-[3px] h-[2px] origin-left bg-ribbon transition-transform ${on ? "scale-x-100" : "scale-x-0"}`}
+            />
           </Link>
         );
       })}

@@ -23,7 +23,7 @@ export default function AboutTheData() {
           and where it falls short.
         </p>
 
-        <Section title="Sources">
+        <Section id="sources" title="Sources">
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <strong>Caseload and trials:</strong>{" "}
