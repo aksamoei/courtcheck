@@ -65,8 +65,7 @@ export default function Home() {
               How long will your case <em className="font-normal text-ribbon-ink">really</em> take?
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-2">
-              Backlogs, trial delays and sentences for every Crown Court, from the official statistics, in plain
-              English.
+              Backlogs, trial delays and sentences for every Crown Court, from the official statistics.
             </p>
             <div className="mt-8 max-w-xl">
               <Search items={items} placeholder="Court, town or offence" />

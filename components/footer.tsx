@@ -48,7 +48,7 @@ export function SiteFooter() {
               <Logo />
             </Link>
             <p className="mt-4 max-w-xs font-serif text-lg leading-snug">
-              Official court statistics for England and Wales, made readable.
+              Official court statistics for England and Wales.
             </p>
           </div>
           {COLUMNS.map((c) => (
