@@ -2,7 +2,7 @@
 
 Usage:
   python3 pipeline/fetch.py                  # all sets
-  python3 pipeline/fetch.py ccsq             # court statistics only (small, ~32 MB)
+  python3 pipeline/fetch.py ccsq             # court statistics only (~100 MB)
   python3 pipeline/fetch.py cjs              # sentencing data (large: run on the VPS)
   python3 pipeline/fetch.py --seed-dir DIR   # copy already-downloaded files first
 
@@ -20,7 +20,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, ".cache")
 
-# Criminal court statistics quarterly: caseload and trials per Crown Court.
+# Criminal court statistics quarterly: caseload and trials per Crown Court and magistrates' area.
 CCSQ_RELEASE = "criminal-court-statistics-quarterly-april-to-june-2026"
 # Criminal justice statistics quarterly: sentencing outcomes by offence and police force area.
 CJS_RELEASE = "criminal-justice-statistics-quarterly-june-2026"
@@ -31,6 +31,8 @@ SETS = {
         "Crown Court receipts, disposals and open cases tool": "cc_rdos_tool.xlsx",
         "Trial effectiveness at the criminal courts tool": "trials_tool.xlsx",
         "Crown Court open case duration tool": "cc_open_tool.xlsx",
+        "Magistrates' courts receipts, disposals and open cases tool": "mags_rdos_tool.xlsx",
+        "Magistrates' courts timeliness tool": "time_mags_tool.xlsx",
     }),
     "cjs": (CJS_RELEASE, {
         "Outcomes by Offence data tool: June 2026": "cjs_outcomes_by_offence.xlsx",

@@ -4,6 +4,7 @@ import { Search } from "@/components/search";
 import { Section } from "@/components/ui";
 import { REGIONS, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
 import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
+import { getMagsCourts } from "@/lib/magistrates";
 import { searchItems } from "@/lib/search-items";
 import { fmtTerm, getOffence, getOffences, sentencing } from "@/lib/sentencing";
 
@@ -227,6 +228,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <p className="mt-8">
+            <Link href="/magistrates-courts" className="link">
+              All {getMagsCourts().length} magistrates’ courts
+            </Link>
+            <span className="text-ink-2">, where almost every criminal case starts.</span>
+          </p>
         </Section>
       </div>
     </>

@@ -30,8 +30,9 @@ export default function AboutTheData() {
               <a className="link" href={dataset.source.url}>
                 Ministry of Justice, Criminal court statistics quarterly
               </a>
-              , the official statistics on the criminal courts. We use the Crown Court receipts, disposals and open
-              cases tool, the trial effectiveness tool and the open case duration tool.
+              , the official statistics on the criminal courts. We use the Crown Court and magistrates’ courts receipts,
+              disposals and open cases tools, the trial effectiveness tool, the Crown Court open case duration tool and
+              the magistrates’ courts timeliness tool.
             </li>
             <li>
               <strong>Sentencing:</strong>{" "}
@@ -61,8 +62,8 @@ export default function AboutTheData() {
             <div>
               <dt className="font-semibold">Open cases</dt>
               <dd className="text-ink-2">
-                Cases the Crown Court has received but not yet completed, counted at the end of the quarter. Includes
-                cases sent for trial, committed for sentence and appeals.
+                Cases a court has received but not yet completed, counted at the end of the quarter. Includes cases sent
+                for trial, committed for sentence and appeals.
               </dd>
             </div>
             <div>
@@ -89,6 +90,24 @@ export default function AboutTheData() {
                 The median number of days that open Crown Court trial cases had been waiting since the court received
                 them. MoJ publishes this for local criminal justice areas, not individual courts, so it is shown for the
                 area the court is in.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Magistrates’ courts: figures by area</dt>
+              <dd className="text-ink-2">
+                MoJ publishes magistrates’ court caseload and trials for each local justice area, not each building, so
+                courts in the same area share the same figures. We match courts to areas using the MoJ’s own list of
+                current local justice areas and their courts. Cases waiting leave out the Single Justice Procedure, in
+                which a single magistrate decides minor cases such as speeding or TV licence evasion on paper, without a
+                hearing; we show how many of those are open separately.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">How long cases take (magistrates’ courts)</dt>
+              <dd className="text-ink-2">
+                The median number of days from charge, or from the offence, to the end of the case, for cases with a
+                hearing completed in the latest quarter. MoJ publishes this for local criminal justice areas, which are
+                larger than local justice areas. We only quote a figure based on at least 30 completed cases.
               </dd>
             </div>
             <div>

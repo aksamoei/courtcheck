@@ -31,9 +31,10 @@ export const viewport: Viewport = {
 };
 
 const NAV: NavItem[] = [
-  { href: "/crown-courts", label: "Crown Courts", match: ["/crown-courts", "/courts"] },
+  { href: "/crown-courts", label: "Crown Courts", short: "Crown", match: ["/crown-courts", "/courts"] },
+  { href: "/magistrates-courts", label: "Magistrates", match: ["/magistrates-courts", "/courts/*-magistrates-court"] },
   { href: "/sentencing", label: "Sentencing", match: ["/sentencing"] },
-  { href: "/about-the-data", label: "About the data", match: ["/about-the-data"] },
+  { href: "/about-the-data", label: "About the data", short: "About", match: ["/about-the-data"] },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -3,12 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export type NavItem = { href: string; label: string; match: string[] };
+/** `match`: path prefixes, or globs with `*` matching a whole path (e.g. "/courts/*-magistrates-court"). */
+export type NavItem = { href: string; label: string; short?: string; match: string[] };
 
-/** Masthead links, marking the section you're in. */
+function hits(pattern: string, path: string): boolean {
+  if (!pattern.includes("*")) return path === pattern || path.startsWith(`${pattern}/`);
+  const re = pattern
+    .split("*")
+    .map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
+    .join("[^/]*");
+  return new RegExp(`^${re}$`).test(path);
+}
+
+/** Masthead links, marking the section you're in: the item with the most specific matching pattern. */
 export function NavLinks({ items }: { items: NavItem[] }) {
   const path = usePathname();
-  return <Links items={items} current={(n) => n.match.some((m) => path === m || path.startsWith(`${m}/`))} />;
+  let best: NavItem | null = null;
+  let bestLen = -1;
+  for (const n of items)
+    for (const m of n.match)
+      if (hits(m, path) && m.length > bestLen) {
+        best = n;
+        bestLen = m.length;
+      }
+  return <Links items={items} current={(n) => n === best} />;
 }
 
 /** Same links with no current marker: the server-rendered fallback. */
@@ -24,7 +42,14 @@ export function Links({ items, current = () => false }: { items: NavItem[]; curr
             aria-current={on ? "page" : undefined}
             className={`relative py-1 transition-opacity hover:opacity-100 ${on ? "opacity-100" : "opacity-75"}`}
           >
-            {n.label}
+            {n.short ? (
+              <>
+                <span className="sm:hidden">{n.short}</span>
+                <span className="hidden sm:inline">{n.label}</span>
+              </>
+            ) : (
+              n.label
+            )}
             {on && <span aria-hidden className="absolute inset-x-0 -bottom-[3px] h-[2px] bg-ribbon" />}
           </Link>
         );

@@ -1,20 +1,37 @@
 import { getCourt, getCourts } from "@/lib/courts";
+import { areaOf, getMagsCourt, getMagsCourts } from "@/lib/magistrates";
 import { fmtInt, fmtPct } from "@/lib/format";
 import { OG_SIZE, shareCard } from "@/lib/og";
 
-export const alt = "Crown Court waiting times and trial delays";
+export const alt = "Court waiting times and trial delays";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return getCourts().map((c) => ({ slug: c.slug }));
+  return [...getCourts(), ...getMagsCourts()].map((c) => ({ slug: c.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = getCourt(slug);
-  if (!c) return shareCard({ eyebrow: "Crown Court", title: "Court Check" });
-  if (c.closed) return shareCard({ eyebrow: `Crown Court · ${c.region}`, title: c.name, italic: "This court is closed." });
+  if (!c) {
+    const m = getMagsCourt(slug);
+    if (!m) return shareCard({ eyebrow: "Court", title: "Court Check" });
+    const a = areaOf(m);
+    return shareCard({
+      eyebrow: `Magistrates’ court · ${a.name} area`,
+      title: m.name,
+      stats: [
+        { label: "Cases waiting in the area", value: fmtInt(a.caseload.open) },
+        { label: "Months of cases waiting", value: a.caseload.backlogMonths?.toFixed(1) ?? "–" },
+        ...(a.trials.listed >= 100
+          ? [{ label: "Trials that didn’t go ahead", value: fmtPct(a.trials.ineffectiveRate) }]
+          : []),
+      ],
+    });
+  }
+  if (c.closed)
+    return shareCard({ eyebrow: `Crown Court · ${c.region}`, title: c.name, italic: "This court is closed." });
   return shareCard({
     eyebrow: `Crown Court · ${c.region}`,
     title: c.name,

@@ -2,19 +2,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
+import { AreaSentencing } from "@/components/area-sentencing";
+import { VisitingSection, govukUrl, mapUrl, usefulPhones } from "@/components/court-visit";
 import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile, TrialOutcomeBar } from "@/components/ui";
 import { dataset, getCourt, getCourts, national, nearbyCourts, type Court } from "@/lib/courts";
-import { CROWN_COURT_OFFENCES, fmtTerm, getOffence, pfaForLcjb, pfaLabel, sentencing } from "@/lib/sentencing";
+import { getMagsCourt, getMagsCourts } from "@/lib/magistrates";
+import { CROWN_COURT_OFFENCES, pfaForLcjb } from "@/lib/sentencing";
+import { MagistratesCourtPage, magsMetadata } from "./magistrates";
 import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
 
 export function generateStaticParams() {
-  return getCourts().map((c) => ({ slug: c.slug }));
+  return [...getCourts(), ...getMagsCourts()].map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/courts/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = getCourt(slug);
-  if (!c) return {};
+  if (!c) {
+    const m = getMagsCourt(slug);
+    return m ? magsMetadata(m) : {};
+  }
   if (c.closed) {
     const title = `${c.name} (closed)`;
     const description = `${c.name} is closed and no longer hears cases. Find the nearest open Crown Courts, with their waiting times and visitor information.`;
@@ -36,32 +43,9 @@ function tidyReason(r: string): string {
     .trim();
 }
 
-/** Phone lines a Crown Court visitor needs: drop fax, DX and other jurisdictions' lines, and repeats. */
-const NOT_FOR_VISITORS =
-  /fax|^dx$|family|social security|single justice|county|civil|magistrates|mediation|finances|payments|enforcement|tribunal/i;
-function usefulPhones(phones: Court["phones"]): Court["phones"] {
-  const seen = new Set<string>();
-  return phones.filter((p) => {
-    const key = p.number.replace(/\s/g, "");
-    if (NOT_FOR_VISITORS.test(p.label) || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-/** "09:00-17:00" -> "9am to 5pm"; anything else is left as published. */
-function tidyHours(h: string): string {
-  const t = (hh: string, mm: string) => {
-    const n = Number(hh);
-    const suffix = n >= 12 ? "pm" : "am";
-    const h12 = n % 12 || 12;
-    return mm === "00" ? `${h12}${suffix}` : `${h12}:${mm}${suffix}`;
-  };
-  return h.replace(
-    /\b(\d{1,2})[:.](\d{2})\s*(?:-|–|to)\s*(\d{1,2})[:.](\d{2})\b/g,
-    (_, a, b, c2, d) => `${t(a, b)} to ${t(c2, d)}`,
-  );
-}
+/** Phone lines a Crown Court visitor doesn't need: the building's other jurisdictions. */
+const NOT_CROWN =
+  /family|social security|single justice|county|civil|magistrates|mediation|finances|payments|enforcement|tribunal/i;
 
 type Tone = "good" | "warning" | "critical";
 function toneFor(word: ReturnType<typeof compareWord>): Tone {
@@ -140,7 +124,11 @@ export const instant = false;
 export default async function CourtPage({ params }: PageProps<"/courts/[slug]">) {
   const { slug } = await params;
   const c = getCourt(slug);
-  if (!c) notFound();
+  if (!c) {
+    const m = getMagsCourt(slug);
+    if (!m) notFound();
+    return <MagistratesCourtPage c={m} />;
+  }
   if (c.closed) return <ClosedCourt c={c} />;
 
   const cl = c.caseload;
@@ -154,29 +142,10 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
   const nearby = nearbyCourts(c);
   const qa = faqs(c);
   const pfa = pfaForLcjb(c.lcjb);
-  const pct = (r: number | null | undefined) => fmtPct(r, r != null && r > 0 && r < 0.01 ? 1 : 0);
-  // Same unit for both figures in a row, so they compare at a glance.
-  const termPair = (here: number | null, ew: number | null) => {
-    if (here == null || ew == null) return fmtTerm(here);
-    const years = Math.max(here, ew) >= 24;
-    const one = (n: number) => n.toFixed(1).replace(/\.0$/, "");
-    const f = (m: number) => (years ? `${one(m / 12)} years` : `${one(m)} months`);
-    return (
-      <>
-        {f(here)} <span className="text-ink-3">({f(ew)})</span>
-      </>
-    );
-  };
-  const sentRows = pfa
-    ? CROWN_COURT_OFFENCES.map((slug) => getOffence(slug))
-        .filter((o) => o != null)
-        .map((o) => ({ o, a: o.areas.find((x) => x.name === pfa) }))
-        .filter((r) => r.a && r.a.custodyRate != null)
-    : [];
-  const phones = usefulPhones(c.phones);
+  const phones = usefulPhones(c.phones, NOT_CROWN);
   const enquiries = phones.find((p) => /enquir/i.test(p.label)) ?? phones[0];
-  const govuk = c.govukSlug ? `https://www.find-court-tribunal.service.gov.uk/courts/${c.govukSlug}` : null;
-  const mapUrl = c.lat != null ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}` : null;
+  const govuk = govukUrl(c);
+  const map = mapUrl(c);
 
   const ld = [
     {
@@ -224,10 +193,10 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{c.name}</h1>
         <p className="mt-2 text-ink-2">
           {[...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ")}
-          {mapUrl && (
+          {map && (
             <>
               {" · "}
-              <a className="link" href={mapUrl}>
+              <a className="link" href={map}>
                 Map
               </a>
             </>
@@ -357,143 +326,9 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         )}
       </Section>
 
-      <Section id="visiting" title="Visiting the court">
-        <div className="grid gap-8 md:grid-cols-[5fr_6fr]">
-          <dl className="divide-y divide-rule self-start rounded-lg border border-rule bg-surface text-sm">
-            <div className="px-4 py-3.5 sm:px-5">
-              <dt className="eyebrow">Address</dt>
-              <dd className="mt-1.5">
-                {[...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ")}
-                {mapUrl && (
-                  <>
-                    {" · "}
-                    <a className="link" href={mapUrl}>
-                      Map
-                    </a>
-                  </>
-                )}
-              </dd>
-            </div>
-            {c.openingTimes.length > 0 && (
-              <div className="px-4 py-3.5 sm:px-5">
-                <dt className="eyebrow">Opening times</dt>
-                <dd className="mt-1.5">
-                  <ul className="space-y-0.5">
-                    {c.openingTimes.map((o, i) => (
-                      // GOV.UK data can repeat a label with different hours (e.g. Crown vs County counter)
-                      <li key={`${i}-${o.label}`} className="flex justify-between gap-4">
-                        <span className="text-ink-2">{o.label}</span>
-                        <span className="tabular">{tidyHours(o.hours)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            )}
-            {phones.length > 0 && (
-              <div className="px-4 py-3.5 sm:px-5">
-                <dt className="eyebrow">Phone</dt>
-                <dd className="mt-1.5">
-                  <ul className="space-y-0.5">
-                    {phones.map((p, i) => (
-                      <li key={`${i}-${p.number}`} className="flex justify-between gap-4">
-                        <span className="text-ink-2">{p.label}</span>
-                        <a className="link whitespace-nowrap tabular" href={`tel:${p.number.replace(/\s/g, "")}`}>
-                          {p.number}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            )}
-            <div className="px-4 py-3.5 sm:px-5">
-              <dt className="eyebrow">Who’s in court today</dt>
-              <dd className="mt-1.5">
-                Hearing lists are published on the{" "}
-                <a className="link" href="https://www.court-tribunal-hearings.service.gov.uk/">
-                  Court and Tribunal Hearings service
-                </a>
-                , usually the afternoon before.
-              </dd>
-            </div>
-          </dl>
-          {c.facilities.length > 0 && (
-            <div className="text-sm">
-              <h3 className="eyebrow">Facilities</h3>
-              <ul className="mt-2 divide-y divide-rule">
-                {c.facilities.map((f, i) => (
-                  <li key={`${i}-${f.name}`} className="py-2">
-                    <span className="font-medium">{f.name}</span>
-                    {f.detail && f.detail.toLowerCase() !== f.name.toLowerCase() && (
-                      <span className="mt-0.5 block text-ink-2">{f.detail}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-        {govuk && (
-          <p className="mt-4 text-sm text-ink-2">
-            Details from{" "}
-            <a className="link" href={govuk}>
-              GOV.UK Find a court or tribunal
-            </a>
-            . Check there or with the court before you travel.
-          </p>
-        )}
-      </Section>
+      <VisitingSection c={c} phones={phones} />
 
-      {pfa && sentRows.length > 0 && (
-        <Section id="sentencing" title="Sentences in this area">
-          <p className="max-w-3xl text-ink-2">
-            Sentencing figures are published by police force area, not by court. {c.name} is in {pfaLabel(pfa)}. These
-            are sentences for common Crown Court offences there from {sentencing.latestLabel}, from all courts in the
-            area (including magistrates’ courts), compared with England and Wales.
-          </p>
-          <div className="mt-4 overflow-x-auto rounded-lg border border-rule bg-surface">
-            <table className="w-full min-w-[38rem] border-collapse text-sm tabular">
-              <thead>
-                <tr className="text-left text-ink-2">
-                  <th className="border-b border-rule px-3 py-2 font-medium">Offence</th>
-                  <th className="border-b border-rule px-3 py-2 text-right font-medium">Sentenced here</th>
-                  <th className="border-b border-rule px-3 py-2 text-right font-medium">Sent to prison (E&amp;W)</th>
-                  <th className="border-b border-rule px-3 py-2 text-right font-medium">
-                    Average prison sentence (E&amp;W)
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sentRows.map(({ o, a }) => (
-                  <tr key={o.slug}>
-                    <td className="border-b border-rule px-3 py-2">
-                      <Link href={`/sentencing/${o.slug}#areas`} className="link">
-                        {o.name}
-                      </Link>
-                    </td>
-                    <td className="border-b border-rule px-3 py-2 text-right">{fmtInt(a!.sentenced)}</td>
-                    <td className="border-b border-rule px-3 py-2 text-right">
-                      {pct(a!.custodyRate)} <span className="text-ink-3">({pct(o.latest.custodyRate)})</span>
-                    </td>
-                    <td className="border-b border-rule px-3 py-2 text-right">
-                      {termPair(a!.avgCustodyMonths, o.latest.avgCustodyMonths)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-sm text-ink-3">
-            Differences partly reflect the mix of cases, not just how strict local courts are. Offences with fewer than{" "}
-            {sentencing.minArea} people sentenced in the area are left out.{" "}
-            <Link href="/sentencing" className="link">
-              All offences
-            </Link>
-            .
-          </p>
-        </Section>
-      )}
+      {pfa && <AreaSentencing pfa={pfa} courtName={c.name} slugs={CROWN_COURT_OFFENCES} kind="crown" />}
 
       <Section id="faq" title="Common questions">
         <div className="max-w-3xl space-y-5">

@@ -81,6 +81,20 @@ export function pfaLabel(pfa: string): string {
   return pfa === "Metropolitan" ? "London (Metropolitan Police area)" : `the ${pfa} police force area`;
 }
 
+/** Common offences dealt with by magistrates, shown on magistrates' court pages. */
+export const MAGISTRATES_OFFENCES = [
+  "speeding",
+  "drink-driving",
+  "driving-without-insurance",
+  "using-a-mobile-phone-while-driving",
+  "driving-while-disqualified",
+  "common-assault",
+  "assault-on-an-emergency-worker",
+  "shoplifting",
+  "criminal-damage",
+  "possession-of-cannabis",
+];
+
 /** Offences most often dealt with at the Crown Court, shown on court pages. */
 export const CROWN_COURT_OFFENCES = [
   "actual-bodily-harm",
