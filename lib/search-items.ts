@@ -7,7 +7,7 @@ export function searchItems(): SearchItem[] {
   return [
     ...getCourts().map((c) => ({
       label: c.name,
-      sub: [c.address.town, c.address.postcode?.split(" ")[0]].filter(Boolean).join(" · "),
+      sub: c.closed ? "Closed" : [c.address.town, c.address.postcode?.split(" ")[0]].filter(Boolean).join(" · "),
       href: `/courts/${c.slug}`,
       kind: "Court" as const,
       terms: [c.address.town, c.address.postcode, c.region, c.mojName, c.lcjb.replace(" LCJB", "")]

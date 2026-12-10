@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T11:01:01Z",
+ "generated": "2026-12-10T13:24:12Z",
  "source": {
   "release": "criminal-court-statistics-quarterly-april-to-june-2026",
   "url": "https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-april-to-june-2026",
@@ -57,6 +57,8 @@
    "region": "South East",
    "lcjb": "Thames Valley LCJB",
    "govukSlug": "aylesbury-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Walton Street"
@@ -410,6 +412,8 @@
    "region": "South East",
    "lcjb": "Essex LCJB",
    "govukSlug": "basildon-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Gore"
@@ -443,10 +447,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1111"
-    },
-    {
-     "label": "DX",
-     "number": "97633 Basildon 5"
     }
    ],
    "emails": [
@@ -791,6 +791,8 @@
    "region": "Midlands",
    "lcjb": "West Midlands LCJB",
    "govukSlug": "birmingham-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Queen Elizabeth II Law Courts",
@@ -1129,6 +1131,8 @@
    "region": "London",
    "lcjb": "South West London LCJB",
    "govukSlug": "blackfriars-crown-court",
+   "closed": true,
+   "lastActive": "2024 Q3",
    "address": {
     "lines": [
      "1-15 Pocock Street"
@@ -1150,10 +1154,6 @@
     {
      "label": "Fax",
      "number": "0870 324 0146"
-    },
-    {
-     "label": "DX",
-     "number": "400800 Lambeth 3"
     }
    ],
    "emails": [
@@ -1369,6 +1369,8 @@
    "region": "North West",
    "lcjb": "Greater Manchester LCJB",
    "govukSlug": "bolton-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -1747,6 +1749,8 @@
    "region": "South West",
    "lcjb": "Dorset LCJB",
    "govukSlug": "bournemouth-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Courts of Justice",
@@ -1781,10 +1785,6 @@
     {
      "label": "Fax",
      "number": "0870 7394490"
-    },
-    {
-     "label": "DX",
-     "number": "98420 Bournemouth 4"
     }
    ],
    "emails": [
@@ -2129,6 +2129,8 @@
    "region": "North East",
    "lcjb": "West Yorkshire LCJB",
    "govukSlug": "bradford-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Exchange Square",
@@ -2159,10 +2161,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1132"
-    },
-    {
-     "label": "DX",
-     "number": "702083 Bradford 2"
     }
    ],
    "emails": [
@@ -2539,6 +2537,8 @@
    "region": "South West",
    "lcjb": "Avon and Somerset LCJB",
    "govukSlug": "bristol-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -2565,10 +2565,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1137"
-    },
-    {
-     "label": "DX",
-     "number": "78128 Bristol"
     }
    ],
    "emails": [
@@ -2945,6 +2941,8 @@
    "region": "South East",
    "lcjb": "Cambridgeshire LCJB",
    "govukSlug": "cambridge-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Court House",
@@ -2971,10 +2969,6 @@
     {
      "label": "Fax",
      "number": "01264 785012"
-    },
-    {
-     "label": "DX",
-     "number": "97365 Cambridge 2"
     }
    ],
    "emails": [
@@ -3311,6 +3305,8 @@
    "region": "South East",
    "lcjb": "Kent LCJB",
    "govukSlug": "canterbury-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Canterbury Combined Court and Family Court Hearing Centre",
@@ -3342,10 +3338,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1153"
-    },
-    {
-     "label": "DX",
-     "number": "99710 Canterbury 3"
     }
    ],
    "emails": [
@@ -3718,6 +3710,8 @@
    "region": "Wales",
    "lcjb": "South Wales LCJB",
    "govukSlug": "cardiff-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -4088,6 +4082,8 @@
    "region": "North West",
    "lcjb": "Cumbria LCJB",
    "govukSlug": "carlisle-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Courts of Justice",
@@ -4118,10 +4114,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1157"
-    },
-    {
-     "label": "DX",
-     "number": "65331 Carlisle 2"
     }
    ],
    "emails": [
@@ -4502,6 +4494,8 @@
    "region": "London",
    "lcjb": "Central London LCJB",
    "govukSlug": "central-criminal-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Old Bailey"
@@ -4519,10 +4513,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1160"
-    },
-    {
-     "label": "DX",
-     "number": "46700 Old Bailey"
     }
    ],
    "emails": [
@@ -4855,6 +4845,8 @@
    "region": "South East",
    "lcjb": "Essex LCJB",
    "govukSlug": "chelmsford-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "New Street"
@@ -5192,6 +5184,8 @@
    "region": "North West",
    "lcjb": "Cheshire LCJB",
    "govukSlug": "chester-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Castle"
@@ -5573,6 +5567,8 @@
    "region": "London",
    "lcjb": "South East London LCJB",
    "govukSlug": "croydon-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -5923,6 +5919,8 @@
    "region": "Midlands",
    "lcjb": "Derbyshire LCJB",
    "govukSlug": "derby-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Morledge"
@@ -5968,10 +5966,6 @@
     {
      "label": "Fax",
      "number": "01264 347998"
-    },
-    {
-     "label": "DX",
-     "number": "724060 Derby 21"
     }
    ],
    "emails": [
@@ -6336,6 +6330,8 @@
    "region": "South West",
    "lcjb": "Dorset LCJB",
    "govukSlug": "dorchester-crown-court",
+   "closed": true,
+   "lastActive": "2025 Q1",
    "address": {
     "lines": [
      "County Hall",
@@ -6366,10 +6362,6 @@
     {
      "label": "Crown court",
      "number": "01202 502830"
-    },
-    {
-     "label": "DX",
-     "number": "DX8720"
     }
    ],
    "emails": [
@@ -6531,6 +6523,8 @@
    "region": "North East",
    "lcjb": "Durham LCJB",
    "govukSlug": "durham-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -6873,6 +6867,8 @@
    "region": "South West",
    "lcjb": "Devon and Cornwall LCJB",
    "govukSlug": "exeter-law-courts",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Southernhay Gardens"
@@ -6926,10 +6922,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1197"
-    },
-    {
-     "label": "DX",
-     "number": "98440 Exeter 2"
     }
    ],
    "emails": [
@@ -7334,6 +7326,8 @@
    "region": "South West",
    "lcjb": "Gloucestershire LCJB",
    "govukSlug": "gloucester-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Longsmith Street"
@@ -7363,10 +7357,6 @@
     {
      "label": "Fax",
      "number": "0870 324 0310"
-    },
-    {
-     "label": "DX",
-     "number": "98660 Gloucester 5"
     }
    ],
    "emails": [
@@ -7723,6 +7713,8 @@
    "region": "North East",
    "lcjb": "Humberside LCJB",
    "govukSlug": "great-grimsby-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Great Grimsby Combined Court",
@@ -7749,10 +7741,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1207"
-    },
-    {
-     "label": "DX",
-     "number": "702007 Grimsby 3"
     }
    ],
    "emails": [
@@ -8101,6 +8089,8 @@
    "region": "South East",
    "lcjb": "Surrey LCJB",
    "govukSlug": "guildford-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Bedford Road"
@@ -8442,6 +8432,8 @@
    "region": "London",
    "lcjb": "North West London LCJB",
    "govukSlug": "harrow-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Hailsham Drive",
@@ -8816,6 +8808,8 @@
    "region": "North East",
    "lcjb": "Humberside LCJB",
    "govukSlug": "kingston-upon-hull-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Lowgate"
@@ -8861,10 +8855,6 @@
     {
      "label": "Social security and child support",
      "number": "0300 123 1142"
-    },
-    {
-     "label": "DX",
-     "number": "703010 Hull 5"
     }
    ],
    "emails": [
@@ -9225,6 +9215,8 @@
    "region": "London",
    "lcjb": "South East London LCJB",
    "govukSlug": "inner-london-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Sessions House",
@@ -9247,10 +9239,6 @@
     {
      "label": "Witness service",
      "number": "030 0332 1232"
-    },
-    {
-     "label": "DX",
-     "number": "97345 Southwark 3"
     }
    ],
    "emails": [
@@ -9583,6 +9571,8 @@
    "region": "South East",
    "lcjb": "Suffolk LCJB",
    "govukSlug": "ipswich-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Courthouse",
@@ -9941,6 +9931,8 @@
    "region": "South West",
    "lcjb": "Hampshire and Isle of Wight LCJB",
    "govukSlug": "isle-of-wight-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -9999,10 +9991,6 @@
     {
      "label": "Magistrates court fax",
      "number": "0870 761 7625"
-    },
-    {
-     "label": "DX",
-     "number": "98460 Newport IW2"
     }
    ],
    "emails": [
@@ -10355,6 +10343,8 @@
    "region": "London",
    "lcjb": "South West London LCJB",
    "govukSlug": "isleworth-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "36 Ridgeway Road"
@@ -10712,6 +10702,8 @@
    "region": "London",
    "lcjb": "South West London LCJB",
    "govukSlug": "kingston-upon-thames-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "6-8 Penrhyn Road"
@@ -10737,10 +10729,6 @@
     {
      "label": "Fax",
      "number": " 0870 324 0157"
-    },
-    {
-     "label": "DX",
-     "number": "97430 Kingston-upon-Thames 2"
     }
    ],
    "emails": [
@@ -11073,6 +11061,8 @@
    "region": "North East",
    "lcjb": "West Yorkshire LCJB",
    "govukSlug": "leeds-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Courthouse",
@@ -11135,10 +11125,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1248"
-    },
-    {
-     "label": "DX",
-     "number": "703016 Leeds 6"
     }
    ],
    "emails": [
@@ -11551,6 +11537,8 @@
    "region": "Midlands",
    "lcjb": "Leicestershire LCJB",
    "govukSlug": "leicester-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "90 Wellington Street"
@@ -11916,6 +11904,8 @@
    "region": "South East",
    "lcjb": "Sussex LCJB",
    "govukSlug": "lewes-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -11950,10 +11940,6 @@
     {
      "label": "Fax",
      "number": "0870 3240319"
-    },
-    {
-     "label": "DX",
-     "number": "Crown:  DX 97395 Lewes 4 / County: DX 98070 Brighton 3"
     }
    ],
    "emails": [
@@ -12310,6 +12296,8 @@
    "region": "Midlands",
    "lcjb": "Lincolnshire LCJB",
    "govukSlug": "lincoln-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Castle",
@@ -12664,6 +12652,8 @@
    "region": "North West",
    "lcjb": "Merseyside LCJB",
    "govukSlug": "liverpool-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Queen Elizabeth II Law Courts",
@@ -12682,10 +12672,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1257"
-    },
-    {
-     "label": "DX",
-     "number": "740880 Liverpool 22"
     }
    ],
    "emails": [
@@ -13074,6 +13060,8 @@
    "region": "South East",
    "lcjb": "Bedfordshire LCJB",
    "govukSlug": "luton-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "7 George Street"
@@ -13099,10 +13087,6 @@
     {
      "label": "Fax",
      "number": "0870 324 0269"
-    },
-    {
-     "label": "DX",
-     "number": "120500 Luton 6"
     }
    ],
    "emails": [
@@ -13443,6 +13427,8 @@
    "region": "South East",
    "lcjb": "Kent LCJB",
    "govukSlug": "maidstone-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -13477,10 +13463,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1266"
-    },
-    {
-     "label": "DX",
-     "number": "130065 Maidstone 7"
     }
    ],
    "emails": [
@@ -13841,6 +13823,8 @@
    "region": "North West",
    "lcjb": "Greater Manchester LCJB",
    "govukSlug": "manchester-crown-court-crown-square",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Courts of Justice",
@@ -14231,6 +14215,8 @@
    "region": "North West",
    "lcjb": "Greater Manchester LCJB",
    "govukSlug": "manchester-crown-court-minshull-st",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Court House",
@@ -14621,6 +14607,8 @@
    "region": "Wales",
    "lcjb": "North Wales LCJB",
    "govukSlug": "mold-justice-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Law Courts"
@@ -14686,14 +14674,6 @@
     {
      "label": "Welsh language helpline",
      "number": "03003035171"
-    },
-    {
-     "label": "DX",
-     "number": "745320 Wrexham 9"
-    },
-    {
-     "label": "DX",
-     "number": "702521 Yr Wyddgrug/Mold 2"
     }
    ],
    "emails": [
@@ -15070,6 +15050,8 @@
    "region": "North East",
    "lcjb": "Northumbria LCJB",
    "govukSlug": "newcastle-upon-tyne-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -15116,10 +15098,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1280"
-    },
-    {
-     "label": "DX",
-     "number": "65127 Newcastle upon Tyne 2"
     }
    ],
    "emails": [
@@ -15480,6 +15458,8 @@
    "region": "Midlands",
    "lcjb": "Northamptonshire LCJB",
    "govukSlug": "northampton-crown-county-and-family-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "85-87 Lady's Lane"
@@ -15509,10 +15489,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1290"
-    },
-    {
-     "label": "DX",
-     "number": "725380 Northampton 21"
     }
    ],
    "emails": [
@@ -15869,6 +15845,8 @@
    "region": "South East",
    "lcjb": "Norfolk LCJB",
    "govukSlug": "norwich-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -15911,10 +15889,6 @@
     {
      "label": "Civil court fax",
      "number": "01264 785023"
-    },
-    {
-     "label": "DX",
-     "number": "97385 Norwich 5"
     }
    ],
    "emails": [
@@ -16283,6 +16257,8 @@
    "region": "Midlands",
    "lcjb": "Nottinghamshire LCJB",
    "govukSlug": "nottingham-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "60 Canal Street"
@@ -16652,6 +16628,8 @@
    "region": "South East",
    "lcjb": "Thames Valley LCJB",
    "govukSlug": "oxford-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "St Aldates"
@@ -16705,10 +16683,6 @@
     {
      "label": "Civil court fax",
      "number": "0870 739 5995"
-    },
-    {
-     "label": "DX",
-     "number": "96450 Oxford 4"
     }
    ],
    "emails": [
@@ -17077,6 +17051,8 @@
    "region": "South West",
    "lcjb": "Devon and Cornwall LCJB",
    "govukSlug": "plymouth-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -17111,10 +17087,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1305"
-    },
-    {
-     "label": "DX",
-     "number": "98470 Plymouth 7"
     }
    ],
    "emails": [
@@ -17511,6 +17483,8 @@
    "region": "South West",
    "lcjb": "Hampshire and Isle of Wight LCJB",
    "govukSlug": "portsmouth-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Courts of Justice",
@@ -17573,10 +17547,6 @@
     {
      "label": "County court fax",
      "number": "01264 785070"
-    },
-    {
-     "label": "DX",
-     "number": "98490 Portsmouth 5"
     }
    ],
    "emails": [
@@ -17929,6 +17899,8 @@
    "region": "North West",
    "lcjb": "Lancashire LCJB",
    "govukSlug": "preston-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -17956,10 +17928,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1311"
-    },
-    {
-     "label": "DX",
-     "number": "702660 Preston 5"
     }
    ],
    "emails": [
@@ -18336,6 +18304,8 @@
    "region": "South East",
    "lcjb": "Thames Valley LCJB",
    "govukSlug": "reading-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Old Shire Hall",
@@ -18694,6 +18664,8 @@
    "region": "South West",
    "lcjb": "Wiltshire LCJB",
    "govukSlug": "salisbury-law-courts",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Salisbury Law Courts",
@@ -18744,10 +18716,6 @@
     {
      "label": "Magistrates court fax",
      "number": "0870 324 0072"
-    },
-    {
-     "label": "DX",
-     "number": "98500 Salisbury 2"
     }
    ],
    "emails": [
@@ -19128,6 +19096,8 @@
    "region": "North East",
    "lcjb": "South Yorkshire LCJB",
    "govukSlug": "sheffield-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -19162,10 +19132,6 @@
     {
      "label": "Support through court",
      "number": "0300 081 0006"
-    },
-    {
-     "label": "DX",
-     "number": "703028 Sheffield 6"
     }
    ],
    "emails": [
@@ -19522,6 +19488,8 @@
    "region": "Midlands",
    "lcjb": "West Mercia LCJB",
    "govukSlug": "shrewsbury-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Shrewsbury Justice Centre",
@@ -19887,6 +19855,8 @@
    "region": "London",
    "lcjb": "North East London LCJB",
    "govukSlug": "snaresbrook-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "75 Hollybush Hill"
@@ -20252,6 +20222,8 @@
    "region": "South West",
    "lcjb": "Hampshire and Isle of Wight LCJB",
    "govukSlug": "southampton-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Courts of Justice",
@@ -20298,10 +20270,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1337"
-    },
-    {
-     "label": "DX",
-     "number": "111000 Southampton 11"
     }
    ],
    "emails": [
@@ -20666,6 +20634,8 @@
    "region": "London",
    "lcjb": "Central London LCJB",
    "govukSlug": "southwark-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "1 English Grounds",
@@ -20692,10 +20662,6 @@
     {
      "label": "Fax",
      "number": "0870 324 0141 "
-    },
-    {
-     "label": "DX",
-     "number": "39913 London Bridge South"
     }
    ],
    "emails": [
@@ -21024,6 +20990,8 @@
    "region": "South East",
    "lcjb": "Hertfordshire LCJB",
    "govukSlug": "st-albans-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Bricket Road"
@@ -21049,10 +21017,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1341"
-    },
-    {
-     "label": "DX",
-     "number": "99700 St Albans 3"
     }
    ],
    "emails": [
@@ -21377,6 +21341,8 @@
    "region": "Midlands",
    "lcjb": "Staffordshire LCJB",
    "govukSlug": "stafford-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Victoria Square"
@@ -21414,10 +21380,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1344"
-    },
-    {
-     "label": "DX",
-     "number": "703360 Hanley 3(County Court)703190 Stafford 4(Crown Court)"
     }
    ],
    "emails": [
@@ -21786,6 +21748,8 @@
    "region": "Midlands",
    "lcjb": "Staffordshire LCJB",
    "govukSlug": "stoke-on-trent-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Bethesda Street",
@@ -21840,10 +21804,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1349"
-    },
-    {
-     "label": "DX",
-     "number": "(County Court: 703360 Hanley 3) (Crown Court: 703190 Hanley 3)"
     }
    ],
    "emails": [
@@ -22204,6 +22164,8 @@
    "region": "Wales",
    "lcjb": "South Wales LCJB",
    "govukSlug": "swansea-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -22574,6 +22536,8 @@
    "region": "South West",
    "lcjb": "Wiltshire LCJB",
    "govukSlug": "swindon-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Law Courts",
@@ -22612,10 +22576,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1355"
-    },
-    {
-     "label": "DX",
-     "number": "98430 Swindon 5"
     }
    ],
    "emails": [
@@ -22968,6 +22928,8 @@
    "region": "South West",
    "lcjb": "Avon and Somerset LCJB",
    "govukSlug": "taunton-crown-county-and-family-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "(Currently Closed for building works)",
@@ -22998,10 +22960,6 @@
     {
      "label": "Family public law (children in care)",
      "number": "0330 808 4424"
-    },
-    {
-     "label": "DX",
-     "number": "98410 Taunton 2"
     }
    ],
    "emails": [
@@ -23382,6 +23340,8 @@
    "region": "North East",
    "lcjb": "Cleveland LCJB",
    "govukSlug": "teesside-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Centre Square"
@@ -23439,10 +23399,6 @@
     {
      "label": "Jury service",
      "number": "01642 340 005"
-    },
-    {
-     "label": "DX",
-     "number": "65152 Middlesbrough 2"
     }
    ],
    "emails": [
@@ -23806,10 +23762,11 @@
    "mojName": "Truro",
    "region": "South West",
    "lcjb": "Devon and Cornwall LCJB",
-   "govukSlug": "truro-crown-court",
+   "govukSlug": "truro-county-court-and-family-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
-     "Courts of Justice",
      "Edward Street"
     ],
     "town": "Truro",
@@ -23819,29 +23776,57 @@
    "lon": -5.05640827560069,
    "phones": [
     {
-     "label": "Enquiries",
-     "number": "01872 267 420 "
+     "label": "Crown court",
+     "number": "01872 267 420"
     },
     {
-     "label": "Listing",
-     "number": "01872 267 428"
+     "label": "Enquiries",
+     "number": "0300 123 5577"
+    },
+    {
+     "label": "Enquiries",
+     "number": "0300 303 0642"
+    },
+    {
+     "label": "Family public law (children in care)",
+     "number": "0330 808 4424"
     },
     {
      "label": "Jury service",
      "number": "01872 267 487"
     },
     {
-     "label": "Witness service",
-     "number": "0300 332 1000"
+     "label": "Listing",
+     "number": "01872 267 428"
     },
     {
-     "label": "DX",
-     "number": "135396 Truro 2"
+     "label": "Witness service",
+     "number": "0300 332 1367"
     }
    ],
    "emails": [
     {
-     "label": "Enquiries",
+     "label": "County court",
+     "address": "civilsection.trurocountycourt@justice.gov.uk"
+    },
+    {
+     "label": "Family court",
+     "address": "familysection.trurocountycourt@justice.gov.uk"
+    },
+    {
+     "label": "Family public law (children in care)",
+     "address": "truro-care@justice.gov.uk"
+    },
+    {
+     "label": "Family public law (children in care)",
+     "address": "contactfpl@justice.gov.uk"
+    },
+    {
+     "label": "Breathing space enquiries",
+     "address": "truro.breathingspace@justice.gov.uk"
+    },
+    {
+     "label": "Crown court",
      "address": "enquiries.trurocrowncourt@justice.gov.uk"
     }
    ],
@@ -23851,42 +23836,42 @@
      "hours": "8:30am to 4pm Monday to Friday"
     },
     {
-     "label": "Counter open",
-     "hours": "10am to 4pm Monday to Friday"
+     "label": "Telephone enquiries answered",
+     "hours": "9am to 5pm Monday to Friday"
     },
     {
-     "label": "Telephone enquiries answered",
-     "hours": "9am to 1pm and 2pm to 4pm"
+     "label": "Counter open",
+     "hours": "10am to 2pm Monday to Friday (County Court)"
+    },
+    {
+     "label": "Counter open",
+     "hours": "10am to 4pm Monday to Friday (Crown Court)"
     }
    ],
    "facilities": [
     {
-     "name": "Interview room",
-     "detail": "Eight interview rooms are available on the ground floor."
-    },
-    {
-     "name": "Refreshments",
-     "detail": "Drink, food and snacks are available from an on-site café"
-    },
-    {
-     "name": "Disabled toilet",
-     "detail": "Accessible toilets are available on the ground floor"
-    },
-    {
-     "name": "Waiting Room",
-     "detail": "This building has a public waiting area on the ground floor."
+     "name": "Hidden Disabilities Sunflower network",
+     "detail": "Lanyards available on request."
     },
     {
      "name": "No parking",
      "detail": "There are no parking facilities available at this court. The nearest public car parks are the Edward Street car park and the Viaduct car park."
     },
     {
-     "name": "Witness service",
-     "detail": "Support for witnesses is available from the Citizens’ Advice witness service. Please see https:/www.citizensadvice.org.uk/about-us/citizens-advice-witness-service/ for more details"
+     "name": "Disabled access",
+     "detail": "This building has a ramp to the building entrance, a lift between the ground floor and the first floor, and level access in to court rooms and hearing rooms."
+    },
+    {
+     "name": "Assistance dogs",
+     "detail": "Assistance dogs are welcome."
+    },
+    {
+     "name": "Hearing Loop",
+     "detail": "The building has hearing enhancement facilities available by prior arrangement. Please contact the Court office by telephone or email if necessary."
     },
     {
      "name": "Security arch",
-     "detail": "For safety and security, all court users and their possessions will be searched by security when they enter this building. We have a security arch. Please alert the security officer if you have a pacemaker."
+     "detail": "For safety and security, all court users and their possessions will be searched by security when they enter this building. We have a security arch. Please alert the security officer if you have a pacemaker"
     },
     {
      "name": "Lift",
@@ -23897,24 +23882,32 @@
      "detail": "Public toilets are available on the ground floor."
     },
     {
+     "name": "Disabled toilet",
+     "detail": "Accessible toilets are available on the ground floor."
+    },
+    {
+     "name": "Refreshments",
+     "detail": "There is a café on site open between 9am and 2pm which offers a wide range of refreshments."
+    },
+    {
+     "name": "Interview room",
+     "detail": "4 interview rooms are available on the ground floor"
+    },
+    {
+     "name": "Waiting Room",
+     "detail": "This building has a public waiting area on the ground floor."
+    },
+    {
      "name": "Baby changing facility",
-     "detail": "This Court has baby changing facilities"
+     "detail": "Baby changing facilities are available in the disabled toilets on the ground floor"
     },
     {
      "name": "Video facilities",
      "detail": "This Court has Video conference and Prison Video Link facilities"
     },
     {
-     "name": "Hearing Loop",
-     "detail": "The building has hearing enhancement facilities available by prior arrangement. Please contact the Court office by telephone or email if necessary."
-    },
-    {
-     "name": "Assistance dogs",
-     "detail": "Assistance dogs are welcome."
-    },
-    {
-     "name": "Disabled access",
-     "detail": "This building has a ramp to the building entrance, a lift between the ground floor and the first floor, and level access in to court rooms and hearing rooms."
+     "name": "Witness service",
+     "detail": "www.witnessservice.org.uk"
     }
    ],
    "caseload": {
@@ -24189,6 +24182,8 @@
    "region": "Midlands",
    "lcjb": "Warwickshire LCJB",
    "govukSlug": "warwick-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Warwickshire Justice Centre",
@@ -24231,10 +24226,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1247"
-    },
-    {
-     "label": "DX",
-     "number": "701964:Leamington Spa 7"
     }
    ],
    "emails": [
@@ -24623,6 +24614,8 @@
    "region": "South West",
    "lcjb": "Hampshire and Isle of Wight LCJB",
    "govukSlug": "winchester-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Winchester Combined Court",
@@ -24657,10 +24650,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1389"
-    },
-    {
-     "label": "DX",
-     "number": "98520 Winchester 3"
     }
    ],
    "emails": [
@@ -25001,6 +24990,8 @@
    "region": "Midlands",
    "lcjb": "West Midlands LCJB",
    "govukSlug": "wolverhampton-combined-court-centre",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Pipers Row"
@@ -25042,10 +25033,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1391"
-    },
-    {
-     "label": "DX",
-     "number": "702019 Wolverhampton 4"
     }
    ],
    "emails": [
@@ -25410,6 +25397,8 @@
    "region": "London",
    "lcjb": "North West London LCJB",
    "govukSlug": "wood-green-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "Woodall House",
@@ -25440,10 +25429,6 @@
     {
      "label": "Fax",
      "number": "0870 324 0160"
-    },
-    {
-     "label": "DX",
-     "number": "130346 Wood Green 3"
     }
    ],
    "emails": [
@@ -25784,6 +25769,8 @@
    "region": "London",
    "lcjb": "South East London LCJB",
    "govukSlug": "woolwich-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "2 Belmarsh Road"
@@ -25805,10 +25792,6 @@
     {
      "label": "Fax",
      "number": "0870 324 0153"
-    },
-    {
-     "label": "DX",
-     "number": "117650 Woolwich 7"
     }
    ],
    "emails": [
@@ -26137,6 +26120,8 @@
    "region": "Midlands",
    "lcjb": "West Mercia LCJB",
    "govukSlug": "worcester-combined-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "The Shirehall",
@@ -26175,10 +26160,6 @@
     {
      "label": "Witness service",
      "number": "0300 332 1395"
-    },
-    {
-     "label": "DX",
-     "number": "721120 Worcester 11"
     }
    ],
    "emails": [
@@ -26567,6 +26548,8 @@
    "region": "North East",
    "lcjb": "North Yorkshire LCJB",
    "govukSlug": "york-crown-court",
+   "closed": false,
+   "lastActive": "2026 Q2",
    "address": {
     "lines": [
      "York Crown Court",

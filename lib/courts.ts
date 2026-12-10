@@ -16,6 +16,10 @@ export type TrialSummary = {
 
 export type Court = {
   slug: string;
+  /** GOV.UK lists the court as closed; its page explains and points to nearby courts. */
+  closed: boolean;
+  /** Last quarter with any receipts, disposals or open cases, e.g. "2024 Q3". */
+  lastActive: string | null;
   name: string;
   mojName: string;
   region: string;
@@ -68,6 +72,11 @@ const data = raw as unknown as Dataset;
 export const dataset = data;
 export const national = data.national;
 
+/** Courts that still sit. Use for rankings, lists of places to go and comparisons. */
+export function getOpenCourts(): Court[] {
+  return data.courts.filter((c) => !c.closed);
+}
+
 export function getCourts(): Court[] {
   return data.courts;
 }
@@ -82,14 +91,13 @@ function distanceKm(a: Court, b: Court): number {
   const rad = Math.PI / 180;
   const dLat = (b.lat - a.lat) * rad;
   const dLon = (b.lon - a.lon) * rad;
-  const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 
 export function nearbyCourts(court: Court, n = 4): { court: Court; km: number }[] {
   return data.courts
-    .filter((c) => c.slug !== court.slug)
+    .filter((c) => c.slug !== court.slug && !c.closed)
     .map((c) => ({ court: c, km: distanceKm(court, c) }))
     .filter((x) => Number.isFinite(x.km))
     .sort((a, b) => a.km - b.km)
@@ -97,3 +105,8 @@ export function nearbyCourts(court: Court, n = 4): { court: Court; km: number }[
 }
 
 export const REGIONS = ["London", "South East", "South West", "Midlands", "North West", "North East", "Wales"];
+
+/** "Leeds Crown Court" -> "Leeds"; "Manchester Crown Court (Crown Square)" -> "Manchester (Crown Square)". */
+export function shortName(name: string): string {
+  return name.replace(/ Crown Court(?= \(|$)/, "");
+}

@@ -12,6 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/sentencing`, lastModified: sentencingModified, priority: 0.9 },
     ...getOffences().map((o) => ({ url: `${SITE.url}/sentencing/${o.slug}`, lastModified: sentencingModified, priority: 0.8 })),
     { url: `${SITE.url}/about-the-data`, lastModified, priority: 0.3 },
-    ...getCourts().map((c) => ({ url: `${SITE.url}/courts/${c.slug}`, lastModified, priority: 0.8 })),
+    ...getCourts().map((c) => ({ url: `${SITE.url}/courts/${c.slug}`, lastModified, priority: c.closed ? 0.2 : 0.8 })),
   ];
 }

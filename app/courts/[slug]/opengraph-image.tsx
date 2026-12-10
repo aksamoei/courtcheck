@@ -14,6 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const c = getCourt(slug);
   if (!c) return shareCard({ eyebrow: "Crown Court", title: "Court Check" });
+  if (c.closed) return shareCard({ eyebrow: `Crown Court · ${c.region}`, title: c.name, italic: "This court is closed." });
   return shareCard({
     eyebrow: `Crown Court · ${c.region}`,
     title: c.name,

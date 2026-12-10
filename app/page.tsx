@@ -1,7 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "@/components/search";
 import { Section } from "@/components/ui";
-import { REGIONS, getCourts, national } from "@/lib/courts";
+import { REGIONS, getOpenCourts, national, shortName } from "@/lib/courts";
 import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 import { searchItems } from "@/lib/search-items";
 import { fmtTerm, getOffence, getOffences, sentencing } from "@/lib/sentencing";
@@ -37,8 +38,10 @@ function Ledger({ rows }: { rows: { href: string; name: string; value: string; u
   );
 }
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
-  const courts = getCourts();
+  const courts = getOpenCourts();
   const byBacklog = [...courts]
     .filter((c) => c.caseload.backlogMonths != null)
     .sort((a, b) => b.caseload.backlogMonths! - a.caseload.backlogMonths!);
@@ -197,7 +200,7 @@ export default function Home() {
                           href={`/courts/${c.slug}`}
                           className="hover:text-ribbon-ink hover:underline hover:underline-offset-4"
                         >
-                          {c.name.replace(/ Crown Court$/, "")}
+                          {shortName(c.name)}
                         </Link>
                       </li>
                     ))}

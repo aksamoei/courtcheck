@@ -19,6 +19,8 @@ UA = {"User-Agent": "courtcheck-pipeline/0.1"}
 # MoJ statistics name -> find-court-tribunal slug, where search is ambiguous.
 OVERRIDES = {
     "Inner London Sessions House": "inner-london-crown-court",
+    # "truro-crown-court" is an old, closed record; the Crown Court sits in the combined court.
+    "Truro": "truro-county-court-and-family-court",
     "Manchester Crown Sq": "manchester-crown-court-crown-square",
     "Manchester Minshull St": "manchester-crown-court-minshull-st",
     # GOV.UK data doesn't tag Leeds CCC as "Crown Court", and tags Wolverhampton

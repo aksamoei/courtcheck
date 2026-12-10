@@ -15,10 +15,15 @@ export async function generateMetadata({ params }: PageProps<"/courts/[slug]">):
   const { slug } = await params;
   const c = getCourt(slug);
   if (!c) return {};
-  const title = `${c.name}: waiting times, trial delays and visitor info`;
+  if (c.closed) {
+    const title = `${c.name} (closed)`;
+    const description = `${c.name} is closed and no longer hears cases. Find the nearest open Crown Courts, with their waiting times and visitor information.`;
+    return { title, description, alternates: { canonical: `/courts/${c.slug}` }, openGraph: { title, description } };
+  }
+  const title = `${c.name}: waiting times and delays`;
   const description = `${fmtInt(c.caseload.open)} cases waiting at ${c.name} (${quarterEnd(c.caseload.asOf)}). ${
     c.trials.ineffectiveRate != null ? `${fmtPct(c.trials.ineffectiveRate)} of trials didn’t go ahead as planned. ` : ""
-  }Address, phone, opening times and what to expect.`;
+  }Address, phone and opening times.`;
   return { title, description, alternates: { canonical: `/courts/${c.slug}` }, openGraph: { title, description } };
 }
 
@@ -136,6 +141,7 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
   const { slug } = await params;
   const c = getCourt(slug);
   if (!c) notFound();
+  if (c.closed) return <ClosedCourt c={c} />;
 
   const cl = c.caseload;
   const t = c.trials;
@@ -168,7 +174,7 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         .filter((r) => r.a && r.a.custodyRate != null)
     : [];
   const phones = usefulPhones(c.phones);
-  const enquiries = c.phones.find((p) => /enquir/i.test(p.label)) ?? c.phones[0];
+  const enquiries = phones.find((p) => /enquir/i.test(p.label)) ?? phones[0];
   const govuk = c.govukSlug ? `https://www.find-court-tribunal.service.gov.uk/courts/${c.govukSlug}` : null;
   const mapUrl = c.lat != null ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}` : null;
 
@@ -528,6 +534,53 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
           How we calculate this
         </Link>
         .
+      </p>
+    </article>
+  );
+}
+
+/** A court GOV.UK lists as closed: say so plainly and send people to open courts nearby. */
+function ClosedCourt({ c }: { c: Court }) {
+  const nearby = nearbyCourts(c);
+  const address = [...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ");
+  return (
+    <article className="mx-auto max-w-5xl px-4 py-8">
+      <Breadcrumbs items={[{ href: "/crown-courts", label: "Crown Courts" }, { label: c.name }]} />
+      <header className="mt-6">
+        <p className="eyebrow">Crown Court · {c.region} · Closed</p>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{c.name}</h1>
+        {address && <p className="mt-2 text-ink-2">{address}</p>}
+      </header>
+      <div
+        role="note"
+        className="mt-6 max-w-3xl rounded-lg border-2 border-ink bg-surface p-5 shadow-[4px_4px_0_var(--ink)]"
+      >
+        <p className="font-serif text-2xl font-semibold">This court is closed</p>
+        <p className="mt-2 text-ink-2">
+          GOV.UK lists {c.name} as closed, and Ministry of Justice statistics show no Crown Court cases there
+          {c.lastActive ? ` since the ${quarterEnd(c.lastActive)}` : ""}. If you have a letter about a hearing, go to
+          the court named in it, and check with that court if you are unsure.
+        </p>
+      </div>
+      {nearby.length > 0 && (
+        <Section title="Open Crown Courts nearby">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {nearby.map(({ court: n, km }) => (
+              <li key={n.slug} className="rounded-lg border border-rule bg-surface p-3 text-sm">
+                <Link href={`/courts/${n.slug}`} className="font-medium hover:underline">
+                  {n.name}
+                </Link>
+                <div className="mt-1 text-ink-2 tabular">
+                  {km.toFixed(0)} km · {n.caseload.backlogMonths?.toFixed(1) ?? "–"} months waiting
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      <p className="mt-12 text-sm text-ink-3">
+        Sources: GOV.UK Find a court or tribunal (court status) and Ministry of Justice, Criminal court statistics
+        quarterly (caseload).
       </p>
     </article>
   );

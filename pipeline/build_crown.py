@@ -193,6 +193,10 @@ def main():
             "region": region,
             "lcjb": lcjb,
             "govukSlug": slug_fct,
+            # GOV.UK marks courts that no longer sit as closed; keep the page so searches land somewhere useful
+            "closed": fct.get("open") is False,
+            "lastActive": next((qlabel(k) for k in reversed(all_q)
+                                if any(int(s[k][f]) for f in ("1. Receipts", "2. Disposals", "3. Open"))), None),
             "address": {
                 "lines": [l for l in (addr.get("address") or "").splitlines() if l.strip()],
                 "town": addr.get("town"),
@@ -200,7 +204,9 @@ def main():
             },
             "lat": fct.get("lat"),
             "lon": fct.get("lon"),
-            "phones": [{"label": c["description"], "number": c["number"]} for c in fct.get("contacts") or []],
+            # DX is a document exchange address, not a phone number
+            "phones": [{"label": c["description"], "number": c["number"]} for c in fct.get("contacts") or []
+                       if (c.get("description") or "").strip().upper() != "DX"],
             "emails": [{"label": e["description"], "address": e["address"]} for e in fct.get("emails") or []],
             "openingTimes": [{"label": o["description"], "hours": o["hours"]} for o in fct.get("opening_times") or []],
             "facilities": [{"name": f["name"], "detail": strip_html(f["description"])} for f in fct.get("facilities") or []],

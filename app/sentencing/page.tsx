@@ -6,8 +6,8 @@ import { SITE, fmtInt, fmtPct, jsonLd } from "@/lib/format";
 import { GROUPS, fmtGbp, fmtTerm, getOffences, sentencing } from "@/lib/sentencing";
 
 export const metadata: Metadata = {
-  title: "Sentencing statistics by offence: average sentences, fines and prison rates",
-  description: `What sentences people get in England and Wales, offence by offence: chance of prison, average sentence length, average fine and driving bans. Official Ministry of Justice figures to ${sentencing.latestLabel.split(" to ")[1]}.`,
+  title: "Sentencing statistics by offence",
+  description: `What sentences people get in England and Wales: chance of prison, sentence length, fines and driving bans, by offence. Ministry of Justice figures to ${sentencing.latestLabel.split(" to ")[1]}.`,
   alternates: { canonical: "/sentencing" },
 };
 

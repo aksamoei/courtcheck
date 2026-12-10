@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { dataset, getCourts, national } from "@/lib/courts";
+import { dataset, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
 import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -11,7 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function CrownCourts() {
-  const courts = [...getCourts()].sort((a, b) => (b.caseload.backlogMonths ?? -1) - (a.caseload.backlogMonths ?? -1));
+  const courts = [...getOpenCourts()].sort(
+    (a, b) => (b.caseload.backlogMonths ?? -1) - (a.caseload.backlogMonths ?? -1),
+  );
+  const closed = getCourts().filter((c) => c.closed);
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
@@ -35,7 +38,7 @@ export default function CrownCourts() {
             <Link href={`/courts/${c.slug}`} className="flex items-baseline justify-between gap-4 py-3">
               <span>
                 <span className="font-medium underline decoration-ribbon decoration-[1.5px] underline-offset-[3px]">
-                  {c.name.replace(/ Crown Court$/, "")}
+                  {shortName(c.name)}
                 </span>
                 <span className="mt-0.5 block text-sm text-ink-2 tabular">
                   {fmtInt(c.caseload.open)} open
@@ -94,6 +97,20 @@ export default function CrownCourts() {
       <p className="mt-3 text-sm text-ink-3">
         &ldquo;–&rdquo; for trials means fewer than 100 trials were listed in the period, too few for a reliable rate.
       </p>
+      {closed.length > 0 && (
+        <p className="mt-2 text-sm text-ink-3">
+          Closed, so not compared:{" "}
+          {closed.map((c, i) => (
+            <span key={c.slug}>
+              {i > 0 && ", "}
+              <Link href={`/courts/${c.slug}`} className="link">
+                {c.name}
+              </Link>
+            </span>
+          ))}
+          .
+        </p>
+      )}
     </div>
   );
 }

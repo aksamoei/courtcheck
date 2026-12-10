@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
 import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile } from "@/components/ui";
 import { SITE, fmtInt, fmtPct, jsonLd } from "@/lib/format";
-import { getCourts } from "@/lib/courts";
+import { getOpenCourts, shortName } from "@/lib/courts";
 import { fmtGbp, fmtTerm, getOffence, getOffences, pfaForLcjb, sentencing, type Offence } from "@/lib/sentencing";
 
 const MIN_PART = 20; // fewer cases than this in a sub-group: don’t break it down
@@ -41,16 +41,15 @@ export async function generateMetadata({ params }: PageProps<"/sentencing/[offen
   if (!o) return {};
   const { custody } = counts(o);
   const l = o.latest;
-  const title = `${o.name}: average sentence and chance of prison`;
-  const bits = [
-    `${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} in England and Wales (${sentencing.latestLabel}).`,
-  ];
+  const title = `${o.name}: sentences and prison rates`;
+  const bits = [`${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} (${sentencing.latestLabel}).`];
   if (l.custodyRate != null)
     bits.push(`${fmtPct(l.custodyRate, l.custodyRate < 0.01 ? 1 : 0)} went straight to prison`);
   if (custody >= MIN_PART && l.avgCustodyMonths != null) bits[1] += `, for ${fmtTerm(l.avgCustodyMonths)} on average.`;
   else if (bits[1]) bits[1] += ".";
   if (l.avgFine != null) bits.push(`Average fine ${fmtGbp(l.avgFine)}.`);
-  const description = bits.join(" ") + " Official figures by police area.";
+  let description = bits.join(" ");
+  if (description.length < 130) description += " Official figures by police area.";
   return {
     title,
     description,
@@ -161,13 +160,9 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
   const first = o.trend[0];
   const areas = [...o.areas].sort((a, b) => b.sentenced - a.sentenced);
   const courtsByArea = new Map<string, { slug: string; name: string }[]>();
-  for (const c of getCourts()) {
+  for (const c of getOpenCourts()) {
     const p = pfaForLcjb(c.lcjb);
-    if (p)
-      courtsByArea.set(p, [
-        ...(courtsByArea.get(p) ?? []),
-        { slug: c.slug, name: c.name.replace(/ Crown Court$/, "") },
-      ]);
+    if (p) courtsByArea.set(p, [...(courtsByArea.get(p) ?? []), { slug: c.slug, name: shortName(c.name) }]);
   }
   const related = getOffences().filter((x) => x.group === o.group && x.slug !== o.slug);
   const url = `${SITE.url}/sentencing/${o.slug}`;
