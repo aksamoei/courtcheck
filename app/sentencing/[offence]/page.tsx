@@ -8,6 +8,7 @@ import { getOpenCourts, shortName } from "@/lib/courts";
 import { GuidelineSection } from "@/components/guideline";
 import { explainMaximum, getGuideline, type Guideline } from "@/lib/guidelines";
 import { fmtGbp, fmtTerm, getOffence, getOffences, pfaForLcjb, sentencing, type Offence } from "@/lib/sentencing";
+import { fitDescription, pageMeta } from "@/lib/seo";
 
 const MIN_PART = 20; // fewer cases than this in a sub-group: don’t break it down
 
@@ -43,21 +44,27 @@ export async function generateMetadata({ params }: PageProps<"/sentencing/[offen
   if (!o) return {};
   const { custody } = counts(o);
   const l = o.latest;
-  const title = getGuideline(o.slug) ? `${o.name}: sentencing guidelines` : `${o.name}: sentences and prison rates`;
-  const bits = [`${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} (${sentencing.latestLabel}).`];
-  if (l.custodyRate != null)
-    bits.push(`${fmtPct(l.custodyRate, l.custodyRate < 0.01 ? 1 : 0)} went straight to prison`);
-  if (custody >= MIN_PART && l.avgCustodyMonths != null) bits[1] += `, for ${fmtTerm(l.avgCustodyMonths)} on average.`;
-  else if (bits[1]) bits[1] += ".";
-  if (l.avgFine != null) bits.push(`Average fine ${fmtGbp(l.avgFine)}.`);
-  let description = bits.join(" ");
-  if (description.length < 130) description += " Official figures by police area.";
-  return {
-    title,
-    description,
-    alternates: { canonical: `/sentencing/${o.slug}` },
-    openGraph: { title, description },
-  };
+  const g = getGuideline(o.slug);
+  // Long names lose a trailing gloss such as "(cards and online banking)" so the title fits in results.
+  const suffix = g ? ": sentencing guidelines" : ": sentences and prison rates";
+  const name = (o.name + suffix).length > 65 ? o.name.replace(/ \([^)]*\)$/, "") : o.name;
+  const prison =
+    l.custodyRate != null &&
+    `${fmtPct(l.custodyRate, l.custodyRate < 0.01 ? 1 : 0)} went straight to prison${
+      custody >= MIN_PART && l.avgCustodyMonths != null ? `, for ${fmtTerm(l.avgCustodyMonths)} on average` : ""
+    }.`;
+  return pageMeta({
+    title: `${name}${suffix}`,
+    description: fitDescription(
+      `${fmtInt(l.sentenced)} people were sentenced for ${lower(name)} in the year to ${sentencing.latestLabel.split(" to ")[1]}.`,
+      prison,
+      l.avgFine != null && `Average fine ${fmtGbp(l.avgFine)}.`,
+      g?.source === "Sentencing Council" && `Guideline range: ${lower(g.offenceRange)}.`,
+      "Official figures by police area.",
+    ),
+    path: `/sentencing/${o.slug}`,
+    siteImage: false,
+  });
 }
 
 function headline(o: Offence): string {

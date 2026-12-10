@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Section } from "@/components/ui";
 import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 import { courtsInArea, getAreas, getMagsCourts, mags, magsNational } from "@/lib/magistrates";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Magistrates’ courts in England and Wales: delays by area",
   description:
     "Every magistrates’ court in England and Wales, with address and opening times, plus cases waiting, trial delays and how long cases take in each area.",
-  alternates: { canonical: "/magistrates-courts" },
-};
+  path: "/magistrates-courts",
+});
 
 const REGION_ORDER = ["London", "South East", "South West", "Midlands", "North West", "North East", "Wales"];
 

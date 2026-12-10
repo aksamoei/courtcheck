@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // There is no /courts index: court pages live under /courts/<slug>, listed at /crown-courts.
+  async redirects() {
+    return [{ source: "/courts", destination: "/crown-courts", permanent: true }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

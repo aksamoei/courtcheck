@@ -10,6 +10,7 @@ import { getMagsCourt, getMagsCourts } from "@/lib/magistrates";
 import { CROWN_COURT_OFFENCES, pfaForLcjb } from "@/lib/sentencing";
 import { MagistratesCourtPage, magsMetadata } from "./magistrates";
 import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
+import { fitDescription, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return [...getCourts(), ...getMagsCourts()].map((c) => ({ slug: c.slug }));
@@ -23,15 +24,23 @@ export async function generateMetadata({ params }: PageProps<"/courts/[slug]">):
     return m ? magsMetadata(m) : {};
   }
   if (c.closed) {
-    const title = `${c.name} (closed)`;
-    const description = `${c.name} is closed and no longer hears cases. Find the nearest open Crown Courts, with their waiting times and visitor information.`;
-    return { title, description, alternates: { canonical: `/courts/${c.slug}` }, openGraph: { title, description } };
+    return pageMeta({
+      title: `${c.name} (closed)`,
+      description: `${c.name} is closed and no longer hears cases. Find the nearest open Crown Courts, with their waiting times and visitor information.`,
+      path: `/courts/${c.slug}`,
+      siteImage: false,
+    });
   }
-  const title = `${c.name}: waiting times and delays`;
-  const description = `${fmtInt(c.caseload.open)} cases waiting at ${c.name} (${quarterEnd(c.caseload.asOf)}). ${
-    c.trials.ineffectiveRate != null ? `${fmtPct(c.trials.ineffectiveRate)} of trials didn’t go ahead as planned. ` : ""
-  }Address, phone and opening times.`;
-  return { title, description, alternates: { canonical: `/courts/${c.slug}` }, openGraph: { title, description } };
+  return pageMeta({
+    title: `${c.name}: waiting times and delays`,
+    description: fitDescription(
+      `${fmtInt(c.caseload.open)} cases waiting at ${c.name} (${quarterEnd(c.caseload.asOf)}).`,
+      c.trials.ineffectiveRate != null && `${fmtPct(c.trials.ineffectiveRate)} of trials didn’t go ahead as planned.`,
+      "Address, phone and opening times.",
+    ),
+    path: `/courts/${c.slug}`,
+    siteImage: false,
+  });
 }
 
 /** MoJ reason labels: "Prosecution not ready-other" -> "Prosecution not ready: other". */

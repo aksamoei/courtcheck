@@ -4,12 +4,13 @@ import { LineChart } from "@/components/charts";
 import { Breadcrumbs, DataTable, Figure, Section, StatTile } from "@/components/ui";
 import { SITE, fmtInt, fmtPct, jsonLd } from "@/lib/format";
 import { GROUPS, fmtGbp, fmtTerm, getOffences, sentencing } from "@/lib/sentencing";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Sentencing statistics by offence",
   description: `What sentences people get in England and Wales: chance of prison, sentence length, fines and driving bans, by offence. Ministry of Justice figures to ${sentencing.latestLabel.split(" to ")[1]}.`,
-  alternates: { canonical: "/sentencing" },
-};
+  path: "/sentencing",
+});
 
 export default function SentencingIndex() {
   const offences = getOffences();

@@ -3,12 +3,14 @@ import { Section } from "@/components/ui";
 import { dataset } from "@/lib/courts";
 import { fmtDate } from "@/lib/format";
 import { sentencing } from "@/lib/sentencing";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About the data",
-  description: "Where Court Check’s figures come from and how we calculate them.",
-  alternates: { canonical: "/about-the-data" },
-};
+  description:
+    "The sources behind Court Check’s figures, from Ministry of Justice statistics to Sentencing Council guidelines, and how we calculate each measure.",
+  path: "/about-the-data",
+});
 
 export default function AboutTheData() {
   return (

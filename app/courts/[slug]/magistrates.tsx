@@ -19,6 +19,7 @@ import {
   timelinessFor,
 } from "@/lib/magistrates";
 import { MAGISTRATES_OFFENCES, pfaForLcjb } from "@/lib/sentencing";
+import { fitDescription, pageMeta } from "@/lib/seo";
 
 /** Phone lines a magistrates' court visitor doesn't need: the building's other jurisdictions. */
 const NOT_MAGS = /family|social security|county|civil|crown|mediation|tribunal|probate|divorce|adoption/i;
@@ -30,13 +31,16 @@ const lcjbName = (lcjb: string) => lcjb.replace(/ LCJB$/, "");
 
 export function magsMetadata(c: MagsCourt): Metadata {
   const a = areaOf(c);
-  const title = `${c.name}: delays and visitor info`;
-  const description = `${c.name}: address, phone and opening times. ${fmtInt(a.caseload.open)} cases waiting in the ${a.name} area (${quarterEnd(a.caseload.asOf)})${
-    a.trials.ineffectiveRate != null
-      ? `, and ${fmtPct(a.trials.ineffectiveRate)} of trials didn’t go ahead as planned`
-      : ""
-  }.`;
-  return { title, description, alternates: { canonical: `/courts/${c.slug}` }, openGraph: { title, description } };
+  return pageMeta({
+    title: `${c.name}: delays and visitor info`,
+    description: fitDescription(
+      `${c.name}: address, phone and opening times.`,
+      `${fmtInt(a.caseload.open)} cases waiting in the ${a.name} area (${quarterEnd(a.caseload.asOf)}).`,
+      a.trials.ineffectiveRate != null && `${fmtPct(a.trials.ineffectiveRate)} of trials didn’t go ahead as planned.`,
+    ),
+    path: `/courts/${c.slug}`,
+    siteImage: false,
+  });
 }
 
 type Tone = "good" | "warning" | "critical";

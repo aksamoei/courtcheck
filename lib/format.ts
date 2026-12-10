@@ -2,7 +2,7 @@ export const SITE = {
   name: "Court Check",
   url: "https://courtcheck.co.uk",
   tagline:
-    "How busy is your court? Backlogs, trial delays and visitor info for every Crown Court in England and Wales.",
+    "Backlogs, trial delays and visitor information for every Crown Court and magistrates’ court in England and Wales, plus sentencing figures by offence.",
 };
 
 export const fmtInt = (n: number) => n.toLocaleString("en-GB");

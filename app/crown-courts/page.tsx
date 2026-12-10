@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { dataset, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
 import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Crown Court backlogs and trial delays, court by court",
   description:
     "Every Crown Court in England and Wales compared: cases waiting, months of backlog and the share of trials that didn’t go ahead.",
-  alternates: { canonical: "/crown-courts" },
-};
+  path: "/crown-courts",
+});
 
 export default function CrownCourts() {
   const courts = [...getOpenCourts()].sort(

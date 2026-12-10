@@ -4,13 +4,14 @@ import { Breadcrumbs, Section } from "@/components/ui";
 import { SITE, fmtPct, jsonLd } from "@/lib/format";
 import { FINE_BANDS, FINE_LEVELS, explainMaximum, getGuideline, guidelines } from "@/lib/guidelines";
 import { GROUPS, getOffences, sentencing } from "@/lib/sentencing";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Sentencing guidelines for magistrates’ and Crown Courts",
   description:
     "Sentencing guideline ranges for ABH, drink driving, theft and 30+ offences, magistrates’ fine bands and guilty plea discounts, with the sentences courts gave.",
-  alternates: { canonical: "/sentencing-guidelines" },
-};
+  path: "/sentencing-guidelines",
+});
 
 const th = "border-b border-rule px-3 py-2 text-left align-bottom font-medium text-ink-2";
 const td = "border-b border-rule px-3 py-2 align-top";

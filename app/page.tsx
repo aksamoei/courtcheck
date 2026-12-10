@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Search } from "@/components/search";
 import { Section } from "@/components/ui";
 import { REGIONS, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
-import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
+import { SITE, fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 import { getMagsCourts } from "@/lib/magistrates";
 import { searchItems } from "@/lib/search-items";
 import { fmtTerm, getOffence, getOffences, sentencing } from "@/lib/sentencing";
+import { pageMeta } from "@/lib/seo";
 
 const POPULAR = [
   "speeding",
@@ -39,7 +40,12 @@ function Ledger({ rows }: { rows: { href: string; name: string; value: string; u
   );
 }
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMeta({
+  title: `${SITE.name}: how busy is your court?`,
+  description: SITE.tagline,
+  path: "/",
+  absolute: true,
+});
 
 export default function Home() {
   const courts = getOpenCourts();
