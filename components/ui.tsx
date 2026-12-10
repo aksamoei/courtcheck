@@ -16,11 +16,11 @@ export function StatTile({
 }) {
   const icon = { good: "✓", warning: "!", critical: "▲" };
   return (
-    <div className="rounded-lg border border-rule bg-surface p-4">
-      <div className="text-sm text-ink-2">{label}</div>
-      <div className="mt-1 text-3xl font-semibold tabular">{value}</div>
+    <div className="border-t-2 border-ink pt-3">
+      <div className="text-sm font-medium text-ink-2">{label}</div>
+      <div className="mt-1 font-serif text-[2.6rem] font-medium leading-none tracking-tight tabular">{value}</div>
       {status && (
-        <div className="mt-2 inline-flex items-center gap-1.5 text-sm text-ink">
+        <div className="mt-2.5 inline-flex items-center gap-1.5 text-sm text-ink">
           <span
             aria-hidden
             className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold text-white"
@@ -40,14 +40,24 @@ export function StatTile({
 export function TrialOutcomeBar({ t }: { t: TrialSummary }) {
   const parts = [
     { key: "effective", label: "Went ahead", value: t.effective, color: "var(--series-1)" },
-    { key: "cracked", label: "Cracked (ended without trial, e.g. late guilty plea)", value: t.cracked, color: "var(--series-2)" },
-    { key: "ineffective", label: "Ineffective (didn't go ahead, re-listed)", value: t.ineffective, color: "var(--series-3)" },
+    {
+      key: "cracked",
+      label: "Cracked (ended without trial, e.g. late guilty plea)",
+      value: t.cracked,
+      color: "var(--series-2)",
+    },
+    {
+      key: "ineffective",
+      label: "Ineffective (didn’t go ahead, re-listed)",
+      value: t.ineffective,
+      color: "var(--series-3)",
+    },
   ];
   const total = t.listed || 1;
   return (
     <figure>
       <div
-        className="flex h-7 w-full gap-[2px]"
+        className="flex h-5 w-full gap-[2px]"
         role="img"
         aria-label={parts.map((p) => `${p.label}: ${fmtPct(p.value / total)}`).join(", ")}
       >
@@ -56,11 +66,9 @@ export function TrialOutcomeBar({ t }: { t: TrialSummary }) {
             <div
               key={p.key}
               title={`${p.label}: ${fmtInt(p.value)} (${fmtPct(p.value / total)})`}
-              className="flex items-center rounded px-2 text-xs font-semibold text-white"
+              className="rounded-sm"
               style={{ width: `${(p.value / total) * 100}%`, background: p.color }}
-            >
-              {p.value / total >= 0.12 ? fmtPct(p.value / total) : ""}
-            </div>
+            />
           ) : null,
         )}
       </div>
@@ -114,8 +122,11 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
 
 export function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mt-12 scroll-mt-8">
-      <h2 className="font-serif text-2xl font-semibold tracking-tight">{title}</h2>
+    <section id={id} className="mt-14 scroll-mt-8">
+      <h2 className="flex items-baseline gap-3 font-serif text-[1.85rem] font-semibold leading-tight tracking-tight">
+        <span aria-hidden className="inline-block h-[3px] w-5 shrink-0 -translate-y-[0.3em] bg-ribbon" />
+        {title}
+      </h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -145,25 +156,67 @@ function sharePct(r: number): string {
   return `${(r * 100).toFixed(r > 0 && r < 0.0095 ? 1 : 0)}%`;
 }
 
-/** Horizontal bars for parts of one whole: label, bar, count and share. */
-export function BarList({ items, total, labelWidth = "13rem" }: { items: { label: string; count: number }[]; total: number; labelWidth?: string }) {
-  const max = Math.max(...items.map((i) => i.count), 1);
+/**
+ * Horizontal bars: label, bar, value. Values sit in their own right-aligned
+ * column so they line up; on narrow screens the bar drops below the label.
+ * With `total`, values are shares of the whole plus the count.
+ */
+export function BarList({ items, total }: { items: { label: string; count: number }[]; total?: number }) {
+  const shown = items.filter((o) => o.count > 0);
+  const max = Math.max(...shown.map((i) => i.count), 1);
   return (
-    <ul className="max-w-2xl space-y-1.5 text-sm">
-      {items.filter((o) => o.count > 0).map((o) => (
-        <li key={o.label} className="grid items-center gap-3" style={{ gridTemplateColumns: `minmax(8rem, ${labelWidth}) 1fr` }}>
+    <ul className="max-w-2xl space-y-2.5 text-sm sm:space-y-1.5">
+      {shown.map((o) => (
+        <li
+          key={o.label}
+          className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 ${
+            total != null
+              ? "sm:grid-cols-[minmax(8rem,13rem)_1fr_8rem]"
+              : "sm:grid-cols-[minmax(8rem,13rem)_1fr_3.5rem]"
+          }`}
+        >
           <span className="text-ink-2">{o.label}</span>
-          <span className="flex items-center gap-2">
-            {o.count > 0 && (
-              <span className="h-3 rounded-r" style={{ width: `${(o.count / max) * 75}%`, background: "var(--series-1)" }} />
+          <span className="col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+            <span
+              className="block h-2.5 min-w-[2px] rounded-r-sm sm:h-3"
+              style={{ width: `${(o.count / max) * 100}%`, background: "var(--series-1)" }}
+            />
+          </span>
+          <span className="whitespace-nowrap text-right tabular sm:col-start-3">
+            {total != null ? (
+              <>
+                {total > 0 ? sharePct(o.count / total) : "–"} <span className="text-ink-3">({fmtInt(o.count)})</span>
+              </>
+            ) : (
+              fmtInt(o.count)
             )}
-            <span className="tabular whitespace-nowrap">
-              {total > 0 ? sharePct(o.count / total) : "–"}{" "}
-              <span className="text-ink-3">({fmtInt(o.count)})</span>
-            </span>
           </span>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A framed chart: title, optional note, the chart, then its data table. */
+export function Figure({
+  title,
+  note,
+  table,
+  children,
+}: {
+  title: string;
+  note?: ReactNode;
+  table?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <figure className="min-w-0 rounded-lg border border-rule bg-surface p-4 sm:p-5">
+      <figcaption className="mb-3">
+        <span className="font-semibold">{title}</span>
+        {note && <span className="mt-0.5 block text-sm text-ink-2">{note}</span>}
+      </figcaption>
+      {children}
+      {table}
+    </figure>
   );
 }

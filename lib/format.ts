@@ -1,13 +1,13 @@
 export const SITE = {
   name: "Court Check",
   url: "https://courtcheck.co.uk",
-  tagline: "How busy is your court? Backlogs, trial delays and visitor info for every Crown Court in England and Wales.",
+  tagline:
+    "How busy is your court? Backlogs, trial delays and visitor info for every Crown Court in England and Wales.",
 };
 
 export const fmtInt = (n: number) => n.toLocaleString("en-GB");
 
-export const fmtPct = (r: number | null | undefined, dp = 0) =>
-  r == null ? "–" : `${(r * 100).toFixed(dp)}%`;
+export const fmtPct = (r: number | null | undefined, dp = 0) => (r == null ? "–" : `${(r * 100).toFixed(dp)}%`);
 
 export const fmtMonths = (m: number | null | undefined) => (m == null ? "–" : `${m.toFixed(1)} months`);
 
@@ -31,7 +31,10 @@ export function quarterEnd(q: string): string {
 }
 
 /** Comparison words for a value against the national figure (higher = worse). */
-export function compareWord(value: number, nationalValue: number): "much worse" | "worse" | "about the same" | "better" | "much better" {
+export function compareWord(
+  value: number,
+  nationalValue: number,
+): "much worse" | "worse" | "about the same" | "better" | "much better" {
   const r = value / nationalValue;
   if (r >= 1.3) return "much worse";
   if (r >= 1.08) return "worse";
@@ -42,4 +45,14 @@ export function compareWord(value: number, nationalValue: number): "much worse" 
 
 export function jsonLd(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, "\\u003c");
+}
+
+/** "2026-12-10T12:36:00Z" -> "10 December 2026" */
+export function fmtDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/London",
+  });
 }

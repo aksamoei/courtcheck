@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 
 type Point = { label: string; value: number };
 type Format = "int" | "pct" | "months" | "gbp";
@@ -12,9 +12,8 @@ const FORMATS: Record<Format, (v: number) => string> = {
   gbp: (v) => `£${Math.round(v).toLocaleString("en-GB")}`,
 };
 
-const W = 640;
-const H = 220;
-const PAD = { top: 16, right: 56, bottom: 28, left: 48 };
+const PAD = { top: 18, right: 58, bottom: 30, left: 50 };
+const FONT = 12; // px, constant at every width: the SVG is drawn 1:1 with its box
 
 /** Clean axis: a round step (1, 2 or 5 × 10^n) and a max that is a whole number of steps. */
 function axis(v: number): { max: number; ticks: number[] } {
@@ -27,32 +26,71 @@ function axis(v: number): { max: number; ticks: number[] } {
   return { max: n * step, ticks: Array.from({ length: n + 1 }, (_, i) => i * step) };
 }
 
-function Tooltip({ x, y, children }: { x: number; y: number; children: React.ReactNode }) {
-  // x, y in % of the chart box
+/** Width of the chart's box in CSS px, so text never scales with the drawing. */
+function useWidth(ref: RefObject<HTMLDivElement | null>): number {
+  const [w, setW] = useState(640);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.round(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return w;
+}
+
+const heightFor = (w: number) => (w < 480 ? 200 : 240);
+
+/** Which x labels fit: all, or every nth, always keeping the last. */
+function labelEvery(count: number, innerWidth: number, labelWidth: number): (i: number) => boolean {
+  const step = Math.max(1, Math.ceil((count * labelWidth) / innerWidth));
+  return (i) => (count - 1 - i) % step === 0;
+}
+
+function Tooltip({ x, y, children }: { x: number; y: number; children: ReactNode }) {
   return (
     <div
       role="presentation"
-      className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md border border-rule bg-surface px-2.5 py-1.5 text-xs shadow-sm whitespace-nowrap"
-      style={{ left: `${x}%`, top: `calc(${y}% - 10px)` }}
+      className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-sm border border-ink bg-surface px-2.5 py-1.5 text-xs shadow-[2px_2px_0_var(--ink)]"
+      style={{ left: x, top: y - 12 }}
     >
       {children}
     </div>
   );
 }
 
-/** Single-series line chart with area wash, crosshair + tooltip, and end label. */
-export function LineChart({
-  points,
-  format: fmt = "int",
-  title,
+function YAxis({
+  ticks,
+  y,
+  w,
+  format,
 }: {
-  points: Point[];
-  format?: Format;
-  title: string;
+  ticks: number[];
+  y: (v: number) => number;
+  w: number;
+  format: (v: number) => string;
 }) {
+  return (
+    <>
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={PAD.left} x2={w - PAD.right} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeWidth={1} />
+          <text x={PAD.left - 10} y={y(t)} dy="0.32em" textAnchor="end" fontSize={FONT} fill="var(--ink-3)">
+            {format(t)}
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** Single-series line chart with area wash, crosshair + tooltip, and end label. */
+export function LineChart({ points, format: fmt = "int", title }: { points: Point[]; format?: Format; title: string }) {
   const format = FORMATS[fmt];
+  const box = useRef<HTMLDivElement>(null);
+  const W = useWidth(box);
+  const H = heightFor(W);
   const [hover, setHover] = useState<number | null>(null);
-  const ref = useRef<SVGSVGElement>(null);
   const id = useId();
   const { max, ticks } = axis(Math.max(...points.map((p) => p.value)));
   const iw = W - PAD.left - PAD.right;
@@ -60,23 +98,29 @@ export function LineChart({
   const x = (i: number) => PAD.left + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw);
   const y = (v: number) => PAD.top + ih - (v / max) * ih;
   const quarterly = points.some((p) => /Q\d$/.test(p.label));
+  const xs = points.map((p, i) => ({
+    i,
+    text: quarterly ? (p.label.endsWith("Q1") ? p.label.slice(0, 4) : null) : p.label,
+  }));
+  const yearly = xs.filter((l) => l.text);
+  const showYear = labelEvery(yearly.length, iw, 40);
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
   const area = `${line}L${x(points.length - 1)},${PAD.top + ih}L${x(0)},${PAD.top + ih}Z`;
   const last = points[points.length - 1];
 
   function onMove(e: React.PointerEvent<SVGSVGElement>) {
-    const box = ref.current!.getBoundingClientRect();
-    const px = ((e.clientX - box.left) / box.width) * W;
-    const i = Math.round(((px - PAD.left) / iw) * (points.length - 1));
+    const r = e.currentTarget.getBoundingClientRect();
+    const i = Math.round(((e.clientX - r.left - PAD.left) / iw) * (points.length - 1));
     setHover(Math.max(0, Math.min(points.length - 1, i)));
   }
 
   return (
-    <div className="relative">
+    <div ref={box} className="relative">
       <svg
-        ref={ref}
+        width={W}
+        height={H}
         viewBox={`0 0 ${W} ${H}`}
-        className="w-full h-auto touch-none select-none"
+        className="block max-w-full touch-pan-y select-none"
         role="img"
         aria-labelledby={id}
         tabIndex={0}
@@ -89,42 +133,57 @@ export function LineChart({
         onBlur={() => setHover(null)}
       >
         <title id={id}>{title}</title>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--ink-3)">
-              {format(t)}
+        <YAxis ticks={ticks} y={y} w={W} format={format} />
+        {yearly.map((l, k) =>
+          showYear(k) ? (
+            <text key={l.i} x={x(l.i)} y={H - 8} textAnchor="middle" fontSize={FONT} fill="var(--ink-3)">
+              {l.text}
             </text>
-          </g>
-        ))}
-        {points.map((p, i) =>
-          quarterly ? (
-            p.label.endsWith("Q1") ? (
-              <text key={p.label} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
-                {p.label.slice(0, 4)}
-              </text>
-            ) : null
-          ) : (
-            <text key={p.label} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
-              {p.label}
-            </text>
-          ),
+          ) : null,
         )}
         <path d={area} fill="var(--series-1)" opacity={0.1} />
-        <path d={line} fill="none" stroke="var(--series-1)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-        <circle cx={x(points.length - 1)} cy={y(last.value)} r={4} fill="var(--series-1)" stroke="var(--surface-1)" strokeWidth={2} />
-        <text x={x(points.length - 1) + 8} y={y(last.value)} dy="0.32em" fontSize={12} fontWeight={600} fill="var(--ink)">
+        <path
+          d={line}
+          fill="none"
+          stroke="var(--series-1)"
+          strokeWidth={2}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <circle
+          cx={x(points.length - 1)}
+          cy={y(last.value)}
+          r={4}
+          fill="var(--series-1)"
+          stroke="var(--surface-1)"
+          strokeWidth={2}
+        />
+        <text
+          x={x(points.length - 1) + 8}
+          y={y(last.value)}
+          dy="0.32em"
+          fontSize={FONT + 1}
+          fontWeight={600}
+          fill="var(--ink)"
+        >
           {format(last.value)}
         </text>
         {hover != null && (
-          <g>
+          <g pointerEvents="none">
             <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + ih} stroke="var(--ink-3)" strokeWidth={1} />
-            <circle cx={x(hover)} cy={y(points[hover].value)} r={5} fill="var(--series-1)" stroke="var(--surface-1)" strokeWidth={2} />
+            <circle
+              cx={x(hover)}
+              cy={y(points[hover].value)}
+              r={5}
+              fill="var(--series-1)"
+              stroke="var(--surface-1)"
+              strokeWidth={2}
+            />
           </g>
         )}
       </svg>
       {hover != null && (
-        <Tooltip x={(x(hover) / W) * 100} y={(y(points[hover].value) / H) * 100}>
+        <Tooltip x={x(hover)} y={y(points[hover].value)}>
           <span className="text-ink-2">{points[hover].label}</span>{" "}
           <span className="font-semibold tabular">{format(points[hover].value)}</span>
         </Tooltip>
@@ -146,6 +205,9 @@ export function ColumnChart({
   reference?: { value: number; label: string };
 }) {
   const format = FORMATS[fmt];
+  const box = useRef<HTMLDivElement>(null);
+  const W = useWidth(box);
+  const H = heightFor(W);
   const [hover, setHover] = useState<number | null>(null);
   const id = useId();
   const { max, ticks } = axis(Math.max(...points.map((p) => p.value), reference?.value ?? 0));
@@ -156,25 +218,26 @@ export function ColumnChart({
   const cx = (i: number) => PAD.left + band * i + band / 2;
   const y = (v: number) => PAD.top + ih - (v / max) * ih;
   const r = 4;
+  const showLabel = labelEvery(points.length, iw, 40);
 
   return (
-    <div className="relative">
+    <div ref={box} className="relative">
       {reference && (
-        <div className="mb-1 flex items-center gap-2 text-xs text-ink-2">
-          <span aria-hidden className="inline-block h-px w-5" style={{ background: "var(--ink-2)" }} />
+        <div className="mb-2 flex items-center gap-2 text-xs text-ink-2">
+          <span aria-hidden className="inline-block h-0 w-5 border-t border-dashed border-ink-2" />
           {reference.label}
         </div>
       )}
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none" role="img" aria-labelledby={id}>
+      <svg
+        width={W}
+        height={H}
+        viewBox={`0 0 ${W} ${H}`}
+        className="block max-w-full select-none"
+        role="img"
+        aria-labelledby={id}
+      >
         <title id={id}>{title}</title>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="var(--grid)" strokeWidth={1} />
-            <text x={PAD.left - 8} y={y(t)} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--ink-3)">
-              {format(t)}
-            </text>
-          </g>
-        ))}
+        <YAxis ticks={ticks} y={y} w={W} format={format} />
         {points.map((p, i) => {
           const top = y(p.value);
           const h = PAD.top + ih - top;
@@ -194,9 +257,11 @@ export function ColumnChart({
               {/* hit target larger than the mark */}
               <rect x={cx(i) - band / 2} y={PAD.top} width={band} height={ih} fill="transparent" />
               <path d={d} fill="var(--series-1)" opacity={hover == null || hover === i ? 1 : 0.55} />
-              <text x={cx(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
-                {p.label}
-              </text>
+              {showLabel(i) && (
+                <text x={cx(i)} y={H - 8} textAnchor="middle" fontSize={FONT} fill="var(--ink-3)">
+                  {p.label}
+                </text>
+              )}
             </g>
           );
         })}
@@ -209,11 +274,12 @@ export function ColumnChart({
             y2={y(reference.value)}
             stroke="var(--ink-2)"
             strokeWidth={1}
+            strokeDasharray="4 3"
           />
         )}
       </svg>
       {hover != null && (
-        <Tooltip x={(cx(hover) / W) * 100} y={(y(points[hover].value) / H) * 100}>
+        <Tooltip x={cx(hover)} y={y(points[hover].value) + (reference ? 26 : 0)}>
           <span className="text-ink-2">{points[hover].label}</span>{" "}
           <span className="font-semibold tabular">{format(points[hover].value)}</span>
         </Tooltip>

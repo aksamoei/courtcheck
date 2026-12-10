@@ -62,7 +62,8 @@ export function getOffence(slug: string): Offence | undefined {
 /** Average custodial term as words: "8.4 months" or "3.2 years". */
 export function fmtTerm(months: number | null | undefined): string {
   if (months == null) return "–";
-  return months >= 24 ? `${(months / 12).toFixed(1)} years` : `${months.toFixed(1)} months`;
+  const one = (n: number) => n.toFixed(1).replace(/\.0$/, "");
+  return months >= 24 ? `${one(months / 12)} years` : `${one(months)} months`;
 }
 
 export const fmtGbp = (n: number | null | undefined) => (n == null ? "–" : `£${Math.round(n).toLocaleString("en-GB")}`);

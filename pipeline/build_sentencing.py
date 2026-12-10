@@ -65,7 +65,7 @@ OFFENCES = [
     dict(slug="causing-serious-injury-by-dangerous-driving", name="Causing serious injury by dangerous driving", group="Motoring", cls=["4.12"],
          about="Dangerous driving that causes someone serious injury."),
     dict(slug="causing-death-by-dangerous-driving", name="Causing death by dangerous driving", group="Motoring", cls=["4.4"],
-         about="Dangerous driving that causes someone's death."),
+         about="Dangerous driving that causes someone’s death."),
     # Violence
     dict(slug="common-assault", name="Common assault", group="Violence", ho=["10501"],
          about="Assault or battery that causes no lasting injury."),
@@ -99,7 +99,7 @@ OFFENCES = [
     dict(slug="robbery", name="Robbery", group="Theft and property", cls=["34"],
          about="Theft using force, or the threat of force, against a person."),
     dict(slug="criminal-damage", name="Criminal damage", group="Theft and property", cls=["149"],
-         about="Destroying or damaging someone else's property without lawful excuse."),
+         about="Destroying or damaging someone else’s property without lawful excuse."),
     dict(slug="fraud-by-false-representation", name="Fraud by false representation (cards and online banking)", group="Theft and property", cls=["53C"],
          about="Fraud using cheques, payment cards or online bank accounts by making a false representation."),
     # Drugs and weapons

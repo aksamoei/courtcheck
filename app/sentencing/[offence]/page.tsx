@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
-import { BarList, Breadcrumbs, DataTable, Section, StatTile } from "@/components/ui";
+import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile } from "@/components/ui";
 import { SITE, fmtInt, fmtPct, jsonLd } from "@/lib/format";
 import { getCourts } from "@/lib/courts";
 import { fmtGbp, fmtTerm, getOffence, getOffences, pfaForLcjb, sentencing, type Offence } from "@/lib/sentencing";
 
-const MIN_PART = 20; // fewer cases than this in a sub-group: don't break it down
+const MIN_PART = 20; // fewer cases than this in a sub-group: don’t break it down
 
 export function generateStaticParams() {
   return getOffences().map((o) => ({ offence: o.slug }));
@@ -42,8 +42,11 @@ export async function generateMetadata({ params }: PageProps<"/sentencing/[offen
   const { custody } = counts(o);
   const l = o.latest;
   const title = `${o.name}: average sentence and chance of prison`;
-  const bits = [`${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} in England and Wales (${sentencing.latestLabel}).`];
-  if (l.custodyRate != null) bits.push(`${fmtPct(l.custodyRate, l.custodyRate < 0.01 ? 1 : 0)} went straight to prison`);
+  const bits = [
+    `${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} in England and Wales (${sentencing.latestLabel}).`,
+  ];
+  if (l.custodyRate != null)
+    bits.push(`${fmtPct(l.custodyRate, l.custodyRate < 0.01 ? 1 : 0)} went straight to prison`);
   if (custody >= MIN_PART && l.avgCustodyMonths != null) bits[1] += `, for ${fmtTerm(l.avgCustodyMonths)} on average.`;
   else if (bits[1]) bits[1] += ".";
   if (l.avgFine != null) bits.push(`Average fine ${fmtGbp(l.avgFine)}.`);
@@ -60,12 +63,19 @@ function headline(o: Offence): string {
   const l = o.latest;
   const { by, top, custody } = counts(o);
   const share = (n: number) => fmtPct(n / l.sentenced, n > 0 && n / l.sentenced < 0.01 ? 1 : 0);
-  const parts = [`In the year from ${sentencing.latestLabel}, ${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} in England and Wales.`];
+  const parts = [
+    `In the year from ${sentencing.latestLabel}, ${fmtInt(l.sentenced)} people were sentenced for ${lower(o.name)} in England and Wales.`,
+  ];
   if (top.key === "custody") {
-    parts.push(`${custody / l.sentenced >= 0.5 ? "Most" : "The largest group"} (${share(custody)}) were sent straight to prison${l.avgCustodyMonths != null ? `, for an average of ${fmtTerm(l.avgCustodyMonths)}` : ""}.`);
+    parts.push(
+      `${custody / l.sentenced >= 0.5 ? "Most" : "The largest group"} (${share(custody)}) were sent straight to prison${l.avgCustodyMonths != null ? `, for an average of ${fmtTerm(l.avgCustodyMonths)}` : ""}.`,
+    );
   } else {
     parts.push(`The most common sentence was ${AS_NOUN[top.key]} (${share(top.count)}).`);
-    if (custody > 0) parts.push(`${share(custody)} were sent straight to prison${by.suspended ? ` and ${share(by.suspended)} got a suspended sentence` : ""}.`);
+    if (custody > 0)
+      parts.push(
+        `${share(custody)} were sent straight to prison${by.suspended ? ` and ${share(by.suspended)} got a suspended sentence` : ""}.`,
+      );
   }
   return parts.join(" ");
 }
@@ -81,7 +91,9 @@ function faqs(o: Offence) {
   list.push({
     q: `What is the usual sentence for ${name}?`,
     a: `Of the ${fmtInt(l.sentenced)} people sentenced for ${name} in England and Wales from ${sentencing.latestLabel}, the most common outcome was ${AS_NOUN[top.key]} (${share(top.count)}).${
-      others.length ? ` Other common outcomes: ${others.map((x) => `${AS_NOUN[x.key]} (${share(x.count)})`).join(", ")}.` : ""
+      others.length
+        ? ` Other common outcomes: ${others.map((x) => `${AS_NOUN[x.key]} (${share(x.count)})`).join(", ")}.`
+        : ""
     }`,
   });
   list.push({
@@ -94,13 +106,15 @@ function faqs(o: Offence) {
               ? `, with an average sentence of ${fmtTerm(l.avgCustodyMonths)}. That is the length the court gave, not the time actually spent in prison, which is usually shorter because of release on licence`
               : ""
           }.${
-            custody >= MIN_PART && l.avgCustodyMonths == null ? " Most prison sentences for this offence are life sentences, which are not included in average lengths." : ""
+            custody >= MIN_PART && l.avgCustodyMonths == null
+              ? " Most prison sentences for this offence are life sentences, which are not included in average lengths."
+              : ""
           }${by.suspended ? ` A further ${share(by.suspended)} received a suspended sentence, which means prison only if they reoffend or break its conditions.` : ""}`,
   });
   if (fines >= MIN_PART && l.avgFine != null)
     list.push({
       q: `What is the average fine for ${name}?`,
-      a: `The average fine was ${fmtGbp(l.avgFine)}, across the ${fmtInt(fines)} people fined for ${name} (${share(fines)} of those sentenced). Fines are based on the offence's seriousness and the offender's income, and court costs and a victim surcharge are usually added.`,
+      a: `The average fine was ${fmtGbp(l.avgFine)}, across the ${fmtInt(fines)} people fined for ${name} (${share(fines)} of those sentenced). Fines are based on the offence’s seriousness and the offender’s income, and court costs and a victim surcharge are usually added.`,
     });
   if (l.disqualified != null && l.pointsOnly != null && l.disqualified + l.pointsOnly > 0)
     list.push({
@@ -119,7 +133,7 @@ function faqs(o: Offence) {
   }
   list.push({
     q: `How do courts decide the sentence for ${name}?`,
-    a: `Courts in England and Wales must follow the Sentencing Council's guidelines. These set out how to assess the harm caused and how blameworthy the offender was, then adjust for factors such as previous convictions and an early guilty plea. These figures show what happened across all cases, not what will happen in any one case. If you are facing a charge, get advice from a solicitor.`,
+    a: `Courts in England and Wales must follow the Sentencing Council’s guidelines. These set out how to assess the harm caused and how blameworthy the offender was, then adjust for factors such as previous convictions and an early guilty plea. These figures show what happened across all cases, not what will happen in any one case. If you are facing a charge, get advice from a solicitor.`,
   });
   return list;
 }
@@ -149,7 +163,11 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
   const courtsByArea = new Map<string, { slug: string; name: string }[]>();
   for (const c of getCourts()) {
     const p = pfaForLcjb(c.lcjb);
-    if (p) courtsByArea.set(p, [...(courtsByArea.get(p) ?? []), { slug: c.slug, name: c.name.replace(/ Crown Court$/, "") }]);
+    if (p)
+      courtsByArea.set(p, [
+        ...(courtsByArea.get(p) ?? []),
+        { slug: c.slug, name: c.name.replace(/ Crown Court$/, "") },
+      ]);
   }
   const related = getOffences().filter((x) => x.group === o.group && x.slug !== o.slug);
   const url = `${SITE.url}/sentencing/${o.slug}`;
@@ -166,10 +184,20 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
   if (showCustody) {
     tiles.push(prisonTile);
     if (l.avgCustodyMonths != null)
-      tiles.push({ label: "Average prison sentence", value: fmtTerm(l.avgCustodyMonths), note: "Length given, not time served" });
-    else if (mostlyLife) tiles.push({ label: "Usual prison sentence", value: "Life", note: "Life sentences aren't included in averages" });
+      tiles.push({
+        label: "Average prison sentence",
+        value: fmtTerm(l.avgCustodyMonths),
+        note: "Length given, not time served",
+      });
+    else if (mostlyLife)
+      tiles.push({ label: "Usual prison sentence", value: "Life", note: "Life sentences aren’t included in averages" });
   }
-  if (showFines) tiles.push({ label: "Average fine", value: fmtGbp(l.avgFine), note: `${pctShort(fines / l.sentenced)} were fined` });
+  if (showFines)
+    tiles.push({
+      label: "Average fine",
+      value: fmtGbp(l.avgFine),
+      note: `${pctShort(fines / l.sentenced)} were fined`,
+    });
   if (motoring)
     tiles.splice(showCustody ? 3 : tiles.length, 0, {
       label: "Banned from driving",
@@ -181,7 +209,7 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
     tiles.push({
       label: `People sentenced, ${first.year}`,
       value: fmtInt(first.sentenced),
-      note: `${l.sentenced >= first.sentenced ? "Up" : "Down"} ${fmtPct(Math.abs(l.sentenced - first.sentenced) / first.sentenced)} since (${first.label})`,
+      note: `${first.label}. ${l.sentenced >= first.sentenced ? "Up" : "Down"} ${fmtPct(Math.abs(l.sentenced - first.sentenced) / first.sentenced)} since.`,
     });
 
   const ld = [
@@ -217,10 +245,15 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <Breadcrumbs items={[{ href: "/sentencing", label: "Sentencing" }, { label: o.name }]} />
 
-      <header className="mt-4">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight">{o.name}: what sentences do people get?</h1>
+      <header className="mt-6">
+        <p className="eyebrow">Sentencing · {o.group}</p>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+          {o.name}: what sentences do people get?
+        </h1>
         <p className="mt-2 max-w-3xl text-ink-2">{o.about}</p>
-        <p className="mt-6 max-w-3xl text-xl leading-relaxed">{headline(o)}</p>
+        <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">
+          {headline(o)}
+        </p>
       </header>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -231,8 +264,8 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
 
       <Section id="outcomes" title="What sentences people received">
         <p className="mb-4 max-w-3xl text-ink-2">
-          The main sentence for each of the {fmtInt(l.sentenced)} people sentenced from {sentencing.latestLabel}. Where a court
-          gives more than one, the most severe is counted.
+          The main sentence for each of the {fmtInt(l.sentenced)} people sentenced from {sentencing.latestLabel}. Where
+          a court gives more than one, the most severe is counted.
         </p>
         <BarList items={l.outcomes} total={l.sentenced} />
       </Section>
@@ -240,13 +273,10 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
       {showCustody && (
         <Section id="prison" title="How long prison sentences were">
           <p className="mb-4 max-w-3xl text-ink-2">
-            Length of the {fmtInt(custody)} immediate prison sentences given. Most people serve part of the sentence in prison and
-            the rest on licence in the community.
+            Length of the {fmtInt(custody)} immediate prison sentences given. Most people serve part of the sentence in
+            prison and the rest on licence in the community.
           </p>
-          <BarList
-            items={l.custodyLengths}
-            total={l.custodyLengths.reduce((s, b) => s + b.count, 0)}
-          />
+          <BarList items={l.custodyLengths} total={l.custodyLengths.reduce((s, b) => s + b.count, 0)} />
         </Section>
       )}
 
@@ -262,93 +292,98 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
       {motoring && l.banLengths && l.disqualified! >= MIN_PART && (
         <Section id="bans" title="Driving bans">
           <p className="mb-4 max-w-3xl text-ink-2">
-            {fmtInt(l.disqualified!)} people ({pctShort(l.disqualified! / l.sentenced)}) were disqualified from driving and{" "}
-            {fmtInt(l.pointsOnly!)} ({pctShort(l.pointsOnly! / l.sentenced)}) had points added without a ban. Length of bans
-            where recorded:
+            {fmtInt(l.disqualified!)} people ({pctShort(l.disqualified! / l.sentenced)}) were disqualified from driving
+            and {fmtInt(l.pointsOnly!)} ({pctShort(l.pointsOnly! / l.sentenced)}) had points added without a ban. Length
+            of bans where recorded:
           </p>
           <BarList items={l.banLengths} total={l.banLengths.reduce((s, b) => s + b.count, 0)} />
         </Section>
       )}
 
       <Section id="trend" title="How sentencing has changed">
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2">
           {custodyShare > 0 && trendCustody.length > 1 && (
-            <div>
-              <h3 className="font-semibold">Share sent straight to prison</h3>
-              <div className="mt-2 rounded-lg border border-rule bg-surface p-3">
-                <LineChart
-                  title={`Share of people sentenced for ${lower(o.name)} who were sent straight to prison, by year ending June`}
-                  format="pct"
-                  points={trendCustody.map((t) => ({ label: String(t.year), value: t.custodyRate! }))}
+            <Figure
+              title="Share sent straight to prison"
+              table={
+                <DataTable
+                  caption="Immediate custody rate by year"
+                  head={["Year", "Sentenced", "Sent to prison"]}
+                  rows={trendCustody.map((t) => [t.label, t.sentenced, pctShort(t.custodyRate)])}
                 />
-              </div>
-              <DataTable
-                caption="Immediate custody rate by year"
-                head={["Year", "Sentenced", "Sent to prison"]}
-                rows={trendCustody.map((t) => [t.label, t.sentenced, pctShort(t.custodyRate)])}
+              }
+            >
+              <LineChart
+                title={`Share of people sentenced for ${lower(o.name)} who were sent straight to prison, by year ending June`}
+                format="pct"
+                points={trendCustody.map((t) => ({ label: String(t.year), value: t.custodyRate! }))}
               />
-            </div>
+            </Figure>
           )}
           {showCustody && trendTerm.length > 1 ? (
-            <div>
-              <h3 className="font-semibold">Average prison sentence (months)</h3>
-              <div className="mt-2 rounded-lg border border-rule bg-surface p-3">
-                <LineChart
-                  title={`Average prison sentence for ${lower(o.name)}, months, by year ending June`}
-                  format="months"
-                  points={trendTerm.map((t) => ({ label: String(t.year), value: t.avgCustodyMonths! }))}
+            <Figure
+              title="Average prison sentence"
+              note="Months"
+              table={
+                <DataTable
+                  caption="Average custodial sentence by year"
+                  head={["Year", "Average sentence"]}
+                  rows={trendTerm.map((t) => [t.label, fmtTerm(t.avgCustodyMonths)])}
                 />
-              </div>
-              <DataTable
-                caption="Average custodial sentence by year"
-                head={["Year", "Average sentence"]}
-                rows={trendTerm.map((t) => [t.label, fmtTerm(t.avgCustodyMonths)])}
+              }
+            >
+              <LineChart
+                title={`Average prison sentence for ${lower(o.name)}, months, by year ending June`}
+                format="months"
+                points={trendTerm.map((t) => ({ label: String(t.year), value: t.avgCustodyMonths! }))}
               />
-            </div>
+            </Figure>
           ) : (
             showFines &&
             trendFine.length > 1 && (
-              <div>
-                <h3 className="font-semibold">Average fine</h3>
-                <div className="mt-2 rounded-lg border border-rule bg-surface p-3">
-                  <LineChart
-                    title={`Average fine for ${lower(o.name)}, by year ending June`}
-                    format="gbp"
-                    points={trendFine.map((t) => ({ label: String(t.year), value: t.avgFine! }))}
+              <Figure
+                title="Average fine"
+                table={
+                  <DataTable
+                    caption="Average fine by year"
+                    head={["Year", "Average fine"]}
+                    rows={trendFine.map((t) => [t.label, fmtGbp(t.avgFine)])}
                   />
-                </div>
-                <DataTable
-                  caption="Average fine by year"
-                  head={["Year", "Average fine"]}
-                  rows={trendFine.map((t) => [t.label, fmtGbp(t.avgFine)])}
+                }
+              >
+                <LineChart
+                  title={`Average fine for ${lower(o.name)}, by year ending June`}
+                  format="gbp"
+                  points={trendFine.map((t) => ({ label: String(t.year), value: t.avgFine! }))}
                 />
-              </div>
+              </Figure>
             )
           )}
-          <div>
-            <h3 className="font-semibold">People sentenced</h3>
-            <div className="mt-2 rounded-lg border border-rule bg-surface p-3">
-              <ColumnChart
-                title={`People sentenced for ${lower(o.name)} each year ending June`}
-                format="int"
-                points={o.trend.map((t) => ({ label: String(t.year), value: t.sentenced }))}
+          <Figure
+            title="People sentenced"
+            table={
+              <DataTable
+                caption="People sentenced by year"
+                head={["Year", "Sentenced"]}
+                rows={o.trend.map((t) => [t.label, t.sentenced])}
               />
-            </div>
-            <DataTable
-              caption="People sentenced by year"
-              head={["Year", "Sentenced"]}
-              rows={o.trend.map((t) => [t.label, t.sentenced])}
+            }
+          >
+            <ColumnChart
+              title={`People sentenced for ${lower(o.name)} each year ending June`}
+              format="int"
+              points={o.trend.map((t) => ({ label: String(t.year), value: t.sentenced }))}
             />
-          </div>
+          </Figure>
         </div>
         <p className="mt-3 text-sm text-ink-3">Years run from July to June; 2026 means July 2025 to June 2026.</p>
       </Section>
 
       <Section id="areas" title="By police force area">
         <p className="mb-4 max-w-3xl text-ink-2">
-          Where the case was dealt with, by police force area, from {sentencing.latestLabel}. Rates are shown only where at least{" "}
-          {sentencing.minArea} people were sentenced. Differences between areas partly reflect the mix of cases, not just how strict
-          local courts are.
+          Where the case was dealt with, by police force area, from {sentencing.latestLabel}. Rates are shown only where
+          at least {sentencing.minArea} people were sentenced. Differences between areas partly reflect the mix of
+          cases, not just how strict local courts are.
         </p>
         <div className="overflow-x-auto rounded-lg border border-rule bg-surface">
           <table className="w-full border-collapse text-sm tabular">
@@ -438,8 +473,8 @@ export default async function OffencePage({ params }: PageProps<"/sentencing/[of
           Ministry of Justice, Criminal Justice System statistics
         </a>{" "}
         (Outcomes by Offence, {sentencing.latestLabel}), people only, excluding companies. Covers MoJ offence{" "}
-        {o.mojLabels.length === 1 ? "category" : "categories"}: {o.mojLabels.join("; ")}. This is general information, not legal
-        advice.{" "}
+        {o.mojLabels.length === 1 ? "category" : "categories"}: {o.mojLabels.join("; ")}. This is general information,
+        not legal advice.{" "}
         <Link className="link" href="/about-the-data">
           About the data
         </Link>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
-import { Breadcrumbs, DataTable, Section, StatTile, TrialOutcomeBar } from "@/components/ui";
+import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile, TrialOutcomeBar } from "@/components/ui";
 import { dataset, getCourt, getCourts, national, nearbyCourts, type Court } from "@/lib/courts";
 import { CROWN_COURT_OFFENCES, fmtTerm, getOffence, pfaForLcjb, pfaLabel, sentencing } from "@/lib/sentencing";
 import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
@@ -17,9 +17,45 @@ export async function generateMetadata({ params }: PageProps<"/courts/[slug]">):
   if (!c) return {};
   const title = `${c.name}: waiting times, trial delays and visitor info`;
   const description = `${fmtInt(c.caseload.open)} cases waiting at ${c.name} (${quarterEnd(c.caseload.asOf)}). ${
-    c.trials.ineffectiveRate != null ? `${fmtPct(c.trials.ineffectiveRate)} of trials didn't go ahead as planned. ` : ""
+    c.trials.ineffectiveRate != null ? `${fmtPct(c.trials.ineffectiveRate)} of trials didn’t go ahead as planned. ` : ""
   }Address, phone, opening times and what to expect.`;
   return { title, description, alternates: { canonical: `/courts/${c.slug}` }, openGraph: { title, description } };
+}
+
+/** MoJ reason labels: "Prosecution not ready-other" -> "Prosecution not ready: other". */
+function tidyReason(r: string): string {
+  return r
+    .replace(/\s+-\s+/, ": ")
+    .replace(/-other\b/i, ": other")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Phone lines a Crown Court visitor needs: drop fax, DX and other jurisdictions' lines, and repeats. */
+const NOT_FOR_VISITORS =
+  /fax|^dx$|family|social security|single justice|county|civil|magistrates|mediation|finances|payments|enforcement|tribunal/i;
+function usefulPhones(phones: Court["phones"]): Court["phones"] {
+  const seen = new Set<string>();
+  return phones.filter((p) => {
+    const key = p.number.replace(/\s/g, "");
+    if (NOT_FOR_VISITORS.test(p.label) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** "09:00-17:00" -> "9am to 5pm"; anything else is left as published. */
+function tidyHours(h: string): string {
+  const t = (hh: string, mm: string) => {
+    const n = Number(hh);
+    const suffix = n >= 12 ? "pm" : "am";
+    const h12 = n % 12 || 12;
+    return mm === "00" ? `${h12}${suffix}` : `${h12}:${mm}${suffix}`;
+  };
+  return h.replace(
+    /\b(\d{1,2})[:.](\d{2})\s*(?:-|–|to)\s*(\d{1,2})[:.](\d{2})\b/g,
+    (_, a, b, c2, d) => `${t(a, b)} to ${t(c2, d)}`,
+  );
 }
 
 type Tone = "good" | "warning" | "critical";
@@ -27,7 +63,9 @@ function toneFor(word: ReturnType<typeof compareWord>): Tone {
   return word === "much worse" ? "critical" : word === "worse" ? "warning" : "good";
 }
 const vsNational = (word: ReturnType<typeof compareWord>) =>
-  word === "about the same" ? "About the national average" : `${word[0].toUpperCase()}${word.slice(1)} than the national average`;
+  word === "about the same"
+    ? "About the national average"
+    : `${word[0].toUpperCase()}${word.slice(1)} than the national average`;
 
 function headline(c: Court): string {
   const parts: string[] = [];
@@ -115,7 +153,8 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
   const termPair = (here: number | null, ew: number | null) => {
     if (here == null || ew == null) return fmtTerm(here);
     const years = Math.max(here, ew) >= 24;
-    const f = (m: number) => (years ? `${(m / 12).toFixed(1)} years` : `${m.toFixed(1)} months`);
+    const one = (n: number) => n.toFixed(1).replace(/\.0$/, "");
+    const f = (m: number) => (years ? `${one(m / 12)} years` : `${one(m)} months`);
     return (
       <>
         {f(here)} <span className="text-ink-3">({f(ew)})</span>
@@ -128,10 +167,10 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         .map((o) => ({ o, a: o.areas.find((x) => x.name === pfa) }))
         .filter((r) => r.a && r.a.custodyRate != null)
     : [];
+  const phones = usefulPhones(c.phones);
   const enquiries = c.phones.find((p) => /enquir/i.test(p.label)) ?? c.phones[0];
   const govuk = c.govukSlug ? `https://www.find-court-tribunal.service.gov.uk/courts/${c.govukSlug}` : null;
-  const mapUrl =
-    c.lat != null ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}` : null;
+  const mapUrl = c.lat != null ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}` : null;
 
   const ld = [
     {
@@ -172,8 +211,11 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <Breadcrumbs items={[{ href: "/crown-courts", label: "Crown Courts" }, { label: c.name }]} />
 
-      <header className="mt-4">
-        <h1 className="font-serif text-4xl font-semibold tracking-tight">{c.name}</h1>
+      <header className="mt-6">
+        <p className="eyebrow">
+          Crown Court · {c.region} · {c.lcjb.replace(" LCJB", "")}
+        </p>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{c.name}</h1>
         <p className="mt-2 text-ink-2">
           {[...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ")}
           {mapUrl && (
@@ -193,7 +235,9 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
             </>
           )}
         </p>
-        <p className="mt-6 max-w-3xl text-xl leading-relaxed">{headline(c)}</p>
+        <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">
+          {headline(c)}
+        </p>
       </header>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -217,7 +261,7 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
           }
         />
         <StatTile
-          label="Trials that didn't go ahead"
+          label="Trials that didn’t go ahead"
           value={fmtPct(t.ineffectiveRate)}
           status={trialWord ? { tone: toneFor(trialWord), text: vsNational(trialWord) } : undefined}
           note={
@@ -235,39 +279,31 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
 
       <Section id="backlog" title="How many cases are waiting">
         <p className="max-w-3xl text-ink-2">
-          Open cases at the end of each quarter: cases received by the court that haven&apos;t yet been completed.
-          Over the last 12 months the court received {fmtInt(cl.receipts12m)} cases and completed{" "}
-          {fmtInt(cl.disposals12m)}
+          Open cases at the end of each quarter: cases received by the court that haven’t yet been completed. Over the
+          last 12 months the court received {fmtInt(cl.receipts12m)} cases and completed {fmtInt(cl.disposals12m)}
           {cl.disposals12m < cl.receipts12m ? ", so the queue grew." : ", so the queue shrank."}
         </p>
-        <div className="mt-4 rounded-lg border border-rule bg-surface p-4">
-          <LineChart
-            title={`Open cases at ${c.name} by quarter`}
-            points={cl.series.map((p) => ({ label: p.q, value: p.open }))}
-          />
-          <DataTable
-            caption={`Cases received, completed and open at ${c.name} by quarter`}
-            head={["Quarter", "Received", "Completed", "Open at end"]}
-            rows={cl.series.map((p) => [p.q, p.receipts, p.disposals, p.open])}
-          />
+        <div className="mt-5">
+          <Figure
+            title="Open cases at the end of each quarter"
+            table={
+              <DataTable
+                caption={`Cases received, completed and open at ${c.name} by quarter`}
+                head={["Quarter", "Received", "Completed", "Open at end"]}
+                rows={cl.series.map((p) => [p.q, p.receipts, p.disposals, p.open])}
+              />
+            }
+          >
+            <LineChart
+              title={`Open cases at ${c.name} by quarter`}
+              points={cl.series.map((p) => ({ label: p.q, value: p.open }))}
+            />
+          </Figure>
         </div>
         {cl.openByOffence.length > 0 && (
-          <div className="mt-6">
-            <h3 className="font-semibold">What the waiting cases are for</h3>
-            <ul className="mt-3 max-w-xl space-y-1.5 text-sm">
-              {cl.openByOffence.slice(0, 8).map((o) => (
-                <li key={o.group} className="grid grid-cols-[11rem_1fr] items-center gap-3">
-                  <span className="text-ink-2">{o.group}</span>
-                  <span className="flex items-center gap-2">
-                    <span
-                      className="h-3 rounded-r"
-                      style={{ width: `${(o.open / cl.openByOffence[0].open) * 100}%`, background: "var(--series-1)" }}
-                    />
-                    <span className="tabular">{fmtInt(o.open)}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8">
+            <h3 className="mb-3 font-semibold">What the waiting cases are for</h3>
+            <BarList items={cl.openByOffence.slice(0, 8).map((o) => ({ label: o.group, count: o.open }))} />
           </div>
         )}
       </Section>
@@ -276,98 +312,116 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         <p className="max-w-3xl text-ink-2">
           What happened to the {fmtInt(t.listed)} trials listed at {c.name} from {t.period}.
         </p>
-        <div className="mt-4 rounded-lg border border-rule bg-surface p-4">
+        <div className="mt-5 rounded-lg border border-rule bg-surface p-4 sm:p-5">
           <TrialOutcomeBar t={t} />
         </div>
         {t.topIneffectiveReasons.length > 0 && (
-          <div className="mt-6">
-            <h3 className="font-semibold">Why trials didn&apos;t go ahead</h3>
-            <ol className="mt-2 max-w-3xl list-decimal space-y-1 pl-5 text-sm">
-              {t.topIneffectiveReasons.map((r) => (
-                <li key={r.reason}>
-                  {r.reason} <span className="text-ink-2 tabular">({fmtInt(r.count)})</span>
-                </li>
-              ))}
-            </ol>
+          <div className="mt-8">
+            <h3 className="mb-3 font-semibold">Why trials didn’t go ahead</h3>
+            <BarList items={t.topIneffectiveReasons.map((r) => ({ label: tidyReason(r.reason), count: r.count }))} />
           </div>
         )}
         {t.yearly.length > 1 && (
-          <div className="mt-6 rounded-lg border border-rule bg-surface p-4">
-            <h3 className="font-semibold">Share of trials that didn&apos;t go ahead, by year</h3>
-            <ColumnChart
-              title={`Ineffective trial rate at ${c.name} by year`}
-              points={t.yearly.map((y) => ({ label: String(y.year), value: y.ineffectiveRate ?? 0 }))}
-              format="pct"
-              reference={
-                national.trials.ineffectiveRate != null
-                  ? { value: national.trials.ineffectiveRate, label: `National average, last 12 months: ${fmtPct(national.trials.ineffectiveRate)}` }
-                  : undefined
+          <div className="mt-8">
+            <Figure
+              title="Share of trials that didn’t go ahead, by year"
+              table={
+                <DataTable
+                  caption="Ineffective trial rate by year"
+                  head={["Year", "Trials listed", "Didn’t go ahead"]}
+                  rows={t.yearly.map((y) => [String(y.year), y.listed, fmtPct(y.ineffectiveRate, 1)])}
+                />
               }
-            />
-            <DataTable
-              caption="Ineffective trial rate by year"
-              head={["Year", "Trials listed", "Didn't go ahead"]}
-              rows={t.yearly.map((y) => [String(y.year), y.listed, fmtPct(y.ineffectiveRate, 1)])}
-            />
+            >
+              <ColumnChart
+                title={`Ineffective trial rate at ${c.name} by year`}
+                points={t.yearly.map((y) => ({ label: String(y.year), value: y.ineffectiveRate ?? 0 }))}
+                format="pct"
+                reference={
+                  national.trials.ineffectiveRate != null
+                    ? {
+                        value: national.trials.ineffectiveRate,
+                        label: `National average, last 12 months: ${fmtPct(national.trials.ineffectiveRate)}`,
+                      }
+                    : undefined
+                }
+              />
+            </Figure>
           </div>
         )}
       </Section>
 
       <Section id="visiting" title="Visiting the court">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="space-y-4 text-sm">
-            <div>
-              <h3 className="font-semibold">Address</h3>
-              <p className="mt-1">
+        <div className="grid gap-8 md:grid-cols-[5fr_6fr]">
+          <dl className="divide-y divide-rule self-start rounded-lg border border-rule bg-surface text-sm">
+            <div className="px-4 py-3.5 sm:px-5">
+              <dt className="eyebrow">Address</dt>
+              <dd className="mt-1.5">
                 {[...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ")}
-              </p>
+                {mapUrl && (
+                  <>
+                    {" · "}
+                    <a className="link" href={mapUrl}>
+                      Map
+                    </a>
+                  </>
+                )}
+              </dd>
             </div>
             {c.openingTimes.length > 0 && (
-              <div>
-                <h3 className="font-semibold">Opening times</h3>
-                <ul className="mt-1">
-                  {c.openingTimes.map((o, i) => (
-                    // GOV.UK data can repeat a label with different hours (e.g. Crown vs County counter)
-                    <li key={`${i}-${o.label}`}>
-                      {o.label}: {o.hours}
-                    </li>
-                  ))}
-                </ul>
+              <div className="px-4 py-3.5 sm:px-5">
+                <dt className="eyebrow">Opening times</dt>
+                <dd className="mt-1.5">
+                  <ul className="space-y-0.5">
+                    {c.openingTimes.map((o, i) => (
+                      // GOV.UK data can repeat a label with different hours (e.g. Crown vs County counter)
+                      <li key={`${i}-${o.label}`} className="flex justify-between gap-4">
+                        <span className="text-ink-2">{o.label}</span>
+                        <span className="tabular">{tidyHours(o.hours)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             )}
-            {c.phones.length > 0 && (
-              <div>
-                <h3 className="font-semibold">Phone</h3>
-                <ul className="mt-1">
-                  {c.phones.map((p, i) => (
-                    <li key={`${i}-${p.number}`}>
-                      {p.label}:{" "}
-                      <a className="link tabular" href={`tel:${p.number.replace(/\s/g, "")}`}>
-                        {p.number}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+            {phones.length > 0 && (
+              <div className="px-4 py-3.5 sm:px-5">
+                <dt className="eyebrow">Phone</dt>
+                <dd className="mt-1.5">
+                  <ul className="space-y-0.5">
+                    {phones.map((p, i) => (
+                      <li key={`${i}-${p.number}`} className="flex justify-between gap-4">
+                        <span className="text-ink-2">{p.label}</span>
+                        <a className="link whitespace-nowrap tabular" href={`tel:${p.number.replace(/\s/g, "")}`}>
+                          {p.number}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             )}
-            <div>
-              <h3 className="font-semibold">Who&apos;s in court today</h3>
-              <p className="mt-1">
-                Daily hearing lists are published by HMCTS on the{" "}
+            <div className="px-4 py-3.5 sm:px-5">
+              <dt className="eyebrow">Who’s in court today</dt>
+              <dd className="mt-1.5">
+                Hearing lists are published on the{" "}
                 <a className="link" href="https://www.court-tribunal-hearings.service.gov.uk/">
                   Court and Tribunal Hearings service
                 </a>
                 , usually the afternoon before.
-              </p>
+              </dd>
             </div>
-          </div>
+          </dl>
           {c.facilities.length > 0 && (
             <div className="text-sm">
-              <h3 className="font-semibold">Facilities</h3>
-              <ul className="mt-1 space-y-1.5">
+              <h3 className="eyebrow">Facilities</h3>
+              <ul className="mt-2 divide-y divide-rule">
                 {c.facilities.map((f, i) => (
-                  <li key={`${i}-${f.name}`}>
-                    <span className="font-medium">{f.name}.</span> <span className="text-ink-2">{f.detail}</span>
+                  <li key={`${i}-${f.name}`} className="py-2">
+                    <span className="font-medium">{f.name}</span>
+                    {f.detail && f.detail.toLowerCase() !== f.name.toLowerCase() && (
+                      <span className="mt-0.5 block text-ink-2">{f.detail}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -388,9 +442,9 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
       {pfa && sentRows.length > 0 && (
         <Section id="sentencing" title="Sentences in this area">
           <p className="max-w-3xl text-ink-2">
-            Sentencing figures are published by police force area, not by court. {c.name} is in {pfaLabel(pfa)}. These are
-            sentences for common Crown Court offences there from {sentencing.latestLabel}, from all courts in the area
-            (including magistrates&apos; courts), compared with England and Wales.
+            Sentencing figures are published by police force area, not by court. {c.name} is in {pfaLabel(pfa)}. These
+            are sentences for common Crown Court offences there from {sentencing.latestLabel}, from all courts in the
+            area (including magistrates’ courts), compared with England and Wales.
           </p>
           <div className="mt-4 overflow-x-auto rounded-lg border border-rule bg-surface">
             <table className="w-full min-w-[38rem] border-collapse text-sm tabular">
@@ -399,7 +453,9 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
                   <th className="border-b border-rule px-3 py-2 font-medium">Offence</th>
                   <th className="border-b border-rule px-3 py-2 text-right font-medium">Sentenced here</th>
                   <th className="border-b border-rule px-3 py-2 text-right font-medium">Sent to prison (E&amp;W)</th>
-                  <th className="border-b border-rule px-3 py-2 text-right font-medium">Average prison sentence (E&amp;W)</th>
+                  <th className="border-b border-rule px-3 py-2 text-right font-medium">
+                    Average prison sentence (E&amp;W)
+                  </th>
                 </tr>
               </thead>
               <tbody>

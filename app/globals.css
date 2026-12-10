@@ -1,16 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * Court Check: "brief and ribbon".
+ * Warm parchment, near-black ink, and one accent: the pink ribbon English
+ * barristers tie their briefs with. Chart colours stay on the validated
+ * dataviz palette; status colours are reserved for status.
+ */
 :root {
   color-scheme: light;
-  --paper: #fbfaf7;
-  --surface-1: #ffffff;
-  --ink: #191919;
-  --ink-2: #555555;
-  --ink-3: #7a7a7a;
-  --rule: #e6e3dc;
-  --grid: #ececec;
-  --accent: #1757ac;
-  --accent-soft: #e8f0fb;
+  --paper: #f5f1e8;
+  --paper-2: #ece6d8;
+  --surface-1: #fffdf8;
+  --ink: #1c1d22;
+  --ink-2: #4d4f57;
+  --ink-3: #636469; /* 4.5:1+ on every light surface */
+  --rule: #ddd5c4;
+  --grid: #e8e2d5;
+  --masthead: #1c1d22;
+  --masthead-ink: #f5f1e8;
+  --ribbon: #c8416e;
+  --ribbon-ink: #a02f57; /* ribbon for text on paper: 5.9:1 */
+  --ribbon-soft: #f6e3e8;
+  --accent: var(--ink);
+  --accent-soft: #ebe4d3;
 
   /* chart series (dataviz reference palette, validated) */
   --series-1: #257de0;
@@ -25,15 +37,21 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --paper: #121212;
-    --surface-1: #191919;
-    --ink: #efefef;
-    --ink-2: #b4b4b4;
-    --ink-3: #9c9c9c;
-    --rule: #2e2e2e;
-    --grid: #2c2c2c;
-    --accent: #6aabf1;
-    --accent-soft: #1b2a3d;
+    --paper: #16171b;
+    --paper-2: #1e1f24;
+    --surface-1: #1d1e23;
+    --ink: #eeeae1;
+    --ink-2: #b9b6ae;
+    --ink-3: #9a978f;
+    --rule: #34353b;
+    --grid: #2c2d33;
+    --masthead: #0e0f12;
+    --masthead-ink: #eeeae1;
+    --ribbon: #e0638d;
+    --ribbon-ink: #ee86a8;
+    --ribbon-soft: #3a2029;
+    --accent: var(--ink);
+    --accent-soft: #26272d;
     --series-1: #338ced;
     --series-2: #e76624;
     --series-3: #00a888;
@@ -42,6 +60,7 @@
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
   --color-surface: var(--surface-1);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
@@ -49,8 +68,16 @@
   --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --color-ribbon: var(--ribbon);
+  --color-ribbon-ink: var(--ribbon-ink);
+  --color-ribbon-soft: var(--ribbon-soft);
+  --color-masthead: var(--masthead);
+  --color-masthead-ink: var(--masthead-ink);
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  /* crisper corners than the Tailwind defaults: paper, not app tiles */
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
 }
 
 body {
@@ -58,12 +85,78 @@ body {
   color: var(--ink);
 }
 
-.tabular {
-  font-variant-numeric: tabular-nums;
+h1,
+h2,
+h3.font-serif {
+  text-wrap: balance;
 }
 
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Links: ink text, ribbon underline. */
 a.link {
-  color: var(--accent);
+  color: var(--ink);
   text-decoration: underline;
+  text-decoration-color: var(--ribbon);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
+}
+a.link:hover {
+  color: var(--ribbon-ink);
+}
+
+/* Small-caps label above a section title. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Ledger row: name, dotted leader, value. */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1.5px dotted var(--rule);
+  transform: translateY(-0.3em);
+}
+
+/* In the base layer so components can override it with utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ribbon);
+    outline-offset: 2px;
+  }
+}
+
+/* In tables, rows of underlines are noise: show the ribbon on hover only. */
+table a.link {
+  text-decoration-color: transparent;
+}
+table a.link:hover,
+table a.link:focus-visible {
+  text-decoration-color: var(--ribbon);
+}
+
+/* Wide tables on small screens: keep the row label in view while scrolling sideways. */
+@media (max-width: 639px) {
+  .overflow-x-auto > table :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface-1);
+    box-shadow: 1px 0 0 var(--rule);
+    min-width: 9rem;
+  }
+  .overflow-x-auto > table tr.bg-accent-soft > :first-child {
+    background: var(--accent-soft);
+  }
+}
+
+/* The search box draws its own focus (the frame's shadow turns ribbon). */
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
 }

@@ -1,7 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Newsreader, Public_Sans } from "next/font/google";
 import Link from "next/link";
+import { Suspense } from "react";
+import { Logo, LogoMark } from "@/components/logo";
+import { Links, NavLinks, type NavItem } from "@/components/nav";
 import { SITE } from "@/lib/format";
 import "./globals.css";
+
+const serif = Newsreader({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+const sans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -10,43 +23,80 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, locale: "en_GB", type: "website" },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1c1d22" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0f12" },
+  ],
+};
+
+const NAV: NavItem[] = [
+  { href: "/crown-courts", label: "Crown Courts", match: ["/crown-courts", "/courts"] },
+  { href: "/sentencing", label: "Sentencing", match: ["/sentencing"] },
+  { href: "/about-the-data", label: "About the data", match: ["/about-the-data"] },
+];
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className="h-full antialiased">
-      <body className="min-h-full flex flex-col font-sans">
-        <header className="border-b border-rule bg-surface">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-            <Link href="/" className="font-serif text-xl font-semibold tracking-tight">
-              Court Check
+    <html lang="en-GB" className={`h-full antialiased ${serif.variable} ${sans.variable}`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-sm bg-ribbon px-4 py-2 font-medium text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-3"
+        >
+          Skip to content
+        </a>
+        <header className="bg-masthead text-masthead-ink">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5">
+            <Link href="/" aria-label={`${SITE.name} home`} className="rounded-sm">
+              <Logo />
             </Link>
-            <nav className="flex gap-5 text-sm text-ink-2">
-              <Link href="/crown-courts" className="hover:text-ink">
-                Crown Courts
-              </Link>
-              <Link href="/sentencing" className="hover:text-ink">
-                Sentencing
-              </Link>
-              <Link href="/about-the-data" className="hover:text-ink">
-                About the data
-              </Link>
+            <nav aria-label="Main" className="flex gap-5 text-sm">
+              <Suspense fallback={<Links items={NAV} />}>
+                <NavLinks items={NAV} />
+              </Suspense>
             </nav>
           </div>
+          <div aria-hidden className="h-[3px] bg-ribbon" />
         </header>
-        <main className="flex-1">{children}</main>
-        <footer className="mt-16 border-t border-rule bg-surface text-sm text-ink-2">
-          <div className="mx-auto max-w-5xl space-y-2 px-4 py-8">
-            <p>
-              Court statistics: Ministry of Justice, Criminal court statistics quarterly. Sentencing: Ministry of Justice,
-              Criminal Justice System statistics. Court details: GOV.UK Find a court or tribunal. All used under the{" "}
-              <a className="link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">
-                Open Government Licence v3.0
-              </a>
-              .
-            </p>
-            <p>
-              Court Check is independent. It is not affiliated with HM Courts &amp; Tribunals Service or the Ministry of
-              Justice, and nothing here is legal advice. Always follow the instructions in your court letter.
-            </p>
+
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+
+        <footer className="mt-20 border-t border-rule bg-paper-2 text-sm text-ink-2">
+          <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 md:grid-cols-[1fr_2fr]">
+            <div>
+              <div className="flex items-center gap-2.5 text-ink">
+                <LogoMark className="h-8 w-8" background />
+                <span className="font-serif text-lg font-semibold">{SITE.name}</span>
+              </div>
+              <p className="mt-3 max-w-xs">Official court statistics for England and Wales, made readable.</p>
+              <ul className="mt-4 space-y-1">
+                {NAV.map((n) => (
+                  <li key={n.href}>
+                    <Link href={n.href} className="link">
+                      {n.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="space-y-3">
+              <p>
+                Court statistics: Ministry of Justice, Criminal court statistics quarterly. Sentencing: Ministry of
+                Justice, Criminal Justice System statistics. Court details: GOV.UK Find a court or tribunal. All used
+                under the{" "}
+                <a className="link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">
+                  Open Government Licence v3.0
+                </a>
+                .
+              </p>
+              <p>
+                {SITE.name} is independent. It is not affiliated with HM Courts &amp; Tribunals Service or the Ministry
+                of Justice, and nothing here is legal advice. Always follow the instructions in your court letter.
+              </p>
+            </div>
           </div>
         </footer>
       </body>

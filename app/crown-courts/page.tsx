@@ -6,26 +6,53 @@ import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Crown Court backlogs and trial delays, court by court",
   description:
-    "Every Crown Court in England and Wales compared: cases waiting, months of backlog and the share of trials that didn't go ahead.",
+    "Every Crown Court in England and Wales compared: cases waiting, months of backlog and the share of trials that didn’t go ahead.",
   alternates: { canonical: "/crown-courts" },
 };
 
 export default function CrownCourts() {
-  const courts = [...getCourts()].sort(
-    (a, b) => (b.caseload.backlogMonths ?? -1) - (a.caseload.backlogMonths ?? -1),
-  );
+  const courts = [...getCourts()].sort((a, b) => (b.caseload.backlogMonths ?? -1) - (a.caseload.backlogMonths ?? -1));
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="font-serif text-4xl font-semibold tracking-tight">Crown Courts compared</h1>
+      <h1 className="font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+        Crown Courts compared
+      </h1>
       <p className="mt-3 max-w-3xl text-ink-2">
-        All {courts.length} Crown Courts in England and Wales, sorted by how many months of cases are waiting.
-        Caseload at the {quarterEnd(national.asOf)}; trials {national.trials.period}. Source:{" "}
+        All {courts.length} Crown Courts in England and Wales, sorted by how many months of cases are waiting. Caseload
+        at the {quarterEnd(national.asOf)}; trials {national.trials.period}. Source:{" "}
         <a className="link" href={dataset.source.url}>
           Ministry of Justice
         </a>
         .
       </p>
-      <div className="mt-6 overflow-x-auto rounded-lg border border-rule bg-surface">
+      <p className="mt-6 flex items-baseline justify-between gap-4 bg-accent-soft px-3 py-2.5 font-semibold sm:hidden">
+        <span>England and Wales</span>
+        <span className="tabular">{national.backlogMonths.toFixed(1)} months</span>
+      </p>
+      <ol className="divide-y divide-rule border-b border-rule sm:hidden">
+        {courts.map((c) => (
+          <li key={c.slug}>
+            <Link href={`/courts/${c.slug}`} className="flex items-baseline justify-between gap-4 py-3">
+              <span>
+                <span className="font-medium underline decoration-ribbon decoration-[1.5px] underline-offset-[3px]">
+                  {c.name.replace(/ Crown Court$/, "")}
+                </span>
+                <span className="mt-0.5 block text-sm text-ink-2 tabular">
+                  {fmtInt(c.caseload.open)} open
+                  {c.trials.listed >= 100 && ` · ${fmtPct(c.trials.ineffectiveRate)} trials not going ahead`}
+                </span>
+              </span>
+              <span className="shrink-0 text-right">
+                <span className="font-serif text-xl font-semibold tabular">
+                  {c.caseload.backlogMonths?.toFixed(1) ?? "–"}
+                </span>
+                <span className="block text-xs text-ink-3">months</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6 hidden overflow-x-auto rounded-lg border border-rule bg-surface sm:block">
         <table className="w-full border-collapse text-sm tabular">
           <thead>
             <tr className="text-left text-ink-2">
