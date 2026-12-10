@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "@/components/search";
 import { Section } from "@/components/ui";
-import { REGIONS, getOpenCourts, national, shortName } from "@/lib/courts";
+import { REGIONS, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
 import { fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 import { searchItems } from "@/lib/search-items";
 import { fmtTerm, getOffence, getOffences, sentencing } from "@/lib/sentencing";
@@ -54,15 +54,10 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: ruled like a legal pad, with the docket slip alongside. */}
-      <section
-        className="border-b border-rule"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(to bottom, transparent 0 2.4rem, var(--grid) 2.4rem calc(2.4rem + 1px))",
-        }}
-      >
-        <div className="mx-auto grid max-w-5xl items-center gap-12 px-4 pb-14 pt-12 md:grid-cols-[7fr_5fr] md:pt-16">
+      {/* Hero: the real national backlog rises behind the headline. */}
+      <section className="relative overflow-hidden border-b border-rule">
+        <BacklogCurve />
+        <div className="relative mx-auto grid max-w-5xl items-center gap-12 px-4 pb-16 pt-12 md:grid-cols-[7fr_5fr] md:pt-16">
           <div>
             <p className="eyebrow">Crown Courts and sentencing · England and Wales</p>
             <h1 className="mt-4 font-serif text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
@@ -209,6 +204,60 @@ export default function Home() {
             ))}
           </div>
         </Section>
+      </div>
+    </>
+  );
+}
+
+/** Every court's open caseload added up by quarter, drawn as a faint curve behind the hero. */
+function BacklogCurve() {
+  const totals = new Map<string, number>();
+  for (const c of getCourts()) for (const p of c.caseload.series) totals.set(p.q, (totals.get(p.q) ?? 0) + p.open);
+  const pts = [...totals.entries()].sort(([a], [b]) => a.localeCompare(b));
+  if (pts.length < 2) return null;
+  const vals = pts.map(([, v]) => v);
+  const lo = Math.min(...vals) * 0.85;
+  const hi = Math.max(...vals);
+  const W = 1000;
+  const H = 300;
+  const xy = vals.map((v, i) => [(i / (vals.length - 1)) * W, H - ((v - lo) / (hi - lo)) * H * 0.8] as const);
+  const line = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+  const rise = vals[vals.length - 1] / vals[0] - 1;
+  const first = pts[0][0].slice(0, 4);
+  const last = pts[pts.length - 1][0].slice(0, 4);
+  return (
+    <>
+      <svg
+        aria-hidden
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] w-full"
+      >
+        <defs>
+          <linearGradient id="hero-fade" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="var(--ribbon)" stopOpacity="0" />
+            <stop offset="0.35" stopColor="var(--ribbon)" stopOpacity="0.05" />
+            <stop offset="1" stopColor="var(--ribbon)" stopOpacity="0.11" />
+          </linearGradient>
+          <linearGradient id="hero-line" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="var(--ribbon)" stopOpacity="0.05" />
+            <stop offset="1" stopColor="var(--ribbon)" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
+        <path d={`${line}L${W},${H}L0,${H}Z`} fill="url(#hero-fade)" />
+        <path
+          d={line}
+          fill="none"
+          stroke="url(#hero-line)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <div className="pointer-events-none absolute inset-x-0 bottom-3">
+        <p className="mx-auto max-w-5xl px-4 text-right text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-ribbon-ink">
+          Cases waiting, {first} to {last}: up {Math.round(rise * 100)}%
+        </p>
       </div>
     </>
   );
