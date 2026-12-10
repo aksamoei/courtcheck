@@ -87,6 +87,12 @@ function faqs(c: Court) {
   return list;
 }
 
+// These pages are SEO landing pages, so they must prerender as complete, visible HTML.
+// Reading `params` inside <Suspense> (the instant-navigation fix) would ship a skeleton with
+// the report hidden until JS swaps it in, so we opt this page out of instant-navigation
+// validation instead. Rendering is unchanged: all court pages are still fully prerendered.
+export const instant = false;
+
 export default async function CourtPage({ params }: PageProps<"/courts/[slug]">) {
   const { slug } = await params;
   const c = getCourt(slug);
@@ -300,8 +306,9 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
               <div>
                 <h3 className="font-semibold">Opening times</h3>
                 <ul className="mt-1">
-                  {c.openingTimes.map((o) => (
-                    <li key={o.label}>
+                  {c.openingTimes.map((o, i) => (
+                    // GOV.UK data can repeat a label with different hours (e.g. Crown vs County counter)
+                    <li key={`${i}-${o.label}`}>
                       {o.label}: {o.hours}
                     </li>
                   ))}
@@ -312,8 +319,8 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
               <div>
                 <h3 className="font-semibold">Phone</h3>
                 <ul className="mt-1">
-                  {c.phones.map((p) => (
-                    <li key={p.label + p.number}>
+                  {c.phones.map((p, i) => (
+                    <li key={`${i}-${p.number}`}>
                       {p.label}:{" "}
                       <a className="link tabular" href={`tel:${p.number.replace(/\s/g, "")}`}>
                         {p.number}
@@ -338,8 +345,8 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
             <div className="text-sm">
               <h3 className="font-semibold">Facilities</h3>
               <ul className="mt-1 space-y-1.5">
-                {c.facilities.map((f) => (
-                  <li key={f.name}>
+                {c.facilities.map((f, i) => (
+                  <li key={`${i}-${f.name}`}>
                     <span className="font-medium">{f.name}.</span> <span className="text-ink-2">{f.detail}</span>
                   </li>
                 ))}
