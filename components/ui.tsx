@@ -139,3 +139,31 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
     </nav>
   );
 }
+
+function sharePct(r: number): string {
+  if (r > 0 && r < 0.001) return "<0.1%";
+  return `${(r * 100).toFixed(r > 0 && r < 0.01 ? 1 : 0)}%`;
+}
+
+/** Horizontal bars for parts of one whole: label, bar, count and share. */
+export function BarList({ items, total, labelWidth = "13rem" }: { items: { label: string; count: number }[]; total: number; labelWidth?: string }) {
+  const max = Math.max(...items.map((i) => i.count), 1);
+  return (
+    <ul className="max-w-2xl space-y-1.5 text-sm">
+      {items.filter((o) => o.count > 0).map((o) => (
+        <li key={o.label} className="grid items-center gap-3" style={{ gridTemplateColumns: `minmax(8rem, ${labelWidth}) 1fr` }}>
+          <span className="text-ink-2">{o.label}</span>
+          <span className="flex items-center gap-2">
+            {o.count > 0 && (
+              <span className="h-3 rounded-r" style={{ width: `${(o.count / max) * 75}%`, background: "var(--series-1)" }} />
+            )}
+            <span className="tabular whitespace-nowrap">
+              {total > 0 ? sharePct(o.count / total) : "–"}{" "}
+              <span className="text-ink-3">({fmtInt(o.count)})</span>
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}

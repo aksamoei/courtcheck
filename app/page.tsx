@@ -2,6 +2,9 @@ import Link from "next/link";
 import { StatTile } from "@/components/ui";
 import { REGIONS, getCourts, national } from "@/lib/courts";
 import { SITE, fmtInt, fmtPct, quarterEnd } from "@/lib/format";
+import { getOffence, sentencing } from "@/lib/sentencing";
+
+const POPULAR = ["speeding", "drink-driving", "shoplifting", "common-assault", "actual-bodily-harm", "possession-of-a-knife"];
 
 export default function Home() {
   const courts = getCourts();
@@ -67,6 +70,31 @@ export default function Home() {
           </ol>
         </section>
       </div>
+
+      <section className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold">What sentences do people get?</h2>
+        <p className="mt-2 max-w-2xl text-ink-2">
+          Official figures for every person sentenced in England and Wales, {sentencing.latestLabel}.{" "}
+          <Link href="/sentencing" className="link">
+            All offences
+          </Link>
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {POPULAR.map((slug) => getOffence(slug))
+            .filter((o) => o != null)
+            .map((o) => (
+              <li key={o.slug} className="rounded-lg border border-rule bg-surface p-3 text-sm">
+                <Link href={`/sentencing/${o.slug}`} className="font-medium hover:underline">
+                  {o.name}
+                </Link>
+                <div className="mt-1 text-ink-2 tabular">
+                  {fmtInt(o.latest.sentenced)} sentenced · {fmtPct(o.latest.custodyRate, (o.latest.custodyRate ?? 0) > 0 && (o.latest.custodyRate ?? 0) < 0.01 ? 1 : 0)} to
+                  prison
+                </div>
+              </li>
+            ))}
+        </ul>
+      </section>
 
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-semibold">Find your court</h2>

@@ -4,7 +4,7 @@
 # Commit and push the result, then deploy as usual.
 #
 #   deploy/refresh-data.sh            fetch every set and rebuild
-#   deploy/refresh-data.sh ccsq       court statistics only
+#   deploy/refresh-data.sh ccsq       re-download court statistics only (both builds still run)
 #
 # The MoJ downloads stay on the server in /srv/apps/courtcheck/pipeline/.cache/.
 set -euo pipefail
@@ -18,7 +18,7 @@ echo "==> Syncing pipeline code to $HOST"
 rsync -az --delete --exclude .cache --exclude __pycache__ --exclude '*.log' pipeline/ "$HOST:$REMOTE/pipeline/"
 
 echo "==> Fetching and building on the server (low priority; the server is shared)"
-ssh "$HOST" "cd $REMOTE/pipeline && nice -n 10 ionice -c3 python3 -u fetch.py $* && nice -n 10 python3 -u build_crown.py"
+ssh "$HOST" "cd $REMOTE/pipeline && nice -n 10 ionice -c3 python3 -u fetch.py $* && nice -n 10 python3 -u build_crown.py && nice -n 10 ionice -c3 python3 -u build_sentencing.py"
 
 echo "==> Copying generated data back"
 rsync -az "$HOST:$REMOTE/data/" data/

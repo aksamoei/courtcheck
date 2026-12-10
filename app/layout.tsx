@@ -23,6 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/crown-courts" className="hover:text-ink">
                 Crown Courts
               </Link>
+              <Link href="/sentencing" className="hover:text-ink">
+                Sentencing
+              </Link>
               <Link href="/about-the-data" className="hover:text-ink">
                 About the data
               </Link>
@@ -33,8 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-16 border-t border-rule bg-surface text-sm text-ink-2">
           <div className="mx-auto max-w-5xl space-y-2 px-4 py-8">
             <p>
-              Court statistics: Ministry of Justice, Criminal court statistics quarterly. Court details: GOV.UK Find a
-              court or tribunal. Both used under the{" "}
+              Court statistics: Ministry of Justice, Criminal court statistics quarterly. Sentencing: Ministry of Justice,
+              Criminal Justice System statistics. Court details: GOV.UK Find a court or tribunal. All used under the{" "}
               <a className="link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">
                 Open Government Licence v3.0
               </a>

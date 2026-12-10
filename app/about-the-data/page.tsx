@@ -1,3 +1,4 @@
+import { sentencing } from "@/lib/sentencing";
 import type { Metadata } from "next";
 import { dataset } from "@/lib/courts";
 
@@ -23,6 +24,14 @@ export default function AboutTheData() {
           tool, the trial effectiveness tool and the open case duration tool.
         </li>
         <li>
+          <strong>Sentencing:</strong>{" "}
+          <a className="link" href={sentencing.source.url}>
+            Ministry of Justice, Criminal Justice System statistics quarterly
+          </a>
+          , the Outcomes by Offence data. It counts every person sentenced in England and Wales by offence, police force area
+          and outcome. We exclude companies and public bodies.
+        </li>
+        <li>
           <strong>Addresses, phone numbers, opening times and facilities:</strong>{" "}
           <a className="link" href="https://www.find-court-tribunal.service.gov.uk/">
             GOV.UK Find a court or tribunal
@@ -31,8 +40,9 @@ export default function AboutTheData() {
         </li>
       </ul>
       <p className="mt-3">
-        Both are published under the Open Government Licence v3.0. We update the figures each quarter when new
-        statistics are released. This edition was built on {dataset.generated.slice(0, 10)}.
+        All are published under the Open Government Licence v3.0. We update the figures each quarter when new
+        statistics are released. Court figures were built on {dataset.generated.slice(0, 10)}, sentencing figures on{" "}
+        {sentencing.generated.slice(0, 10)}.
       </p>
 
       <h2 className="mt-8 font-serif text-2xl font-semibold">What the measures mean</h2>
@@ -68,6 +78,35 @@ export default function AboutTheData() {
             The median number of days that open Crown Court trial cases had been waiting since the court received them.
             MoJ publishes this for local criminal justice areas, not individual courts, so it is shown for the area the
             court is in.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Sent straight to prison (custody rate)</dt>
+          <dd className="text-ink-2">
+            People whose main sentence was immediate custody, as a share of everyone sentenced for that offence. Suspended
+            sentences are counted separately. When someone gets more than one sentence, MoJ counts only the most severe.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Average prison sentence</dt>
+          <dd className="text-ink-2">
+            The mean length of immediate custodial sentences given, using MoJ&apos;s own average custodial sentence length
+            measure. Life and indeterminate sentences are excluded. It is the sentence the court gave, not the time spent
+            in prison: most people are released on licence partway through.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Average fine</dt>
+          <dd className="text-ink-2">
+            The mean fine for people whose main sentence was a fine and whose fine amount was recorded. Court costs,
+            compensation and the victim surcharge are not included.
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Police force area and year</dt>
+          <dd className="text-ink-2">
+            Sentencing figures are published by police force area, not by individual court, and for years ending in June. We
+            only show rates for an area where at least {sentencing.minArea} people were sentenced for the offence.
           </dd>
         </div>
       </dl>

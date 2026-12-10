@@ -3,11 +3,13 @@
 import { useId, useRef, useState } from "react";
 
 type Point = { label: string; value: number };
-type Format = "int" | "pct";
+type Format = "int" | "pct" | "months" | "gbp";
 
 const FORMATS: Record<Format, (v: number) => string> = {
   int: (v) => Math.round(v).toLocaleString("en-GB"),
   pct: (v) => `${Math.round(v * 100)}%`,
+  months: (v) => `${Number.isInteger(v) ? v : v.toFixed(1)} mo`,
+  gbp: (v) => `£${Math.round(v).toLocaleString("en-GB")}`,
 };
 
 const W = 640;
@@ -57,6 +59,7 @@ export function LineChart({
   const ih = H - PAD.top - PAD.bottom;
   const x = (i: number) => PAD.left + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw);
   const y = (v: number) => PAD.top + ih - (v / max) * ih;
+  const quarterly = points.some((p) => /Q\d$/.test(p.label));
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
   const area = `${line}L${x(points.length - 1)},${PAD.top + ih}L${x(0)},${PAD.top + ih}Z`;
   const last = points[points.length - 1];
@@ -95,11 +98,17 @@ export function LineChart({
           </g>
         ))}
         {points.map((p, i) =>
-          p.label.endsWith("Q1") ? (
+          quarterly ? (
+            p.label.endsWith("Q1") ? (
+              <text key={p.label} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
+                {p.label.slice(0, 4)}
+              </text>
+            ) : null
+          ) : (
             <text key={p.label} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="var(--ink-3)">
-              {p.label.slice(0, 4)}
+              {p.label}
             </text>
-          ) : null,
+          ),
         )}
         <path d={area} fill="var(--series-1)" opacity={0.1} />
         <path d={line} fill="none" stroke="var(--series-1)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
