@@ -1,0 +1,28 @@
+# /etc/systemd/system/courtcheck.service
+# Runs the live release as user abu, on localhost only; nginx sits in front.
+[Unit]
+Description=Court Check (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=abu
+Group=abu
+WorkingDirectory=/srv/apps/courtcheck/current
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3002
+Restart=on-failure
+RestartSec=5
+# Let in-flight requests finish on restart (Next.js drains on SIGTERM).
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Hardening: the app only needs to read its release and write its own .next cache.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/apps/courtcheck
+
+[Install]
+WantedBy=multi-user.target

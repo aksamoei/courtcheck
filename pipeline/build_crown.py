@@ -251,7 +251,7 @@ def main():
 
     nat_age = open_age.get("England and Wales") or open_age.get("England")
     out = {
-        "generated": dt.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
+        "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": {
             "release": CCSQ_RELEASE,
             "url": f"https://www.gov.uk/government/statistics/{CCSQ_RELEASE}",
