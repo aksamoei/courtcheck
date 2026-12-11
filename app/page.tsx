@@ -5,6 +5,7 @@ import { Section } from "@/components/ui";
 import { REGIONS, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
 import { SITE, fmtInt, fmtPct, quarterEnd } from "@/lib/format";
 import { getCountyCourts } from "@/lib/county";
+import { family } from "@/lib/family";
 import { getMagsCourts } from "@/lib/magistrates";
 import { searchItems } from "@/lib/search-items";
 import { fmtTerm, getOffence, getOffences, sentencing } from "@/lib/sentencing";
@@ -234,24 +235,47 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-8">
-            <Link href="/magistrates-courts" className="link">
-              All {getMagsCourts().length} magistrates’ courts
-            </Link>
-            <span className="text-ink-2">, where almost every criminal case starts.</span>
-          </p>
-          <p className="mt-2">
-            <Link href="/county-courts" className="link">
-              All {getCountyCourts().length} county courts
-            </Link>
-            <span className="text-ink-2">, for civil claims and possession cases.</span>
-          </p>
-          <p className="mt-2">
-            <Link href="/family-courts" className="link">
-              Family courts by area
-            </Link>
-            <span className="text-ink-2">: how long cases about children take.</span>
-          </p>
+          <h3 className="eyebrow mt-12">Other courts</h3>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+            {[
+              {
+                href: "/magistrates-courts",
+                figure: fmtInt(getMagsCourts().length),
+                title: "Magistrates’ courts",
+                text: "Where almost every criminal case starts.",
+              },
+              {
+                href: "/county-courts",
+                figure: fmtInt(getCountyCourts().length),
+                title: "County courts",
+                text: "Civil claims, possession cases and waiting times.",
+              },
+              {
+                href: "/family-courts",
+                figure: fmtInt(Object.keys(family.areas).length),
+                title: "Family court areas",
+                text: "How long cases about children take.",
+              },
+            ].map((x) => (
+              <li key={x.href}>
+                <Link
+                  href={x.href}
+                  className="group flex h-full flex-col rounded-lg border border-rule bg-surface p-4 transition-colors hover:border-ink"
+                >
+                  <span className="font-serif text-[2.2rem] font-medium leading-none tracking-tight tabular">
+                    {x.figure}
+                  </span>
+                  <span className="mt-3 flex items-baseline justify-between gap-2 font-semibold">
+                    {x.title}
+                    <span aria-hidden className="text-ribbon-ink transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
+                  </span>
+                  <span className="mt-1 text-sm text-ink-2">{x.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       </div>
     </>
