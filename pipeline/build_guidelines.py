@@ -104,7 +104,8 @@ G = {
     "causing-death-by-careless-driving": dict(page="causing-death-by-careless-or-inconsiderate-driving", table=0),
     "assaulting-or-obstructing-a-police-officer": dict(
         page="obstruct-resist-a-police-constable-in-execution-of-duty-revised-2017", table=1, head=1,
-        maximum="Level 3 fine (£1,000) and/or one month’s custody",
+        maximum="6 months’ custody for assaulting an officer; one month’s for resisting or obstructing",
+        offenceRange="Conditional discharge – Medium level community order",
         note="This is the guideline for resisting or obstructing an officer. Assaulting an officer is sentenced under the common assault guideline as an assault on an emergency worker."),
     "non-fatal-strangulation": dict(
         page="strangulation-or-suffocation-racially-or-religiously-aggravated-strangulation-or-suffocation", table=0),
