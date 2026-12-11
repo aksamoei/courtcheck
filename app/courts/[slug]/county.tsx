@@ -7,6 +7,7 @@ import { type CountyCourt, county, countyNational, getCountyCourts } from "@/lib
 import { SITE, compareWord, fmtInt, jsonLd, ordinal } from "@/lib/format";
 import { nearest } from "@/lib/magistrates";
 import { fitDescription, pageMeta } from "@/lib/seo";
+import { SameBuilding } from "@/components/same-building";
 
 /** Phone lines a county court visitor doesn't need: the building's other jurisdictions. */
 const NOT_COUNTY =
@@ -251,6 +252,7 @@ export function CountyCourtPage({ c }: { c: CountyCourt }) {
         {c.govukName && tidyName(c.govukName) !== c.name && (
           <p className="mt-1 text-sm text-ink-3">GOV.UK lists this building as {tidyName(c.govukName)}.</p>
         )}
+        <SameBuilding c={c} />
         {lead && (
           <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">{lead}</p>
         )}

@@ -20,6 +20,7 @@ import {
 } from "@/lib/magistrates";
 import { MAGISTRATES_OFFENCES, pfaForLcjb } from "@/lib/sentencing";
 import { fitDescription, pageMeta } from "@/lib/seo";
+import { SameBuilding } from "@/components/same-building";
 
 /** Phone lines a magistrates' court visitor doesn't need: the building's other jurisdictions. */
 const NOT_MAGS = /family|social security|county|civil|crown|mediation|tribunal|probate|divorce|adoption/i;
@@ -310,6 +311,7 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         {c.govukName && tidyName(c.govukName) !== c.name && (
           <p className="mt-1 text-sm text-ink-3">GOV.UK lists this building as {tidyName(c.govukName)}.</p>
         )}
+        <SameBuilding c={c} />
         {lead && (
           <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">{lead}</p>
         )}

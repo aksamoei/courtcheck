@@ -13,6 +13,7 @@ import { CountyCourtPage, countyMetadata } from "./county";
 import { MagistratesCourtPage, magsMetadata } from "./magistrates";
 import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
 import { fitDescription, pageMeta } from "@/lib/seo";
+import { SameBuilding } from "@/components/same-building";
 
 export function generateStaticParams() {
   return [...getCourts(), ...getAllMagsCourts(), ...getAllCountyCourts()].map((c) => ({ slug: c.slug }));
@@ -225,6 +226,7 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
             </>
           )}
         </p>
+        <SameBuilding c={c} />
         <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">
           {headline(c)}
         </p>
