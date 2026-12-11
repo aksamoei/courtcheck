@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Section } from "@/components/ui";
 import { dataset } from "@/lib/courts";
 import { county } from "@/lib/county";
+import { family } from "@/lib/family";
 import { fmtDate } from "@/lib/format";
 import { sentencing } from "@/lib/sentencing";
 import { pageMeta } from "@/lib/seo";
@@ -44,6 +45,13 @@ export default function AboutTheData() {
               </a>
               , the official statistics on civil cases. We use its timeliness and workload data for each county court
               hearing centre.
+            </li>
+            <li>
+              <strong>Family courts:</strong>{" "}
+              <a className="link" href={family.source.url}>
+                Ministry of Justice, Family court statistics quarterly
+              </a>
+              , its Children Act timeliness and open caseload data for each Designated Family Judge area.
             </li>
             <li>
               <strong>Sentencing:</strong>{" "}
@@ -148,6 +156,20 @@ export default function AboutTheData() {
                 were made, and repossessions carried out by county court bailiffs. Accelerated claims are landlord
                 claims made through the accelerated procedure, without a hearing in most cases. A repossession is
                 counted when it happens, which may be many months after the claim.
+              </dd>
+            </div>
+            <div id="family-courts">
+              <dt className="font-semibold">Family courts: how long cases take</dt>
+              <dd className="text-ink-2">
+                MoJ publishes family court timeliness for Designated Family Judge areas, not single courts. For child
+                arrangements (private law) and care cases, we show the average number of weeks from application to the
+                end of the case and the share that finished within 26 weeks, for cases that finished over the last 12
+                months, weighting each quarter by the cases it closed. We place each county court that hears children
+                cases in an area by where it is, following the base courts and areas listed in Cafcass’s review of its
+                local arrangements with Designated Family Judges. Where that isn’t clear, as in London, a court’s page
+                shows its region’s figures instead, and says so. We only quote an area’s figures if at least{" "}
+                {family.minimums.childArrangements} child arrangements or {family.minimums.care} care cases finished in
+                the year.
               </dd>
             </div>
             <div>

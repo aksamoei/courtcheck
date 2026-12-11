@@ -235,6 +235,7 @@ def legacy(c: dict) -> dict:
         "lat": visit.get("lat"),
         "lon": visit.get("lon"),
         "types": types,
+        "areas_of_law": [x["name"] for g in c.get("courtAreasOfLaw") or [] for x in g.get("areasOfLaw") or []],
         "addresses": [{"type": "Visit or contact us", "address": "\n".join(lines),
                        "town": WELSH_TOWNS.get(visit.get("townCity"), visit.get("townCity")), "postcode": visit.get("postcode")}] if visit else [],
         "contacts": [{"description": label(x), "number": x["phoneNumber"].strip(), "explanation": x.get("explanation") or ""}

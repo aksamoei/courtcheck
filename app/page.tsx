@@ -246,6 +246,12 @@ export default function Home() {
             </Link>
             <span className="text-ink-2">, for civil claims and possession cases.</span>
           </p>
+          <p className="mt-2">
+            <Link href="/family-courts" className="link">
+              Family courts by area
+            </Link>
+            <span className="text-ink-2">: how long cases about children take.</span>
+          </p>
         </Section>
       </div>
     </>

@@ -3,6 +3,7 @@ import { dataset, getCourts } from "@/lib/courts";
 import { SITE } from "@/lib/format";
 import { guidelines } from "@/lib/guidelines";
 import { county, getAllCountyCourts } from "@/lib/county";
+import { family } from "@/lib/family";
 import { getAllMagsCourts, mags } from "@/lib/magistrates";
 import { getOffences, sentencing } from "@/lib/sentencing";
 
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/crown-courts`, lastModified, priority: 0.9 },
     { url: `${SITE.url}/magistrates-courts`, lastModified: magsModified, priority: 0.9 },
     { url: `${SITE.url}/county-courts`, lastModified: countyModified, priority: 0.9 },
+    { url: `${SITE.url}/family-courts`, lastModified: new Date(family.generated), priority: 0.9 },
     { url: `${SITE.url}/sentencing`, lastModified: sentencingModified, priority: 0.9 },
     { url: `${SITE.url}/sentencing-guidelines`, lastModified: new Date(guidelines.generated), priority: 0.8 },
     ...getOffences().map((o) => ({

@@ -4,12 +4,16 @@ import { LineChart } from "@/components/charts";
 import { VisitingSection, fullAddress, govukUrl, mapUrl, usefulPhones } from "@/components/court-visit";
 import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile } from "@/components/ui";
 import { type CountyCourt, county, countyNational, getCountyCourts } from "@/lib/county";
-import { SITE, compareWord, fmtInt, jsonLd, ordinal } from "@/lib/format";
+import { SITE, compareWord, fmtInt, fmtPct, jsonLd, ordinal } from "@/lib/format";
 import { nearest } from "@/lib/magistrates";
 import { fitDescription, pageMeta } from "@/lib/seo";
+import { FamilySection } from "@/components/family-section";
 import { SameBuilding } from "@/components/same-building";
+import { areaLabel, family, familyFor } from "@/lib/family";
 
 /** Phone lines a county court visitor doesn't need: the building's other jurisdictions. */
+/** For courts that also hear family cases: keep the family lines. */
+const NOT_COUNTY_OR_FAMILY = /crown|magistrates|crime|criminal|probate|tribunal|social security|employment|witness/i;
 const NOT_COUNTY =
   /family|crown|magistrates|crime|criminal|adoption|children|divorce|probate|tribunal|social security|employment|witness/i;
 
@@ -79,6 +83,13 @@ function faqs(c: CountyCourt): { q: string; a: string }[] {
     q: "What is a small claim?",
     a: "Most claims worth up to £10,000 go to the small claims track, which is designed for people without a lawyer. Personal injury and housing disrepair claims have lower limits. Larger claims go to the fast track (usually up to £25,000), the intermediate track (up to £100,000) or the multi-track.",
   });
+  const fam = familyFor(c.slug);
+  const ca = fam?.figures.childArrangements;
+  if (fam && ca)
+    list.push({
+      q: `How long do child arrangements cases take at ${c.name}?`,
+      a: `Family court figures are published for areas, not single courts. In ${fam.kind === "area" ? `the ${areaLabel(fam.name)} area` : fam.name}, child arrangements cases that finished from ${family.period} took an average of ${weeks(ca.weeks)} from application, and ${fmtPct(ca.within26)} finished within 26 weeks. Across England and Wales the average was ${weeks(family.national.childArrangements!.weeks)}.`,
+    });
   const p = c.possession;
   if (p.claimsTotal12m > 0)
     list.push({
@@ -172,7 +183,8 @@ export function CountyCourtPage({ c }: { c: CountyCourt }) {
   const p = c.possession;
   const smallWord = s ? compareWord(s.weeks, nat.smallClaims.weeks) : null;
   const trialWord = t ? compareWord(t.weeks, nat.trials.weeks) : null;
-  const phones = usefulPhones(c.phones, NOT_COUNTY);
+  const fam = familyFor(c.slug);
+  const phones = usefulPhones(c.phones, fam ? NOT_COUNTY_OR_FAMILY : NOT_COUNTY);
   const enquiries = phones.find((x) => /enquir/i.test(x.label)) ?? phones[0];
   const govuk = govukUrl(c);
   const map = mapUrl(c);
@@ -337,6 +349,8 @@ export function CountyCourtPage({ c }: { c: CountyCourt }) {
           </div>
         </Section>
       )}
+
+      {fam && <FamilySection courtName={c.name} kind={fam.kind} name={fam.name} f={fam.figures} />}
 
       <VisitingSection c={c} phones={phones} />
 

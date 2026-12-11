@@ -187,6 +187,8 @@ def main():
             "govukName": fct.get("name"),
             "govukSlug": gslug,
             "closed": fct.get("open") is False,
+            # Hears children cases, so it gets the family statistics (build_family.py).
+            "family": "Children" in (fct.get("areas_of_law") or []),
             "address": {
                 "lines": [l for l in (addr.get("address") or "").splitlines() if l.strip()],
                 "town": addr.get("town"),

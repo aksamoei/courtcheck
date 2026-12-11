@@ -18,7 +18,7 @@ echo "==> Syncing pipeline code to $HOST"
 rsync -az --delete --exclude .cache --exclude __pycache__ --exclude '*.log' pipeline/ "$HOST:$REMOTE/pipeline/"
 
 echo "==> Fetching and building on the server (low priority; the server is shared)"
-ssh "$HOST" "export PATH=\$HOME/.local/bin:\$PATH && cd $REMOTE/pipeline && nice -n 10 ionice -c3 python3 -u fetch.py $* && nice -n 10 python3 -u build_crown.py && nice -n 10 python3 -u build_mags.py && nice -n 10 python3 -u build_county.py && nice -n 10 ionice -c3 python3 -u build_sentencing.py"
+ssh "$HOST" "export PATH=\$HOME/.local/bin:\$PATH && cd $REMOTE/pipeline && nice -n 10 ionice -c3 python3 -u fetch.py $* && nice -n 10 python3 -u build_crown.py && nice -n 10 python3 -u build_mags.py && nice -n 10 python3 -u build_county.py && nice -n 10 python3 -u build_family.py && nice -n 10 ionice -c3 python3 -u build_sentencing.py"
 
 echo "==> Copying generated data back"
 rsync -az "$HOST:$REMOTE/data/" data/

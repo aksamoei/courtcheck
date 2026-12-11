@@ -50,7 +50,7 @@ def cjs_next(slug: str) -> str:
     return f"{m.group(1)}-{MONTHS[i % 12]}-{int(m.group(3)) + i // 12}"
 
 
-SETS = {"CCSQ_RELEASE": ccsq_next, "CJS_RELEASE": cjs_next, "CIVIL_RELEASE": ccsq_next}
+SETS = {"CCSQ_RELEASE": ccsq_next, "CJS_RELEASE": cjs_next, "CIVIL_RELEASE": ccsq_next, "FAMILY_RELEASE": ccsq_next}
 
 
 def published(slug: str) -> dt.date | None:

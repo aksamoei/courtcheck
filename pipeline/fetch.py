@@ -5,6 +5,7 @@ Usage:
   python3 pipeline/fetch.py ccsq             # court statistics only (~100 MB)
   python3 pipeline/fetch.py cjs              # sentencing data (large: run on the VPS)
   python3 pipeline/fetch.py civil            # county court statistics (~6 MB)
+  python3 pipeline/fetch.py family           # family court statistics (~1 MB)
   python3 pipeline/fetch.py --seed-dir DIR   # copy already-downloaded files first
 
 Downloads resume after interruption (HTTP Range), so this is safe to re-run on
@@ -29,6 +30,10 @@ CCSQ_RELEASE = "criminal-court-statistics-quarterly-july-to-september-2026"
 CJS_RELEASE = "criminal-justice-statistics-quarterly-june-2026"
 # Civil justice statistics quarterly: county court timeliness and workload per hearing centre.
 CIVIL_RELEASE = "civil-justice-statistics-quarterly-july-to-september-2026"
+# Family court statistics quarterly: child arrangements and care case durations per DFJ area.
+FAMILY_RELEASE = "family-court-statistics-quarterly-april-to-june-2026"
+# "April to June 2026": in the attachment title
+FAMILY_PERIOD = " ".join(w if w == "to" else w.capitalize() for w in FAMILY_RELEASE.split("-quarterly-")[1].split("-"))
 CJS_PERIOD = " ".join(w.capitalize() for w in CJS_RELEASE.split("-")[-2:])  # "June 2026": in the file titles
 
 # set name -> (release slug, {attachment title on GOV.UK: local filename})
@@ -46,6 +51,9 @@ SETS = {
         f"Outcomes by Offence data tool: {CJS_PERIOD}": "cjs_outcomes_by_offence.xlsx",
         f"Crown court data tool: {CJS_PERIOD}": "cjs_crown_court.xlsx",
         f"Data behind interactive tools: Outcomes by Offence {CJS_PERIOD} (csv)": "cjs_outcomes_by_offence_csv.zip",
+    }),
+    "family": (FAMILY_RELEASE, {
+        f"Family Court CSVs (national and sub national): {FAMILY_PERIOD}": "family_csvs.zip",
     }),
     "civil": (CIVIL_RELEASE, {
         "Civil Justice and Judicial Review data (zip file)": "civil_csvs.zip",

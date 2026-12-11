@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T07:14:55Z",
+ "generated": "2026-12-11T09:24:57Z",
  "source": {
   "release": "civil-justice-statistics-quarterly-july-to-september-2026",
   "url": "https://www.gov.uk/government/statistics/civil-justice-statistics-quarterly-july-to-september-2026",
@@ -266,6 +266,7 @@
    "govukName": "Aberystwyth Justice Centre",
    "govukSlug": "aberystwyth-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Y Lanfa, Trefechan"
@@ -545,6 +546,7 @@
    "govukName": "Aldershot Justice Centre",
    "govukSlug": "aldershot-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Clerk To The Justices",
@@ -921,6 +923,7 @@
    "govukName": "Barnet Civil and Family Courts Centre",
    "govukSlug": "barnet-civil-and-family-courts-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Barnet County Court",
@@ -1133,6 +1136,7 @@
    "govukName": "Barnsley Law Courts",
    "govukSlug": "barnsley-law-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Magistrates Court",
@@ -1468,6 +1472,7 @@
    "govukName": "Barnstaple Magistrates' County and Family Court",
    "govukSlug": "barnstaple-magistrates-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -1782,6 +1787,7 @@
    "govukName": "Barrow-in-Furness County Court and Family Court",
    "govukSlug": "barrow-in-furness-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Barrow Magistrates Court",
@@ -1965,6 +1971,7 @@
    "govukName": "Basildon Combined Court",
    "govukSlug": "basildon-combined-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "The Gore"
@@ -2246,6 +2253,7 @@
    "govukName": "Basingstoke Law Courts",
    "govukSlug": "basingstoke-law-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Basingstoke County And Magistrates Courts",
@@ -2614,6 +2622,7 @@
    "govukName": "Bath Law Courts (Civil Family and Magistrates)",
    "govukSlug": "bath-law-courts-civil-family-and-magistrates",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "North Parade Road"
@@ -2989,6 +2998,7 @@
    "govukName": "Bedford County Court and Family Court",
    "govukSlug": "bedford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Bedford Magistrates Court",
@@ -3337,6 +3347,7 @@
    "govukName": "Birkenhead County Court",
    "govukSlug": "birkenhead-county-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "76 Hamilton Street"
@@ -3662,6 +3673,7 @@
    "govukName": "Birmingham Civil and Family Justice Centre",
    "govukSlug": "birmingham-civil-and-family-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Birmingham County Court",
@@ -4134,6 +4146,7 @@
    "govukName": "Blackpool Family and Civil Court",
    "govukSlug": "blackpool-family-and-civil-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "2 - 8 Market Street"
@@ -4485,6 +4498,7 @@
    "govukName": "Blackwood Civil and Family Court",
    "govukSlug": "blackwood-civil-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "8 Hall Street"
@@ -4762,6 +4776,7 @@
    "govukName": "Bodmin Law Courts",
    "govukSlug": "bodmin-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -5088,6 +5103,7 @@
    "govukName": "Boston County Court and Family Court",
    "govukSlug": "boston-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "55 Norfolk Street"
@@ -5377,6 +5393,7 @@
    "govukName": "Bournemouth Combined Court",
    "govukSlug": "bournemouth-and-poole-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Courts Of Justice Deansleigh Road"
@@ -5728,6 +5745,7 @@
    "govukName": "Bradford Combined Court Centre",
    "govukSlug": "bradford-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Bradford Court Centre",
@@ -6059,6 +6077,7 @@
    "govukName": "Brentford County and Family Court",
    "govukSlug": "brentford-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Brentford County Court",
@@ -6387,6 +6406,7 @@
    "govukName": "Brighton County Court",
    "govukSlug": "brighton-county-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "William Street"
@@ -6722,6 +6742,7 @@
    "govukName": "Bristol Civil and Family Justice Centre",
    "govukSlug": "bristol-civil-and-family-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Bristol Civil Justice Centre",
@@ -7118,6 +7139,7 @@
    "govukName": "Bromley County Court and Family Court",
    "govukSlug": "bromley-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "College Road"
@@ -7445,6 +7467,7 @@
    "govukName": "Burnley Combined Court Centre",
    "govukSlug": "burnley-combined-court-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Hammerton Street"
@@ -7803,6 +7826,7 @@
    "govukName": "Bury St Edmunds County Court and Family Court",
    "govukSlug": "bury-st-edmunds-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "High Court District Registry And County Court Offices",
@@ -8155,6 +8179,7 @@
    "govukName": "Caernarfon Justice Centre",
    "govukSlug": "caernarfon-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Llanberis Road"
@@ -8464,6 +8489,7 @@
    "govukName": "Cambridge County Court and Family Court",
    "govukSlug": "cambridge-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Civil And Family Court Building East Road"
@@ -8827,6 +8853,7 @@
    "govukName": "Canterbury Combined Court Centre",
    "govukSlug": "canterbury-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Canterbury Combined Courts",
@@ -9187,6 +9214,7 @@
    "govukName": "Cardiff Civil and Family Justice Centre",
    "govukSlug": "cardiff-civil-and-family-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Cardiff County Court",
@@ -9575,6 +9603,7 @@
    "govukName": "Carlisle Combined Court",
    "govukSlug": "carlisle-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Carlisle Courts Of Justice",
@@ -9873,6 +9902,7 @@
    "govukName": "Carmarthen County Court and Family Court",
    "govukSlug": "carmarthen-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Hearing Centre, Hill House",
@@ -10081,6 +10111,7 @@
    "govukName": "Central London County Court",
    "govukSlug": "central-london-county-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Royal Courts Of Justice",
@@ -10437,6 +10468,7 @@
    "govukName": "Chelmsford Justice Centre",
    "govukSlug": "chelmsford-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Chelmsford County Court",
@@ -10797,6 +10829,7 @@
    "govukName": "Chester Civil and Family Justice Centre",
    "govukSlug": "chester-civil-and-family-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Chester County Court",
@@ -11157,6 +11190,7 @@
    "govukName": "Chesterfield Justice Centre",
    "govukSlug": "chesterfield-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Chesterfield Jusice Centre",
@@ -11451,6 +11485,7 @@
    "govukName": "Clerkenwell and Shoreditch County Court and Family Court",
    "govukSlug": "clerkenwell-and-shoreditch-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "The Clerkenwell And Shoreditch County Court",
@@ -11803,6 +11838,7 @@
    "govukName": "Coventry Combined Court Centre",
    "govukSlug": "coventry-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Coventry Combined Courts Centre",
@@ -12187,6 +12223,7 @@
    "govukName": "Crewe County Court and Family Court",
    "govukSlug": "crewe-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts Civic Centre"
@@ -12546,6 +12583,7 @@
    "govukName": "Croydon County Court and Family Court",
    "govukSlug": "croydon-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Croydon Combined Courts",
@@ -12914,6 +12952,7 @@
    "govukName": "Darlington County Court and Family Court",
    "govukSlug": "darlington-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Coniscliffe Road"
@@ -13174,6 +13213,7 @@
    "govukName": "Dartford County Court and Family Court",
    "govukSlug": "dartford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Home Gardens"
@@ -13521,6 +13561,7 @@
    "govukName": "Derby Combined Court Centre",
    "govukSlug": "derby-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Derby Crown Court",
@@ -13909,6 +13950,7 @@
    "govukName": "Doncaster Justice Centre South",
    "govukSlug": "doncaster-justice-centre-south",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Doncaster Crown Court",
@@ -14265,6 +14307,7 @@
    "govukName": "Dudley County Court and Family Court",
    "govukSlug": "dudley-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Clerk To The Justices",
@@ -14589,6 +14632,7 @@
    "govukName": "Durham County Court and Family Court",
    "govukSlug": "durham-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "(Postcode Is For Deliveries Only - Do Not Use For Directions - Please Use Google Maps Or Sat Nav)",
@@ -14899,6 +14943,7 @@
    "govukName": "Edmonton County Court and Family Court",
    "govukSlug": "edmonton-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "59 Fore Street"
@@ -15242,6 +15287,7 @@
    "govukName": "Exeter Law Courts",
    "govukSlug": "exeter-law-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Exeter Crown And County Court",
@@ -15658,6 +15704,7 @@
    "govukName": "Gateshead Law Courts",
    "govukSlug": "gateshead-law-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Warwick Street"
@@ -15939,6 +15986,7 @@
    "govukName": "Gloucester and Cheltenham County and Family Court",
    "govukSlug": "gloucester-and-cheltenham-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Gloucester And Cheltenham County Court",
@@ -16299,6 +16347,7 @@
    "govukName": "Great Grimsby Combined Court Centre",
    "govukSlug": "great-grimsby-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Town Hall Square"
@@ -16572,6 +16621,7 @@
    "govukName": "Guildford County Court and Family Court",
    "govukSlug": "guildford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -16899,6 +16949,7 @@
    "govukName": "Harrogate Justice Centre",
    "govukSlug": "harrogate-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Courthouse",
@@ -17173,6 +17224,7 @@
    "govukName": "Hastings County Court and Family Court",
    "govukSlug": "hastings-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Horntye Park"
@@ -17532,6 +17584,7 @@
    "govukName": "Haverfordwest County Court and Family Court",
    "govukSlug": "haverfordwest-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Penffynnon",
@@ -17748,6 +17801,7 @@
    "govukName": "Hereford Justice Centre",
    "govukSlug": "hereford-justice-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      " Bath Street"
@@ -17979,6 +18033,7 @@
    "govukName": "Hertford County Court and Family Court",
    "govukSlug": "hertford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Shire Hall"
@@ -18228,6 +18283,7 @@
    "govukName": "High Wycombe County Court and Family Court",
    "govukSlug": "high-wycombe-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Wycombe And Beaconsfield Magistrates Courts",
@@ -18481,6 +18537,7 @@
    "govukName": "Horsham County Court and Family Court",
    "govukSlug": "horsham-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts Hurst Road"
@@ -18737,6 +18794,7 @@
    "govukName": "Huddersfield County Court and Family Court",
    "govukSlug": "huddersfield-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Queensgate House Queensgate"
@@ -19072,6 +19130,7 @@
    "govukName": "Ipswich County Court and Family Hearing Centre",
    "govukSlug": "ipswich-county-court-and-family-hearing-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "8 Arcade Street"
@@ -19419,6 +19478,7 @@
    "govukName": "Isle of Wight Combined Court",
    "govukSlug": "isle-of-wight-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "IOW Law Courts",
@@ -19634,6 +19694,7 @@
    "govukName": "Kingston-upon-Hull Combined Court Centre",
    "govukSlug": "kingston-upon-hull-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Kingston Upon Hull Crown Court",
@@ -19973,6 +20034,7 @@
    "govukName": "Kingston upon Thames County Court and Family Court",
    "govukSlug": "kingston-upon-thames-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "St James Road"
@@ -20296,6 +20358,7 @@
    "govukName": "Lancaster Courthouse",
    "govukSlug": "lancaster-courthouse",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Lancaster County Court",
@@ -20573,6 +20636,7 @@
    "govukName": "Leeds Combined Court Centre",
    "govukSlug": "leeds-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "1 Oxford Row"
@@ -21004,6 +21068,7 @@
    "govukName": "Leicester County Court and Family Court",
    "govukSlug": "leicester-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "90 Wellington Street"
@@ -21347,6 +21412,7 @@
    "govukName": "Lewes Combined Court Centre",
    "govukSlug": "lewes-combined-court-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "182 High Street"
@@ -21549,6 +21615,7 @@
    "govukName": "Lincoln County Court and Family Court",
    "govukSlug": "lincoln-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "360 High Street"
@@ -21900,6 +21967,7 @@
    "govukName": "Liverpool Civil and Family Court",
    "govukSlug": "liverpool-civil-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "35 Vernon Street"
@@ -22287,6 +22355,7 @@
    "govukName": "Llanelli Law Courts",
    "govukSlug": "llanelli-law-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Court Buildings Sgwar Neuadd Y Dref"
@@ -22567,6 +22636,7 @@
    "govukName": "Luton Justice Centre",
    "govukSlug": "luton-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Luton County Court",
@@ -22931,6 +23001,7 @@
    "govukName": "Maidstone Combined Court Centre",
    "govukSlug": "maidstone-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Barker Road"
@@ -23310,6 +23381,7 @@
    "govukName": "Manchester Civil Justice Centre (Civil and Family Courts)",
    "govukSlug": "manchester-civil-justice-centre-civil-and-family-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "1 Bridge Street West"
@@ -23697,6 +23769,7 @@
    "govukName": "Mansfield Magistrates' and County Court",
    "govukSlug": "mansfield-magistrates-and-county-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Mansfield Magistrates' Courts",
@@ -23971,6 +24044,7 @@
    "govukName": "Mayor's and City of London Court",
    "govukSlug": "mayors-and-city-of-london-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Guildhall Buildings"
@@ -24228,6 +24302,7 @@
    "govukName": "Medway County Court and Family Court",
    "govukSlug": "medway-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Medway Civil and Family Court",
@@ -24584,6 +24659,7 @@
    "govukName": "Merthyr Tydfil Combined Court Centre",
    "govukSlug": "merthyr-tydfil-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -24787,6 +24863,7 @@
    "govukName": "Middlesbrough County Court at Teesside Combined Court",
    "govukSlug": "middlesbrough-county-court-at-teesside-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Teesside Combined Courts",
@@ -25175,6 +25252,7 @@
    "govukName": "Milton Keynes County Court and Family Court",
    "govukSlug": "milton-keynes-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "351 Silbury Boulevard"
@@ -25522,6 +25600,7 @@
    "govukName": "Mold Justice Centre",
    "govukSlug": "mold-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "County Civic Centre"
@@ -25893,6 +25972,7 @@
    "govukName": "Newcastle Civil & Family Courts and Tribunals Centre",
    "govukSlug": "newcastle-civil-family-courts-and-tribunals-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Newcastle Civil And Family Courts And Tribunals Centre",
@@ -26293,6 +26373,7 @@
    "govukName": "Newport (South Wales) County Court and Family Court",
    "govukSlug": "newport-south-wales-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Clarence House Clarence Place"
@@ -26594,6 +26675,7 @@
    "govukName": "North Shields County Court and Family Court",
    "govukSlug": "north-shields-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Kings Court Earl Grey Way"
@@ -26920,6 +27002,7 @@
    "govukName": "Northampton Crown, County and Family Court",
    "govukSlug": "northampton-crown-county-and-family-court-1",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "85-87 Lady's Lane"
@@ -27303,6 +27386,7 @@
    "govukName": "Norwich Combined Court Centre",
    "govukSlug": "norwich-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts Bishopgate"
@@ -27645,6 +27729,7 @@
    "govukName": "Nottingham County Court and Family Court",
    "govukSlug": "nottingham-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Nottingham Family Court ",
@@ -28009,6 +28094,7 @@
    "govukName": "Nuneaton County Court",
    "govukSlug": "nuneaton-county-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Warwickshire Justice Centre",
@@ -28357,6 +28443,7 @@
    "govukName": "Oxford Combined Court Centre",
    "govukSlug": "oxford-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "St. Aldates"
@@ -28720,6 +28807,7 @@
    "govukName": "Peterborough Combined Court Centre",
    "govukSlug": "peterborough-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Rivergate"
@@ -29075,6 +29163,7 @@
    "govukName": "Plymouth Combined Court",
    "govukSlug": "plymouth-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts Armada Way"
@@ -29409,6 +29498,7 @@
    "govukName": "Pontypridd County Court and Family Court",
    "govukSlug": "pontypridd-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Courthouse Street"
@@ -29702,6 +29792,7 @@
    "govukName": "Port Talbot Justice Centre",
    "govukSlug": "port-talbot-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      " Harbourside Road"
@@ -29954,6 +30045,7 @@
    "govukName": "Portsmouth Combined Court Centre",
    "govukSlug": "portsmouth-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Courts Of Justice Winston Churchill Avenue"
@@ -30292,6 +30384,7 @@
    "govukName": "Preston Combined Court Centre",
    "govukSlug": "preston-combined-court-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "The Court Service"
@@ -30659,6 +30752,7 @@
    "govukName": "Reading County Court and Family Court",
    "govukSlug": "reading-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "160-163 Friar Street"
@@ -30989,6 +31083,7 @@
    "govukName": "Prestatyn Justice Centre",
    "govukSlug": "prestatyn-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Victoria Road"
@@ -31328,6 +31423,7 @@
    "govukName": "Romford County Court and Family Court",
    "govukSlug": "romford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "2A Oaklands Avenue"
@@ -31658,6 +31754,7 @@
    "govukName": "Salisbury Law Courts",
    "govukSlug": "salisbury-law-courts",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Wilton Road"
@@ -32013,6 +32110,7 @@
    "govukName": "Scarborough Justice Centre",
    "govukSlug": "scarborough-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Northway"
@@ -32330,6 +32428,7 @@
    "govukName": "Sheffield Combined Court Centre",
    "govukSlug": "sheffield-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "50 West Bar"
@@ -32693,6 +32792,7 @@
    "govukName": "Skipton County Court and Family Court",
    "govukSlug": "skipton-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Court House",
@@ -32975,6 +33075,7 @@
    "govukName": "Slough County Court and Family Court",
    "govukSlug": "slough-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -33311,6 +33412,7 @@
    "govukName": "South Tyneside County Court and Family Court",
    "govukSlug": "south-tyneside-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "South Tyneside County And Family Court",
@@ -33577,6 +33679,7 @@
    "govukName": "Southampton Combined Court Centre",
    "govukSlug": "southampton-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Courts Of Justice London Road"
@@ -33980,6 +34083,7 @@
    "govukName": "Southend County Court and Family Court",
    "govukSlug": "southend-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Her Majestys Court Service",
@@ -34316,6 +34420,7 @@
    "govukName": "St Helens County Court and Family Court",
    "govukSlug": "st-helens-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -34647,6 +34752,7 @@
    "govukName": "Stafford Combined Court Centre",
    "govukSlug": "stafford-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      " Victoria Square"
@@ -34920,6 +35026,7 @@
    "govukName": "Staines County Court and Family Court",
    "govukSlug": "staines-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Knowle Green"
@@ -35209,6 +35316,7 @@
    "govukName": "Stockport County Court and Family Court",
    "govukSlug": "stockport-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Courthouse",
@@ -35524,6 +35632,7 @@
    "govukName": "Stoke-on-Trent Combined Court",
    "govukSlug": "stoke-on-trent-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Bethesda Street"
@@ -35906,6 +36015,7 @@
    "govukName": "Sunderland County Family Magistrates and Tribunal Hearings",
    "govukSlug": "sunderland-county-family-magistrates-and-tribunal-hearings",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Magistrates Court Gill Bridge Avenue"
@@ -36187,6 +36297,7 @@
    "govukName": "Swansea Civil Justice Centre",
    "govukSlug": "swansea-civil-justice-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Caravella House Quay Parade"
@@ -36522,6 +36633,7 @@
    "govukName": "Swindon Combined Court",
    "govukSlug": "swindon-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts Islington Street"
@@ -36889,6 +37001,7 @@
    "govukName": "Taunton Crown County and Family Court",
    "govukSlug": "taunton-crown-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "(Currently Closed For Building Works)",
@@ -37158,6 +37271,7 @@
    "govukName": "Telford County Court and Family Court",
    "govukSlug": "telford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Telford Justice Centre",
@@ -37489,6 +37603,7 @@
    "govukName": "Thanet County Court and Family Court",
    "govukSlug": "thanet-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Court House "
@@ -37832,6 +37947,7 @@
    "govukName": "Torquay and Newton Abbot County and Family Court",
    "govukSlug": "torquay-and-newton-abbot-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Torquay And Newton Abbot County Court",
@@ -38106,6 +38222,7 @@
    "govukName": "Truro Combined Court",
    "govukSlug": "truro-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Truro Crown And County Courts",
@@ -38494,6 +38611,7 @@
    "govukName": "Uxbridge County Court and Family Court",
    "govukSlug": "uxbridge-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "501 Uxbridge Road"
@@ -38845,6 +38963,7 @@
    "govukName": "Wakefield Civil and Family Justice Centre",
    "govukSlug": "wakefield-civil-and-family-justice-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Wakefield County Court",
@@ -39225,6 +39344,7 @@
    "govukName": "Walsall County and Family Court",
    "govukSlug": "walsall-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Bridge House 47-55 Bridge Street"
@@ -39551,6 +39671,7 @@
    "govukName": "Wandsworth County Court and Family Court",
    "govukSlug": "wandsworth-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "76-78 Upper Richmond Road"
@@ -39882,6 +40003,7 @@
    "govukName": "Warwickshire Justice Centre",
    "govukSlug": "warwickshire-justice-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Newbold Terrace"
@@ -40175,6 +40297,7 @@
    "govukName": "Watford County Court and Family Court",
    "govukSlug": "watford-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Royalty House, 10 King Street"
@@ -40518,6 +40641,7 @@
    "govukName": "Welshpool Magistrates' Court",
    "govukSlug": "welshpool-magistrates-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "County Court",
@@ -40762,6 +40886,7 @@
    "govukName": "West Cumbria Courthouse",
    "govukSlug": "west-cumbria-courthouse",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Clerk To The Justices",
@@ -40986,6 +41111,7 @@
    "govukName": "Weston-Super-Mare County Court and Family Court",
    "govukSlug": "weston-super-mare-county-court-and-family-court",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "The North Somerset Courthouse",
@@ -41284,6 +41410,7 @@
    "govukName": "Weymouth Combined Court",
    "govukSlug": "weymouth-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Clerk To The Justices",
@@ -41590,6 +41717,7 @@
    "govukName": "Wigan County Court and Family Court",
    "govukSlug": "wigan-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Wigan And Leigh Magistrates Court",
@@ -41909,6 +42037,7 @@
    "govukName": "Willesden County Court and Family Court",
    "govukSlug": "willesden-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "9 Acton Lane"
@@ -42231,6 +42360,7 @@
    "govukName": "Winchester Combined Court Centre",
    "govukSlug": "winchester-combined-court-centre",
    "closed": false,
+   "family": false,
    "address": {
     "lines": [
      "Law Courts High Street"
@@ -42520,6 +42650,7 @@
    "govukName": "Wolverhampton Combined Court Centre",
    "govukSlug": "wolverhampton-combined-court-centre",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Pipers Row"
@@ -42809,6 +42940,7 @@
    "govukName": "Worcester Combined Court",
    "govukSlug": "worcester-combined-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Shirehall",
@@ -43209,6 +43341,7 @@
    "govukName": "Worthing County Court and Family Court",
    "govukSlug": "worthing-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "Law Courts Christchurch Road"
@@ -43535,6 +43668,7 @@
    "govukName": "Wrexham County and Family Court",
    "govukSlug": "wrexham-county-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts",
@@ -43907,6 +44041,7 @@
    "govukName": "Yeovil County Family and Magistrates' Court",
    "govukSlug": "yeovil-county-family-and-magistrates-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "The Law Courts, Petters Way"
@@ -44208,6 +44343,7 @@
    "govukName": "York County Court and Family Court",
    "govukSlug": "york-county-court-and-family-court",
    "closed": false,
+   "family": true,
    "address": {
     "lines": [
      "55 Piccadilly House Piccadilly"

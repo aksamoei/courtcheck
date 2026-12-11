@@ -38,7 +38,7 @@ const NAV: NavItem[] = [
     href: "/county-courts",
     label: "County courts",
     short: "County",
-    match: ["/county-courts", "/courts/*-county-court", "/courts/mayors-and-city-of-london-court"],
+    match: ["/county-courts", "/family-courts", "/courts/*-county-court", "/courts/mayors-and-city-of-london-court"],
   },
   { href: "/sentencing", label: "Sentencing", match: ["/sentencing", "/sentencing-guidelines"] },
   { href: "/about-the-data", label: "About the data", match: ["/about-the-data"], wideOnly: true },
