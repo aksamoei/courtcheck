@@ -297,6 +297,7 @@ def main():
         "timeliness": {k: v for k, v in timeliness.items() if k.endswith("LCJB")},
         "courts": sorted(courts, key=lambda c: c["name"]),
     }
+    courts_fct.keep_location(courts, OUT)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)

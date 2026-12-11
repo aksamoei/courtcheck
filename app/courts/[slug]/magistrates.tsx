@@ -2,10 +2,34 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AreaSentencing } from "@/components/area-sentencing";
 import { LineChart } from "@/components/charts";
-import { VisitingSection, fullAddress, govukUrl, mapUrl, usefulPhones } from "@/components/court-visit";
-import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile, TrialOutcomeBar } from "@/components/ui";
+import {
+  VisitingSection,
+  fullAddress,
+  govukUrl,
+  mapUrl,
+  usefulPhones,
+} from "@/components/court-visit";
+import {
+  BarList,
+  Breadcrumbs,
+  DataTable,
+  Figure,
+  Section,
+  StatTile,
+  TrialOutcomeBar,
+} from "@/components/ui";
 import { getOpenCourts } from "@/lib/courts";
-import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
+import {
+  SITE,
+  compareWord,
+  fmtDays,
+  fmtInt,
+  fmtMonths,
+  fmtPct,
+  jsonLd,
+  ordinal,
+  quarterEnd,
+} from "@/lib/format";
 import {
   type MagsArea,
   type MagsCourt,
@@ -22,21 +46,31 @@ import { MAGISTRATES_OFFENCES, pfaForLcjb } from "@/lib/sentencing";
 import { fitDescription, pageMeta } from "@/lib/seo";
 
 /** Phone lines a magistrates' court visitor doesn't need: the building's other jurisdictions. */
-const NOT_MAGS = /family|social security|county|civil|crown|mediation|tribunal|probate|divorce|adoption/i;
+const NOT_MAGS =
+  /family|social security|county|civil|crown|mediation|tribunal|probate|divorce|adoption/i;
 
 const nat = magsNational;
 /** GOV.UK names can carry double spaces and straight apostrophes. */
-const tidyName = (s: string) => s.replace(/\s+/g, " ").replace(/'/g, "’").trim();
+const tidyName = (s: string) =>
+  s.replace(/\s+/g, " ").replace(/'/g, "’").trim();
 const lcjbName = (lcjb: string) => lcjb.replace(/ LCJB$/, "");
 
 export function magsMetadata(c: MagsCourt): Metadata {
   const a = areaOf(c);
+  if (c.closed)
+    return pageMeta({
+      title: `${c.name} (closed)`,
+      description: `${c.name} is closed and no longer hears cases. Find the nearest open magistrates’ courts, with their delays and visitor information.`,
+      path: `/courts/${c.slug}`,
+      siteImage: false,
+    });
   return pageMeta({
     title: `${c.name}: delays and visitor info`,
     description: fitDescription(
       `${c.name}: address, phone and opening times.`,
       `${fmtInt(a.caseload.open)} cases waiting in the ${a.name} area (${quarterEnd(a.caseload.asOf)}).`,
-      a.trials.ineffectiveRate != null && `${fmtPct(a.trials.ineffectiveRate)} of trials didn’t go ahead as planned.`,
+      a.trials.ineffectiveRate != null &&
+        `${fmtPct(a.trials.ineffectiveRate)} of trials didn’t go ahead as planned.`,
     ),
     path: `/courts/${c.slug}`,
     siteImage: false,
@@ -80,7 +114,12 @@ function headline(a: MagsArea): string {
   return parts.length ? parts.join(", ") + "." : "";
 }
 
-function faqs(c: MagsCourt, a: MagsArea, tl: Timeliness | undefined, area: string) {
+function faqs(
+  c: MagsCourt,
+  a: MagsArea,
+  tl: Timeliness | undefined,
+  area: string,
+) {
   const list: { q: string; a: string }[] = [];
   if (tl?.all)
     list.push({
@@ -112,18 +151,26 @@ function faqs(c: MagsCourt, a: MagsArea, tl: Timeliness | undefined, area: strin
     q: `How do I find out who is in court today at ${c.name}?`,
     a: `HM Courts & Tribunals Service publishes daily hearing lists on its Court and Tribunal Hearings service, usually the afternoon before. Lists can change at short notice, so always check your court letter or contact the court.`,
   });
-  if (c.address.postcode) list.push({ q: `Where is ${c.name}?`, a: `${fullAddress(c)}.` });
+  if (c.address.postcode)
+    list.push({ q: `Where is ${c.name}?`, a: `${fullAddress(c)}.` });
   return list;
 }
 
 /** Area against England and Wales, as two thin bars per measure. */
-function TimeCompare({ rows }: { rows: { label: string; here: number; ew: number }[] }) {
+function TimeCompare({
+  rows,
+}: {
+  rows: { label: string; here: number; ew: number }[];
+}) {
   const max = Math.max(...rows.flatMap((r) => [r.here, r.ew]), 1);
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-2">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-2.5 w-4 rounded-sm bg-[var(--series-1)]" />
+          <span
+            aria-hidden
+            className="h-2.5 w-4 rounded-sm bg-[var(--series-1)]"
+          />
           This area
         </span>
         <span className="inline-flex items-center gap-2">
@@ -135,10 +182,20 @@ function TimeCompare({ rows }: { rows: { label: string; here: number; ew: number
         <div key={r.label}>
           <div className="text-sm font-medium">{r.label}</div>
           <div className="mt-2 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 text-sm tabular">
-            <div className="h-3 rounded-sm bg-[var(--series-1)]" style={{ width: `${(r.here / max) * 100}%` }} />
-            <span className="w-20 whitespace-nowrap text-right font-semibold">{Math.round(r.here)} days</span>
-            <div className="h-3 rounded-sm bg-ink-3/45" style={{ width: `${(r.ew / max) * 100}%` }} />
-            <span className="w-20 whitespace-nowrap text-right text-ink-2">{Math.round(r.ew)} days</span>
+            <div
+              className="h-3 rounded-sm bg-[var(--series-1)]"
+              style={{ width: `${(r.here / max) * 100}%` }}
+            />
+            <span className="w-20 whitespace-nowrap text-right font-semibold">
+              {Math.round(r.here)} days
+            </span>
+            <div
+              className="h-3 rounded-sm bg-ink-3/45"
+              style={{ width: `${(r.ew / max) * 100}%` }}
+            />
+            <span className="w-20 whitespace-nowrap text-right text-ink-2">
+              {Math.round(r.ew)} days
+            </span>
           </div>
         </div>
       ))}
@@ -146,7 +203,71 @@ function TimeCompare({ rows }: { rows: { label: string; here: number; ew: number
   );
 }
 
+/** A court GOV.UK lists as closed: say so plainly and send people to open courts nearby. */
+function ClosedMagsCourt({ c }: { c: MagsCourt }) {
+  const nearby = nearest(c, getMagsCourts(), 4);
+  const address = fullAddress(c);
+  return (
+    <article className="mx-auto max-w-5xl px-4 py-8">
+      <Breadcrumbs
+        items={[
+          { href: "/magistrates-courts", label: "Magistrates’ courts" },
+          { label: c.name },
+        ]}
+      />
+      <header className="mt-6">
+        <p className="eyebrow">
+          Magistrates’ court · {areaOf(c).region} · Closed
+        </p>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+          {c.name}
+        </h1>
+        {address && <p className="mt-2 text-ink-2">{address}</p>}
+      </header>
+      <div
+        role="note"
+        className="mt-6 max-w-3xl rounded-lg border-2 border-ink bg-surface p-5 shadow-[4px_4px_0_var(--ink)]"
+      >
+        <p className="font-serif text-2xl font-semibold">
+          This court is closed
+        </p>
+        <p className="mt-2 text-ink-2">
+          GOV.UK lists {c.name} as closed. If you have a letter about a hearing,
+          go to the court named in it, and check with that court if you are
+          unsure.
+        </p>
+      </div>
+      {nearby.length > 0 && (
+        <Section title="Open magistrates’ courts nearby">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {nearby.map(({ court: n, km }) => (
+              <li
+                key={n.slug}
+                className="rounded-lg border border-rule bg-surface p-3 text-sm"
+              >
+                <Link
+                  href={`/courts/${n.slug}`}
+                  className="font-medium hover:underline"
+                >
+                  {n.name}
+                </Link>
+                <div className="mt-1 text-ink-2 tabular">
+                  {km.toFixed(0)} km
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      <p className="mt-12 text-sm text-ink-3">
+        Source: GOV.UK Find a court or tribunal (court status).
+      </p>
+    </article>
+  );
+}
+
 export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
+  if (c.closed) return <ClosedMagsCourt c={c} />;
   const a = areaOf(c);
   const cl = a.caseload;
   const t = a.trials;
@@ -161,7 +282,9 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
     t.ineffectiveRate != null && t.listed >= 100 && nat.trials.ineffectiveRate
       ? compareWord(t.ineffectiveRate, nat.trials.ineffectiveRate)
       : null;
-  const openChange = cl.openYearAgo ? (cl.open - cl.openYearAgo) / cl.openYearAgo : null;
+  const openChange = cl.openYearAgo
+    ? (cl.open - cl.openYearAgo) / cl.openYearAgo
+    : null;
   const nearbyMags = nearest(c, getMagsCourts(), 4);
   const nearbyCrown = nearest(c, getOpenCourts(), 2);
   const qa = faqs(c, a, tl, tlArea);
@@ -210,35 +333,61 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
           addressCountry: "GB",
         },
       }),
-      ...(c.lat != null && { geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon } }),
+      ...(c.lat != null && {
+        geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon },
+      }),
       ...(enquiries && { telephone: enquiries.number }),
       ...(govuk && { sameAs: [govuk] }),
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: qa.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: qa.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Magistrates’ courts", item: `${SITE.url}/magistrates-courts` },
-        { "@type": "ListItem", position: 2, name: c.name, item: `${SITE.url}/courts/${c.slug}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Magistrates’ courts",
+          item: `${SITE.url}/magistrates-courts`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: c.name,
+          item: `${SITE.url}/courts/${c.slug}`,
+        },
       ],
     },
   ];
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
-      <Breadcrumbs items={[{ href: "/magistrates-courts", label: "Magistrates’ courts" }, { label: c.name }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(ld) }}
+      />
+      <Breadcrumbs
+        items={[
+          { href: "/magistrates-courts", label: "Magistrates’ courts" },
+          { label: c.name },
+        ]}
+      />
 
       <header className="mt-6">
         <p className="eyebrow">
           Magistrates’ court · {a.region} · {a.name}
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{c.name}</h1>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+          {c.name}
+        </h1>
         <p className="mt-2 text-ink-2">
           {fullAddress(c)}
           {map && (
@@ -252,22 +401,30 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
           {enquiries && (
             <>
               {" · "}
-              <a className="link tabular" href={`tel:${enquiries.number.replace(/\s/g, "")}`}>
+              <a
+                className="link tabular"
+                href={`tel:${enquiries.number.replace(/\s/g, "")}`}
+              >
                 {enquiries.number}
               </a>
             </>
           )}
         </p>
         {c.govukName && tidyName(c.govukName) !== c.name && (
-          <p className="mt-1 text-sm text-ink-3">GOV.UK lists this building as {tidyName(c.govukName)}.</p>
+          <p className="mt-1 text-sm text-ink-3">
+            GOV.UK lists this building as {tidyName(c.govukName)}.
+          </p>
         )}
         {lead && (
-          <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">{lead}</p>
+          <p className="mt-6 max-w-3xl border-l-[3px] border-ribbon pl-4 font-serif text-2xl leading-snug">
+            {lead}
+          </p>
         )}
       </header>
 
       <p className="mt-6 max-w-3xl rounded-lg border border-rule bg-surface px-4 py-3 text-sm text-ink-2 shadow-soft">
-        Magistrates’ court figures are published for each local justice area, not for each building.{" "}
+        Magistrates’ court figures are published for each local justice area,
+        not for each building.{" "}
         {siblings.length > 0 ? (
           <>
             The figures below cover the {a.name} area, which also includes{" "}
@@ -282,7 +439,10 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
             .
           </>
         ) : (
-          <>The figures below cover the {a.name} area, where this is the only magistrates’ court.</>
+          <>
+            The figures below cover the {a.name} area, where this is the only
+            magistrates’ court.
+          </>
         )}
       </p>
 
@@ -299,7 +459,11 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         <StatTile
           label="Months of cases waiting"
           value={cl.backlogMonths != null ? cl.backlogMonths.toFixed(1) : "–"}
-          status={backlogWord ? { tone: toneFor(backlogWord), text: vsNational(backlogWord) } : undefined}
+          status={
+            backlogWord
+              ? { tone: toneFor(backlogWord), text: vsNational(backlogWord) }
+              : undefined
+          }
           note={
             cl.backlogRank
               ? `${ordinal(cl.backlogRank)} longest of ${mags.rankedAreas.backlog} areas · national ${nat.caseload.backlogMonths?.toFixed(1)}`
@@ -309,7 +473,11 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         <StatTile
           label="Trials that didn’t go ahead"
           value={fmtPct(t.ineffectiveRate)}
-          status={trialWord ? { tone: toneFor(trialWord), text: vsNational(trialWord) } : undefined}
+          status={
+            trialWord
+              ? { tone: toneFor(trialWord), text: vsNational(trialWord) }
+              : undefined
+          }
           note={
             t.ineffectiveRank
               ? `${ordinal(t.ineffectiveRank)} worst of ${mags.rankedAreas.trials} areas · national ${fmtPct(nat.trials.ineffectiveRate)}`
@@ -318,7 +486,9 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         />
         <StatTile
           label="Charge to completion, typical"
-          value={tl?.all ? `${Math.round(tl.all.chargeToCompletion)} days` : "–"}
+          value={
+            tl?.all ? `${Math.round(tl.all.chargeToCompletion)} days` : "–"
+          }
           note={`Median in ${tlArea} · national ${nat.timeliness.all ? Math.round(nat.timeliness.all.chargeToCompletion) : "–"} days`}
         />
       </div>
@@ -326,9 +496,10 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
       {timeRows.length > 0 && (
         <Section id="timeliness" title="How long cases take">
           <p className="max-w-3xl text-ink-2">
-            Typical (median) time for cases completed in {tlArea} in the quarter to the {quarterEnd(tl!.asOf!)}, from
-            when the defendant was charged, or from the offence itself, to the end of the case. Cases decided on paper
-            under the Single Justice Procedure are left out.
+            Typical (median) time for cases completed in {tlArea} in the quarter
+            to the {quarterEnd(tl!.asOf!)}, from when the defendant was charged,
+            or from the offence itself, to the end of the case. Cases decided on
+            paper under the Single Justice Procedure are left out.
           </p>
           <div className="mt-5 max-w-3xl rounded-lg border border-rule bg-surface p-4 sm:p-5">
             <TimeCompare rows={timeRows} />
@@ -338,10 +509,14 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
 
       <Section id="backlog" title="How many cases are waiting">
         <p className="max-w-3xl text-ink-2">
-          Open cases needing a hearing at the end of each quarter, across the {a.name} area. Over the last 12 months its
-          courts received {fmtInt(cl.receipts12m)} cases and completed {fmtInt(cl.disposals12m)}
-          {cl.disposals12m < cl.receipts12m ? ", so the queue grew." : ", so the queue shrank."} Another{" "}
-          {fmtInt(cl.sjpOpen)} Single Justice Procedure cases were open, decided on paper without a hearing.
+          Open cases needing a hearing at the end of each quarter, across the{" "}
+          {a.name} area. Over the last 12 months its courts received{" "}
+          {fmtInt(cl.receipts12m)} cases and completed {fmtInt(cl.disposals12m)}
+          {cl.disposals12m < cl.receipts12m
+            ? ", so the queue grew."
+            : ", so the queue shrank."}{" "}
+          Another {fmtInt(cl.sjpOpen)} Single Justice Procedure cases were open,
+          decided on paper without a hearing.
         </p>
         <div className="mt-5">
           <Figure
@@ -350,7 +525,12 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
               <DataTable
                 caption={`Cases received, completed and open in the ${a.name} area by quarter`}
                 head={["Quarter", "Received", "Completed", "Open at end"]}
-                rows={cl.series.map((p) => [p.q, p.receipts, p.disposals, p.open])}
+                rows={cl.series.map((p) => [
+                  p.q,
+                  p.receipts,
+                  p.disposals,
+                  p.open,
+                ])}
               />
             }
           >
@@ -363,14 +543,20 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         {cl.openByType.length > 0 && (
           <div className="mt-8">
             <h3 className="mb-3 font-semibold">What the waiting cases are</h3>
-            <BarList items={cl.openByType.map((o) => ({ label: o.type, count: o.open }))} />
+            <BarList
+              items={cl.openByType.map((o) => ({
+                label: o.type,
+                count: o.open,
+              }))}
+            />
           </div>
         )}
       </Section>
 
       <Section id="trials" title="Will a trial go ahead on the day?">
         <p className="max-w-3xl text-ink-2">
-          What happened to the {fmtInt(t.listed)} trials listed in the {a.name} area from {t.period}.
+          What happened to the {fmtInt(t.listed)} trials listed in the {a.name}{" "}
+          area from {t.period}.
         </p>
         <div className="mt-5 rounded-lg border border-rule bg-surface p-4 sm:p-5">
           <TrialOutcomeBar t={t} />
@@ -378,14 +564,26 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         {t.topIneffectiveReasons.length > 0 && (
           <div className="mt-8">
             <h3 className="mb-3 font-semibold">Why trials didn’t go ahead</h3>
-            <BarList items={t.topIneffectiveReasons.map((r) => ({ label: tidyReason(r.reason), count: r.count }))} />
+            <BarList
+              items={t.topIneffectiveReasons.map((r) => ({
+                label: tidyReason(r.reason),
+                count: r.count,
+              }))}
+            />
           </div>
         )}
       </Section>
 
       <VisitingSection c={c} phones={phones} />
 
-      {pfa && <AreaSentencing pfa={pfa} courtName={c.name} slugs={MAGISTRATES_OFFENCES} kind="magistrates" />}
+      {pfa && (
+        <AreaSentencing
+          pfa={pfa}
+          courtName={c.name}
+          slugs={MAGISTRATES_OFFENCES}
+          kind="magistrates"
+        />
+      )}
 
       <Section id="faq" title="Common questions">
         <div className="max-w-3xl space-y-5">
@@ -401,14 +599,24 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
       {nearbyMags.length > 0 && (
         <Section title="Nearby courts">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[...nearbyMags.slice(0, 4), ...nearbyCrown].map(({ court: n, km }) => (
-              <li key={n.slug} className="rounded-lg border border-rule bg-surface p-3 text-sm">
-                <Link href={`/courts/${n.slug}`} className="font-medium hover:underline">
-                  {n.name}
-                </Link>
-                <div className="mt-1 text-ink-2 tabular">{km.toFixed(0)} km</div>
-              </li>
-            ))}
+            {[...nearbyMags.slice(0, 4), ...nearbyCrown].map(
+              ({ court: n, km }) => (
+                <li
+                  key={n.slug}
+                  className="rounded-lg border border-rule bg-surface p-3 text-sm"
+                >
+                  <Link
+                    href={`/courts/${n.slug}`}
+                    className="font-medium hover:underline"
+                  >
+                    {n.name}
+                  </Link>
+                  <div className="mt-1 text-ink-2 tabular">
+                    {km.toFixed(0)} km
+                  </div>
+                </li>
+              ),
+            )}
           </ul>
         </Section>
       )}
@@ -418,9 +626,10 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         <a className="link" href={mags.source.url}>
           Ministry of Justice, Criminal court statistics quarterly
         </a>{" "}
-        (caseload to {quarterEnd(cl.asOf)}; trials {t.period}; timeliness by local criminal justice board area). Cases
-        waiting exclude the Single Justice Procedure. &ldquo;Months of cases waiting&rdquo; is open cases divided by the
-        average number of new cases a month over the last year.{" "}
+        (caseload to {quarterEnd(cl.asOf)}; trials {t.period}; timeliness by
+        local criminal justice board area). Cases waiting exclude the Single
+        Justice Procedure. &ldquo;Months of cases waiting&rdquo; is open cases
+        divided by the average number of new cases a month over the last year.{" "}
         <Link className="link" href="/about-the-data">
           How we calculate this
         </Link>

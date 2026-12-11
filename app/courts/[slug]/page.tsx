@@ -3,20 +3,52 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ColumnChart, LineChart } from "@/components/charts";
 import { AreaSentencing } from "@/components/area-sentencing";
-import { VisitingSection, govukUrl, mapUrl, usefulPhones } from "@/components/court-visit";
-import { BarList, Breadcrumbs, DataTable, Figure, Section, StatTile, TrialOutcomeBar } from "@/components/ui";
-import { dataset, getCourt, getCourts, national, nearbyCourts, type Court } from "@/lib/courts";
-import { getMagsCourt, getMagsCourts } from "@/lib/magistrates";
+import {
+  VisitingSection,
+  govukUrl,
+  mapUrl,
+  usefulPhones,
+} from "@/components/court-visit";
+import {
+  BarList,
+  Breadcrumbs,
+  DataTable,
+  Figure,
+  Section,
+  StatTile,
+  TrialOutcomeBar,
+} from "@/components/ui";
+import {
+  dataset,
+  getCourt,
+  getCourts,
+  national,
+  nearbyCourts,
+  type Court,
+} from "@/lib/courts";
+import { getAllMagsCourts, getMagsCourt } from "@/lib/magistrates";
 import { CROWN_COURT_OFFENCES, pfaForLcjb } from "@/lib/sentencing";
 import { MagistratesCourtPage, magsMetadata } from "./magistrates";
-import { SITE, compareWord, fmtDays, fmtInt, fmtMonths, fmtPct, jsonLd, ordinal, quarterEnd } from "@/lib/format";
+import {
+  SITE,
+  compareWord,
+  fmtDays,
+  fmtInt,
+  fmtMonths,
+  fmtPct,
+  jsonLd,
+  ordinal,
+  quarterEnd,
+} from "@/lib/format";
 import { fitDescription, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return [...getCourts(), ...getMagsCourts()].map((c) => ({ slug: c.slug }));
+  return [...getCourts(), ...getAllMagsCourts()].map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/courts/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/courts/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = getCourt(slug);
   if (!c) {
@@ -35,7 +67,8 @@ export async function generateMetadata({ params }: PageProps<"/courts/[slug]">):
     title: `${c.name}: waiting times and delays`,
     description: fitDescription(
       `${fmtInt(c.caseload.open)} cases waiting at ${c.name} (${quarterEnd(c.caseload.asOf)}).`,
-      c.trials.ineffectiveRate != null && `${fmtPct(c.trials.ineffectiveRate)} of trials didn’t go ahead as planned.`,
+      c.trials.ineffectiveRate != null &&
+        `${fmtPct(c.trials.ineffectiveRate)} of trials didn’t go ahead as planned.`,
       "Address, phone and opening times.",
     ),
     path: `/courts/${c.slug}`,
@@ -58,7 +91,11 @@ const NOT_CROWN =
 
 type Tone = "good" | "warning" | "critical";
 function toneFor(word: ReturnType<typeof compareWord>): Tone {
-  return word === "much worse" ? "critical" : word === "worse" ? "warning" : "good";
+  return word === "much worse"
+    ? "critical"
+    : word === "worse"
+      ? "warning"
+      : "good";
 }
 const vsNational = (word: ReturnType<typeof compareWord>) =>
   word === "about the same"
@@ -130,7 +167,9 @@ function faqs(c: Court) {
 // validation instead. Rendering is unchanged: all court pages are still fully prerendered.
 export const instant = false;
 
-export default async function CourtPage({ params }: PageProps<"/courts/[slug]">) {
+export default async function CourtPage({
+  params,
+}: PageProps<"/courts/[slug]">) {
   const { slug } = await params;
   const c = getCourt(slug);
   if (!c) {
@@ -142,12 +181,19 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
 
   const cl = c.caseload;
   const t = c.trials;
-  const backlogWord = cl.backlogMonths != null ? compareWord(cl.backlogMonths, national.backlogMonths) : null;
+  const backlogWord =
+    cl.backlogMonths != null
+      ? compareWord(cl.backlogMonths, national.backlogMonths)
+      : null;
   const trialWord =
-    t.ineffectiveRate != null && t.listed >= 100 && national.trials.ineffectiveRate
+    t.ineffectiveRate != null &&
+    t.listed >= 100 &&
+    national.trials.ineffectiveRate
       ? compareWord(t.ineffectiveRate, national.trials.ineffectiveRate)
       : null;
-  const openChange = cl.openYearAgo ? (cl.open - cl.openYearAgo) / cl.openYearAgo : null;
+  const openChange = cl.openYearAgo
+    ? (cl.open - cl.openYearAgo) / cl.openYearAgo
+    : null;
   const nearby = nearbyCourts(c);
   const qa = faqs(c);
   const pfa = pfaForLcjb(c.lcjb);
@@ -171,37 +217,65 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
           addressCountry: "GB",
         },
       }),
-      ...(c.lat != null && { geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon } }),
+      ...(c.lat != null && {
+        geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon },
+      }),
       ...(enquiries && { telephone: enquiries.number }),
       ...(govuk && { sameAs: [govuk] }),
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: qa.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: qa.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Crown Courts", item: `${SITE.url}/crown-courts` },
-        { "@type": "ListItem", position: 2, name: c.name, item: `${SITE.url}/courts/${c.slug}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Crown Courts",
+          item: `${SITE.url}/crown-courts`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: c.name,
+          item: `${SITE.url}/courts/${c.slug}`,
+        },
       ],
     },
   ];
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
-      <Breadcrumbs items={[{ href: "/crown-courts", label: "Crown Courts" }, { label: c.name }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(ld) }}
+      />
+      <Breadcrumbs
+        items={[
+          { href: "/crown-courts", label: "Crown Courts" },
+          { label: c.name },
+        ]}
+      />
 
       <header className="mt-6">
         <p className="eyebrow">
           Crown Court · {c.region} · {c.lcjb.replace(" LCJB", "")}
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{c.name}</h1>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+          {c.name}
+        </h1>
         <p className="mt-2 text-ink-2">
-          {[...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ")}
+          {[...c.address.lines, c.address.town, c.address.postcode]
+            .filter(Boolean)
+            .join(", ")}
           {map && (
             <>
               {" · "}
@@ -213,7 +287,10 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
           {enquiries && (
             <>
               {" · "}
-              <a className="link tabular" href={`tel:${enquiries.number.replace(/\s/g, "")}`}>
+              <a
+                className="link tabular"
+                href={`tel:${enquiries.number.replace(/\s/g, "")}`}
+              >
                 {enquiries.number}
               </a>
             </>
@@ -237,7 +314,11 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         <StatTile
           label="Months of cases waiting"
           value={cl.backlogMonths != null ? cl.backlogMonths.toFixed(1) : "–"}
-          status={backlogWord ? { tone: toneFor(backlogWord), text: vsNational(backlogWord) } : undefined}
+          status={
+            backlogWord
+              ? { tone: toneFor(backlogWord), text: vsNational(backlogWord) }
+              : undefined
+          }
           note={
             cl.backlogRank
               ? `${ordinal(cl.backlogRank)} longest of ${dataset.rankedCourts.backlog} courts · national ${national.backlogMonths.toFixed(1)}`
@@ -247,7 +328,11 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         <StatTile
           label="Trials that didn’t go ahead"
           value={fmtPct(t.ineffectiveRate)}
-          status={trialWord ? { tone: toneFor(trialWord), text: vsNational(trialWord) } : undefined}
+          status={
+            trialWord
+              ? { tone: toneFor(trialWord), text: vsNational(trialWord) }
+              : undefined
+          }
           note={
             t.ineffectiveRank
               ? `${ordinal(t.ineffectiveRank)} worst of ${dataset.rankedCourts.trials} courts · national ${fmtPct(national.trials.ineffectiveRate)}`
@@ -256,16 +341,24 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         />
         <StatTile
           label="Typical wait so far, this area"
-          value={c.areaOpenAge.medianDays != null ? `${Math.round(c.areaOpenAge.medianDays)} days` : "–"}
+          value={
+            c.areaOpenAge.medianDays != null
+              ? `${Math.round(c.areaOpenAge.medianDays)} days`
+              : "–"
+          }
           note={`Median age of open trial cases in ${c.areaOpenAge.area.replace(" LCJB", "")} · national ${national.openMedianDays ?? "–"} days`}
         />
       </div>
 
       <Section id="backlog" title="How many cases are waiting">
         <p className="max-w-3xl text-ink-2">
-          Open cases at the end of each quarter: cases received by the court that haven’t yet been completed. Over the
-          last 12 months the court received {fmtInt(cl.receipts12m)} cases and completed {fmtInt(cl.disposals12m)}
-          {cl.disposals12m < cl.receipts12m ? ", so the queue grew." : ", so the queue shrank."}
+          Open cases at the end of each quarter: cases received by the court
+          that haven’t yet been completed. Over the last 12 months the court
+          received {fmtInt(cl.receipts12m)} cases and completed{" "}
+          {fmtInt(cl.disposals12m)}
+          {cl.disposals12m < cl.receipts12m
+            ? ", so the queue grew."
+            : ", so the queue shrank."}
         </p>
         <div className="mt-5">
           <Figure
@@ -274,7 +367,12 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
               <DataTable
                 caption={`Cases received, completed and open at ${c.name} by quarter`}
                 head={["Quarter", "Received", "Completed", "Open at end"]}
-                rows={cl.series.map((p) => [p.q, p.receipts, p.disposals, p.open])}
+                rows={cl.series.map((p) => [
+                  p.q,
+                  p.receipts,
+                  p.disposals,
+                  p.open,
+                ])}
               />
             }
           >
@@ -286,15 +384,22 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         </div>
         {cl.openByOffence.length > 0 && (
           <div className="mt-8">
-            <h3 className="mb-3 font-semibold">What the waiting cases are for</h3>
-            <BarList items={cl.openByOffence.slice(0, 8).map((o) => ({ label: o.group, count: o.open }))} />
+            <h3 className="mb-3 font-semibold">
+              What the waiting cases are for
+            </h3>
+            <BarList
+              items={cl.openByOffence
+                .slice(0, 8)
+                .map((o) => ({ label: o.group, count: o.open }))}
+            />
           </div>
         )}
       </Section>
 
       <Section id="trials" title="Will a trial go ahead on the day?">
         <p className="max-w-3xl text-ink-2">
-          What happened to the {fmtInt(t.listed)} trials listed at {c.name} from {t.period}.
+          What happened to the {fmtInt(t.listed)} trials listed at {c.name} from{" "}
+          {t.period}.
         </p>
         <div className="mt-5 rounded-lg border border-rule bg-surface p-4 sm:p-5">
           <TrialOutcomeBar t={t} />
@@ -302,7 +407,12 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         {t.topIneffectiveReasons.length > 0 && (
           <div className="mt-8">
             <h3 className="mb-3 font-semibold">Why trials didn’t go ahead</h3>
-            <BarList items={t.topIneffectiveReasons.map((r) => ({ label: tidyReason(r.reason), count: r.count }))} />
+            <BarList
+              items={t.topIneffectiveReasons.map((r) => ({
+                label: tidyReason(r.reason),
+                count: r.count,
+              }))}
+            />
           </div>
         )}
         {t.yearly.length > 1 && (
@@ -313,13 +423,20 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
                 <DataTable
                   caption="Ineffective trial rate by year"
                   head={["Year", "Trials listed", "Didn’t go ahead"]}
-                  rows={t.yearly.map((y) => [String(y.year), y.listed, fmtPct(y.ineffectiveRate, 1)])}
+                  rows={t.yearly.map((y) => [
+                    String(y.year),
+                    y.listed,
+                    fmtPct(y.ineffectiveRate, 1),
+                  ])}
                 />
               }
             >
               <ColumnChart
                 title={`Ineffective trial rate at ${c.name} by year`}
-                points={t.yearly.map((y) => ({ label: String(y.year), value: y.ineffectiveRate ?? 0 }))}
+                points={t.yearly.map((y) => ({
+                  label: String(y.year),
+                  value: y.ineffectiveRate ?? 0,
+                }))}
                 format="pct"
                 reference={
                   national.trials.ineffectiveRate != null
@@ -337,7 +454,14 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
 
       <VisitingSection c={c} phones={phones} />
 
-      {pfa && <AreaSentencing pfa={pfa} courtName={c.name} slugs={CROWN_COURT_OFFENCES} kind="crown" />}
+      {pfa && (
+        <AreaSentencing
+          pfa={pfa}
+          courtName={c.name}
+          slugs={CROWN_COURT_OFFENCES}
+          kind="crown"
+        />
+      )}
 
       <Section id="faq" title="Common questions">
         <div className="max-w-3xl space-y-5">
@@ -354,12 +478,19 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         <Section title="Nearby Crown Courts">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {nearby.map(({ court: n, km }) => (
-              <li key={n.slug} className="rounded-lg border border-rule bg-surface p-3 text-sm">
-                <Link href={`/courts/${n.slug}`} className="font-medium hover:underline">
+              <li
+                key={n.slug}
+                className="rounded-lg border border-rule bg-surface p-3 text-sm"
+              >
+                <Link
+                  href={`/courts/${n.slug}`}
+                  className="font-medium hover:underline"
+                >
                   {n.name}
                 </Link>
                 <div className="mt-1 text-ink-2 tabular">
-                  {km.toFixed(0)} km · {n.caseload.backlogMonths?.toFixed(1) ?? "–"} months waiting
+                  {km.toFixed(0)} km ·{" "}
+                  {n.caseload.backlogMonths?.toFixed(1) ?? "–"} months waiting
                 </div>
               </li>
             ))}
@@ -372,8 +503,9 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         <a className="link" href={dataset.source.url}>
           Ministry of Justice, Criminal court statistics quarterly
         </a>{" "}
-        (caseload to {quarterEnd(cl.asOf)}; trials {t.period}). &ldquo;Months of cases waiting&rdquo; is open cases
-        divided by the average number of new cases a month over the last year.{" "}
+        (caseload to {quarterEnd(cl.asOf)}; trials {t.period}). &ldquo;Months of
+        cases waiting&rdquo; is open cases divided by the average number of new
+        cases a month over the last year.{" "}
         <Link className="link" href="/about-the-data">
           How we calculate this
         </Link>
@@ -386,36 +518,56 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
 /** A court GOV.UK lists as closed: say so plainly and send people to open courts nearby. */
 function ClosedCourt({ c }: { c: Court }) {
   const nearby = nearbyCourts(c);
-  const address = [...c.address.lines, c.address.town, c.address.postcode].filter(Boolean).join(", ");
+  const address = [...c.address.lines, c.address.town, c.address.postcode]
+    .filter(Boolean)
+    .join(", ");
   return (
     <article className="mx-auto max-w-5xl px-4 py-8">
-      <Breadcrumbs items={[{ href: "/crown-courts", label: "Crown Courts" }, { label: c.name }]} />
+      <Breadcrumbs
+        items={[
+          { href: "/crown-courts", label: "Crown Courts" },
+          { label: c.name },
+        ]}
+      />
       <header className="mt-6">
         <p className="eyebrow">Crown Court · {c.region} · Closed</p>
-        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{c.name}</h1>
+        <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+          {c.name}
+        </h1>
         {address && <p className="mt-2 text-ink-2">{address}</p>}
       </header>
       <div
         role="note"
         className="mt-6 max-w-3xl rounded-lg border-2 border-ink bg-surface p-5 shadow-[4px_4px_0_var(--ink)]"
       >
-        <p className="font-serif text-2xl font-semibold">This court is closed</p>
+        <p className="font-serif text-2xl font-semibold">
+          This court is closed
+        </p>
         <p className="mt-2 text-ink-2">
-          GOV.UK lists {c.name} as closed, and Ministry of Justice statistics show no Crown Court cases there
-          {c.lastActive ? ` since the ${quarterEnd(c.lastActive)}` : ""}. If you have a letter about a hearing, go to
-          the court named in it, and check with that court if you are unsure.
+          GOV.UK lists {c.name} as closed, and Ministry of Justice statistics
+          show no Crown Court cases there
+          {c.lastActive ? ` since the ${quarterEnd(c.lastActive)}` : ""}. If you
+          have a letter about a hearing, go to the court named in it, and check
+          with that court if you are unsure.
         </p>
       </div>
       {nearby.length > 0 && (
         <Section title="Open Crown Courts nearby">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {nearby.map(({ court: n, km }) => (
-              <li key={n.slug} className="rounded-lg border border-rule bg-surface p-3 text-sm">
-                <Link href={`/courts/${n.slug}`} className="font-medium hover:underline">
+              <li
+                key={n.slug}
+                className="rounded-lg border border-rule bg-surface p-3 text-sm"
+              >
+                <Link
+                  href={`/courts/${n.slug}`}
+                  className="font-medium hover:underline"
+                >
                   {n.name}
                 </Link>
                 <div className="mt-1 text-ink-2 tabular">
-                  {km.toFixed(0)} km · {n.caseload.backlogMonths?.toFixed(1) ?? "–"} months waiting
+                  {km.toFixed(0)} km ·{" "}
+                  {n.caseload.backlogMonths?.toFixed(1) ?? "–"} months waiting
                 </div>
               </li>
             ))}
@@ -423,8 +575,8 @@ function ClosedCourt({ c }: { c: Court }) {
         </Section>
       )}
       <p className="mt-12 text-sm text-ink-3">
-        Sources: GOV.UK Find a court or tribunal (court status) and Ministry of Justice, Criminal court statistics
-        quarterly (caseload).
+        Sources: GOV.UK Find a court or tribunal (court status) and Ministry of
+        Justice, Criminal court statistics quarterly (caseload).
       </p>
     </article>
   );
