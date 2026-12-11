@@ -92,6 +92,90 @@ G = {
                          maximum="Level 3 fine (£1,000), or 3 months’ custody for a repeat offence",
                          offenceRange="Conditional discharge – low level community order",
                          note="For travelling without paying, with intent to avoid the fare. Failing to produce a ticket carries lower penalties."),
+    # Added December 2026
+    "no-vehicle-tax": dict(page="no-excise-licence", table=1, head=1,
+                           maximum="Level 3 fine (£1,000), or five times the annual vehicle tax if that is more",
+                           offenceRange="Discharge – Band C fine",
+                           note="The court also orders back duty for the months the vehicle was untaxed."),
+    "failing-to-stop-after-an-accident": dict(page="fail-to-stopreport-road-accident-revised-2017", table=1, head=1),
+    "defective-vehicle": dict(page="tyres-defective", table=1, head=1,
+                              maximum="Level 4 fine (£2,500), or level 5 (unlimited) for goods vehicles over 3.5 tonnes and vehicles carrying 9 or more passengers",
+                              note="This is the guideline for defective tyres; the fine is for each tyre. An owner-driver using the vehicle for business can expect at least 25% more. Brakes, steering and other parts have their own guidelines."),
+    "causing-death-by-careless-driving": dict(page="causing-death-by-careless-or-inconsiderate-driving", table=0),
+    "assaulting-or-obstructing-a-police-officer": dict(
+        page="obstruct-resist-a-police-constable-in-execution-of-duty-revised-2017", table=1, head=1,
+        maximum="Level 3 fine (£1,000) and/or one month’s custody",
+        note="This is the guideline for resisting or obstructing an officer. Assaulting an officer is sentenced under the common assault guideline as an assault on an emergency worker."),
+    "non-fatal-strangulation": dict(
+        page="strangulation-or-suffocation-racially-or-religiously-aggravated-strangulation-or-suffocation", table=0),
+    "threats-to-kill": dict(page="threats-to-kill", table=0),
+    "harassment": dict(page="harassment-stalking-racially-or-religiously-aggravated-harassmentstalking", table=0,
+                       note="Harassment that puts someone in fear of violence has its own guideline, with a maximum of 10 years’ custody."),
+    "stalking": dict(
+        page="harassment-fear-of-violence-stalking-fear-of-violence-or-serious-alarm-or-distress-racially-or-religiously-aggravated-harassment-fear-of-violence-stalking-fear-of-violence-or-serious-alarm-or-distress",
+        table=0,
+        note="This is the guideline for stalking that causes fear of violence or serious alarm or distress. Other stalking is sentenced under the harassment guideline, with a maximum of 6 months’ custody."),
+    "sending-offensive-messages": dict(page="communication-network-offences-revised-2017", table=0, head=1,
+                                       note="This is the guideline for misusing a public communications network. Threatening communications are a separate offence with a higher maximum."),
+    "dog-dangerously-out-of-control": dict(
+        page="owner-or-person-in-charge-of-a-dog-dangerously-out-of-control-in-any-place-in-england-or-wales-whether-or-not-a-public-place-where-a-person-is-injured",
+        table=0, note="This is the guideline for when someone is injured. When no one is hurt, the maximum is 6 months’ custody."),
+    "sexual-assault": dict(page="sexual-assault", table=0),
+    "indecent-images-of-children": dict(
+        page="possession-of-indecent-photograph-of-child-indecent-photographs-of-children", table=1, pick=1,
+        offenceRange="Community order – 9 years’ custody",
+        note="Making or sharing images carries up to 10 years’ custody; possession alone carries up to 5 years. Downloading an image counts as making it."),
+    "sexual-communication-with-a-child": dict(page="sexual-communication-with-a-child", table=0),
+    "exposure-and-voyeurism": dict(page="exposure", table=1, head=1,
+                                   note="This is the guideline for exposure. Voyeurism has its own guideline, with the same maximum."),
+    "handling-stolen-goods": dict(page="handling-stolen-goods", table=0),
+    "theft-from-a-vehicle": dict(page="theft-general", table=1,
+                                 note="Theft from a vehicle is sentenced under the general theft guideline."),
+    "theft-by-an-employee": dict(page="theft-general", table=1,
+                                 note="Theft by an employee is sentenced under the general theft guideline; abusing a position of trust puts it in higher culpability."),
+    "making-off-without-payment": dict(page="making-off-without-payment", table=0),
+    "money-laundering": dict(page="money-laundering", table=1,
+                             note="Harm categories are set by the amount laundered: category 1 is £10 million or more."),
+    "benefit-fraud": dict(page="benefit-fraud", table=1, offenceRange="Discharge – 6 years 6 months’ custody",
+                          note="Harm categories are set by the amount obtained or intended. Fraud Act and conspiracy charges have a higher maximum of 10 years’ custody."),
+    "arson": dict(page="arson-criminal-damage-by-fire", table=0),
+    "fly-tipping": dict(
+        page="individuals-unauthorised-or-harmful-deposit-treatment-or-disposal-etc-of-waste-illegal-discharges-to-air-land-and-water",
+        table=2, head=1, offenceRange="Conditional discharge – 3 years’ custody",
+        note="This table is for deliberate offending. Reckless, negligent and low-culpability offences have lower tables."),
+    "supplying-class-b-drugs": dict(
+        page="supplying-or-offering-to-supply-a-controlled-drug-possession-of-a-controlled-drug-with-intent-to-supply-it-to-another",
+        table=1, head=1, pick=1,
+        note="Categories are set by quantity and type of dealing; columns are the offender’s role."),
+    "possession-of-an-offensive-weapon": dict(page="bladed-articles-and-offensive-weapons-having-in-a-public-place", table=0),
+    "threatening-behaviour": dict(
+        page="threatening-behaviour-fear-or-provocation-of-violence-racially-or-religiously-aggravated-threatening-behaviour-fear-or-provocation-of-violence",
+        table=0),
+    "intentional-harassment-alarm-or-distress": dict(
+        page="disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress-racially-or-religiously-aggravated-disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress",
+        table=0),
+    "harassment-alarm-or-distress": dict(page="disorderly-behaviour-racially-or-religiously-aggravated-disorderly-behaviour",
+                                         table=0),
+    "racially-aggravated-public-order": dict(
+        page="disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress-racially-or-religiously-aggravated-disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress",
+        table=0, maximum="2 years’ custody",
+        note="The court finds the sentence for the basic offence in this table, then increases it for the racial or religious aggravation. The less serious offence without intent carries a fine only."),
+    "violent-disorder": dict(page="violent-disorder", table=0),
+    "drunk-and-disorderly": dict(page="drunk-and-disorderly-in-a-public-place-revised-2017", table=1, head=1,
+                                 maximum="Level 3 fine (£1,000)"),
+    "failing-to-surrender-to-bail": dict(page="failure-to-surrender-to-bail", table=0,
+                                         maximum="12 months’ custody in the Crown Court; 3 months’ in a magistrates’ court"),
+    "perverting-the-course-of-justice": dict(page="perverting-the-course-of-justice", table=0),
+    "breach-of-non-molestation-order": dict(page="breach-of-a-protective-order-restraining-and-non-molestation-orders", table=0),
+    "breach-of-criminal-behaviour-order": dict(page="breach-of-a-criminal-behaviour-order", table=0,
+                                               offenceRange="Fine – 4 years’ custody"),
+    "breach-of-sexual-harm-prevention-order": dict(page="breach-of-a-sexual-harm-prevention-order", table=0,
+                                                   offenceRange="Fine – 4 years 6 months’ custody"),
+    "school-attendance": dict(page="school-non-attendance-revised-2017", table=1, head=1,
+                              maximum="Level 3 fine (£1,000), or level 4 (£2,500) and/or 3 months’ custody where the parent knew",
+                              offenceRange="Conditional discharge – Band C fine; Band A fine – high level community order where the parent knew",
+                              note="This table is for the basic offence. Where the parent knew the child was missing school and did nothing, a higher table applies."),
+    "animal-cruelty": dict(page="animal-cruelty", table=0),
 }
 
 # Murder has no Sentencing Council guideline: Schedule 21 of the Sentencing Code sets the starting points.
@@ -136,6 +220,7 @@ def tidy(s: str) -> str:
     s = s.replace("and/ or", "and/or")
     s = re.sub(r"(?<=\w)/ (?=[A-Z])", " / ", s)
     s = re.sub(r"(\d) (st|nd|rd|th)\b", r"\1\2", s)  # "2 nd" -> "2nd"
+    s = re.sub(r"\s*[¹²³*]", "", s)  # footnote markers; the footnotes aren't shown
     return s
 
 
@@ -204,6 +289,8 @@ def parse_table(tb: str, head_rows):
         words = [c["text"] for r in head for c in r if c["text"]]
         cols = [c["text"] for c in head[-1] if c["text"] and c["text"] not in ("Harm", "Culpability")]
         has_labels = any("label" in c for r in body for c in r)
+        if not has_labels:  # a single unlabelled row (culpability only): give it an empty label cell
+            body = [[{"label": ""}] + r if any("sp" in c for c in r) else r for r in body]
         corner = "Harm" if "Harm" in words else ("Category" if has_labels else "")
         group = "Culpability" if "Culpability" in words else None
         if cols and cols[0].upper().startswith("CLASS"):

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T15:49:57Z",
+ "generated": "2026-12-11T10:16:18Z",
  "source": {
   "name": "Sentencing Council for England and Wales",
   "url": "https://www.sentencingcouncil.org.uk/",
@@ -660,7 +660,7 @@
        "text": "High Level community order – 26 weeks’ custody"
       },
       {
-       "text": "*Disqualify for 12 – 18 months for this offence (plus any additional periods as set out below)"
+       "text": "Disqualify for 12 – 18 months for this offence (plus any additional periods as set out below)"
       }
      ],
      [
@@ -674,7 +674,7 @@
        "text": "Medium level community order – 12 weeks’ custody"
       },
       {
-       "text": "*Disqualify for 6 – 12 months for this offence (plus any additional periods as set out below)"
+       "text": "Disqualify for 6 – 12 months for this offence (plus any additional periods as set out below)"
       }
      ],
      [
@@ -688,7 +688,7 @@
        "text": "Band C fine – Medium level community order"
       },
       {
-       "text": "*Disqualify for 3 – 6 months for this offence (plus any additional periods as set out below) OR 6 points"
+       "text": "Disqualify for 3 – 6 months for this offence (plus any additional periods as set out below) OR 6 points"
       }
      ]
     ]
@@ -837,6 +837,9 @@
     ],
     "rows": [
      [
+      {
+       "label": ""
+      },
       {
        "sp": "12 years’ custody",
        "range": "8 – 18 years’ custody"
@@ -1342,6 +1345,9 @@
     ],
     "rows": [
      [
+      {
+       "label": ""
+      },
       {
        "sp": "18 years’ custody",
        "range": "11 – 24 years’ custody"
@@ -2423,7 +2429,7 @@
        "text": "Band C fine"
       },
       {
-       "text": "Band B fine – Low level community order*"
+       "text": "Band B fine – Low level community order"
       }
      ],
      [
@@ -2448,6 +2454,2637 @@
       },
       {
        "text": "Conditional discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "no-vehicle-tax": {
+   "title": "No excise licence",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/no-excise-licence/",
+   "source": "Sentencing Council",
+   "maximum": "Level 3 fine (£1,000), or five times the annual vehicle tax if that is more",
+   "offenceRange": "Discharge – Band C fine",
+   "startingPoint": null,
+   "effective": "4 August 2008",
+   "note": "The court also orders back duty for the months the vehicle was untaxed.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Starting point:"
+      },
+      {
+       "text": "Amount of duty unpaid"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Band A"
+      },
+      {
+       "text": "Less than 4 months"
+      }
+     ],
+     [
+      {
+       "text": "Band B"
+      },
+      {
+       "text": "4 or more but less than 7 months"
+      }
+     ],
+     [
+      {
+       "text": "Band C"
+      },
+      {
+       "text": "7 or more months"
+      }
+     ]
+    ]
+   }
+  },
+  "failing-to-stop-after-an-accident": {
+   "title": "Fail to stop/report road accident (Revised 2017)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/fail-to-stopreport-road-accident-revised-2017/",
+   "source": "Sentencing Council",
+   "maximum": "Unlimited fine and/or 6 months’ custody",
+   "offenceRange": "Band A fine – 26 weeks’ custody",
+   "startingPoint": null,
+   "effective": "24 April 2017",
+   "note": null,
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Level of seriousness"
+      },
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Range"
+      },
+      {
+       "text": "Disqualification/points"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Category 1"
+      },
+      {
+       "text": "High level community order"
+      },
+      {
+       "text": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "text": "Disqualify 6 – 12 months OR 9 – 10 points (Extend if imposing immediate custody)"
+      }
+     ],
+     [
+      {
+       "text": "Category 2"
+      },
+      {
+       "text": "Band C fine"
+      },
+      {
+       "text": "Band B fine – Medium level community order"
+      },
+      {
+       "text": "Disqualify up to 6 months OR 7 – 8 points"
+      }
+     ],
+     [
+      {
+       "text": "Category 3"
+      },
+      {
+       "text": "Band B fine"
+      },
+      {
+       "text": "Band A fine – Band C fine"
+      },
+      {
+       "text": "5 – 6 points"
+      }
+     ]
+    ]
+   }
+  },
+  "defective-vehicle": {
+   "title": "Tyres defective",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/tyres-defective/",
+   "source": "Sentencing Council",
+   "maximum": "Level 4 fine (£2,500), or level 5 (unlimited) for goods vehicles over 3.5 tonnes and vehicles carrying 9 or more passengers",
+   "offenceRange": "Discharge to Band C fine",
+   "startingPoint": null,
+   "effective": "4 August 2008",
+   "note": "This is the guideline for defective tyres; the fine is for each tyre. An owner-driver using the vehicle for business can expect at least 25% more. Brakes, steering and other parts have their own guidelines.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Starting point"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Driver: Band B fine"
+      }
+     ],
+     [
+      {
+       "text": "When the offence is committed in the course of a business:"
+      }
+     ],
+     [
+      {
+       "text": "Driver: Band B fine"
+      }
+     ],
+     [
+      {
+       "text": "Owner-driver: Band B fine"
+      }
+     ],
+     [
+      {
+       "text": "Owner-company: Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "causing-death-by-careless-driving": {
+   "title": "Causing death by careless or inconsiderate driving",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/causing-death-by-careless-or-inconsiderate-driving/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Community order – 4 years’ custody",
+   "startingPoint": null,
+   "effective": "1 July 2023",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": ""
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks – 3 years’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      }
+     ]
+    ]
+   }
+  },
+  "assaulting-or-obstructing-a-police-officer": {
+   "title": "Obstruct/ resist a police constable in execution of duty (Revised 2017)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/obstruct-resist-a-police-constable-in-execution-of-duty-revised-2017/",
+   "source": "Sentencing Council",
+   "maximum": "Level 3 fine (£1,000) and/or one month’s custody",
+   "offenceRange": "Conditional Discharge – Medium level community order",
+   "startingPoint": null,
+   "effective": "24 April 2017",
+   "note": "This is the guideline for resisting or obstructing an officer. Assaulting an officer is sentenced under the common assault guideline as an assault on an emergency worker.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Offence category"
+      },
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Range"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Category 1",
+       "th": true
+      },
+      {
+       "text": "Low level community order"
+      },
+      {
+       "text": "Band C fine – Medium level community order"
+      }
+     ],
+     [
+      {
+       "text": "Category 2",
+       "th": true
+      },
+      {
+       "text": "Band B fine"
+      },
+      {
+       "text": "Band A fine – Band C fine"
+      }
+     ],
+     [
+      {
+       "text": "Category 3",
+       "th": true
+      },
+      {
+       "text": "Band A fine"
+      },
+      {
+       "text": "Conditional discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "non-fatal-strangulation": {
+   "title": "Strangulation or suffocation / Racially or religiously aggravated strangulation or suffocation",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/strangulation-or-suffocation-racially-or-religiously-aggravated-strangulation-or-suffocation/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "High level community order – 4 years 6 months’ custody",
+   "startingPoint": null,
+   "effective": "1 January 2025",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Harm 1"
+      },
+      {
+       "sp": "3 years 6 months’ custody",
+       "range": "2 – 4 years 6 months’ custody"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "1 year 6 months’ custody – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 years 6 months’ custody",
+       "range": "1 year’s custody – 3 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Harm 2"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "1 year 6 months’ custody – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 years 6 months’ custody",
+       "range": "1 year’s custody – 3 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years 6 months’ custody"
+      }
+     ]
+    ]
+   }
+  },
+  "threats-to-kill": {
+   "title": "Threats to kill",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/threats-to-kill/",
+   "source": "Sentencing Council",
+   "maximum": "10 years’ custody",
+   "offenceRange": "Community order – 7 years’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 – 7 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years 6 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years 6 months’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "High level community order – 1 year’s custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years 6 months’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "High level community order – 1 year’s custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – High level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "harassment": {
+   "title": "Harassment / Stalking / Racially or religiously aggravated harassment/stalking",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/harassment-stalking-racially-or-religiously-aggravated-harassmentstalking/",
+   "source": "Sentencing Council",
+   "maximum": "6 months’ custody",
+   "offenceRange": "Discharge – 26 weeks’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": "Harassment that puts someone in fear of violence has its own guideline, with a maximum of 10 years’ custody.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "High level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 16 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 12 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 16 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 12 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band B fine – Medium level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 12 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band B fine – Medium level community order"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Discharge – Low level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "stalking": {
+   "title": "Harassment (fear of violence)/ Stalking (fear of violence or serious alarm or distress)/ Racially or religiously aggravated harassment (fear of violence)/stalking (fear of violence or serious alarm or distress)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/harassment-fear-of-violence-stalking-fear-of-violence-or-serious-alarm-or-distress-racially-or-religiously-aggravated-harassment-fear-of-violence-stalking-fear-of-violence-or-serious-alarm-or-distress/",
+   "source": "Sentencing Council",
+   "maximum": "10 years’ custody",
+   "offenceRange": "Fine – 8 years’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": "This is the guideline for stalking that causes fear of violence or serious alarm or distress. Other stalking is sentenced under the harassment guideline, with a maximum of 6 months’ custody.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "5 years’ custody",
+       "range": "3 years 6 months’ – 8 years’ custody"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "36 weeks’ custody",
+       "range": "12 weeks – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "High level community order – 36 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "36 weeks’ custody",
+       "range": "12 weeks’ – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "High level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 12 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "36 weeks’ custody",
+       "range": "12 weeks’ – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "High level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 12 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – High level community"
+      }
+     ]
+    ]
+   }
+  },
+  "sending-offensive-messages": {
+   "title": "Communication network offences (Revised 2017)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/communication-network-offences-revised-2017/",
+   "source": "Sentencing Council",
+   "maximum": "Unlimited fine and/or 6 months’ custody",
+   "offenceRange": "Band A fine – 15 weeks’ custody",
+   "startingPoint": null,
+   "effective": "24 April 2017",
+   "note": "This is the guideline for misusing a public communications network. Threatening communications are a separate offence with a higher maximum.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Offence category"
+      },
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Range"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Category 1",
+       "th": true
+      },
+      {
+       "text": "9 weeks’ custody"
+      },
+      {
+       "text": "High level community order – 15 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "text": "Category 2",
+       "th": true
+      },
+      {
+       "text": "Medium level community order"
+      },
+      {
+       "text": "Low level community order – High level community order"
+      }
+     ],
+     [
+      {
+       "text": "Category 3",
+       "th": true
+      },
+      {
+       "text": "Band B fine"
+      },
+      {
+       "text": "Band A fine – Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "dog-dangerously-out-of-control": {
+   "title": "Owner or person in charge of a dog dangerously out of control in any place in England or Wales (whether or not a public place) where a person is injured",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/owner-or-person-in-charge-of-a-dog-dangerously-out-of-control-in-any-place-in-england-or-wales-whether-or-not-a-public-place-where-a-person-is-injured/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Discharge – 4 years’ custody",
+   "startingPoint": null,
+   "effective": "1 July 2016",
+   "note": "This is the guideline for when someone is injured. When no one is hurt, the maximum is 6 months’ custody.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "2 years 6 months’ – 4 years’ custody"
+      },
+      {
+       "sp": "1 year 6 months’ custody",
+       "range": "6 months’ – 2 years 6 months’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 6 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 year – 3 years’ custody"
+      },
+      {
+       "sp": "6 months’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B fine – High level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "6 months’ custody",
+       "range": "High level community order – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – 6 months’ custody"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Discharge – Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "sexual-assault": {
+   "title": "Sexual assault",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/sexual-assault/",
+   "source": "Sentencing Council",
+   "maximum": "10 years’ custody",
+   "offenceRange": "Community order – 7 years’ custody",
+   "startingPoint": null,
+   "effective": "1 April 2014",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "3 – 7 years’ custody"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "2 – 4 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "High level community order – 1 year’s custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 26 weeks’ custody"
+      }
+     ]
+    ]
+   }
+  },
+  "indecent-images-of-children": {
+   "title": "Possession of indecent photograph of child / Indecent photographs of children",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/possession-of-indecent-photograph-of-child-indecent-photographs-of-children/",
+   "source": "Sentencing Council",
+   "maximum": "10 years’ custody",
+   "offenceRange": "Community order – 9 years’ custody",
+   "startingPoint": null,
+   "effective": "1 April 2014",
+   "note": "Making or sharing images carries up to 10 years’ custody; possession alone carries up to 5 years. Downloading an image counts as making it.",
+   "table": {
+    "grid": true,
+    "corner": "Category",
+    "group": null,
+    "cols": [
+     "Possession",
+     "Distribution",
+     "Production"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category A"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 3 years’ custody"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "2 – 5 years’ custody"
+      },
+      {
+       "sp": "6 years’ custody",
+       "range": "4 – 9 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category B"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "High level community order – 18 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category C"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "13 weeks’ custody",
+       "range": "High level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "18 months’ custody",
+       "range": "1 – 3 years’ custody"
+      }
+     ]
+    ]
+   }
+  },
+  "sexual-communication-with-a-child": {
+   "title": "Sexual communication with a child",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/sexual-communication-with-a-child/",
+   "source": "Sentencing Council",
+   "maximum": "2 years’ custody",
+   "offenceRange": "Community order – 2 years’ custody",
+   "startingPoint": null,
+   "effective": "1 July 2022",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "18 months’ custody",
+       "range": "9 months – 2 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 18 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 18 months’ custody"
+      },
+      {
+       "sp": "6 months’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      }
+     ]
+    ]
+   }
+  },
+  "exposure-and-voyeurism": {
+   "title": "Exposure",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/exposure/",
+   "source": "Sentencing Council",
+   "maximum": "2 years’ custody",
+   "offenceRange": "Fine – 1 year’s custody",
+   "startingPoint": null,
+   "effective": "1 April 2014",
+   "note": "This is the guideline for exposure. Voyeurism has its own guideline, with the same maximum.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": ""
+      },
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Category Range"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Category 1",
+       "th": true
+      },
+      {
+       "text": "26 weeks’ custody"
+      },
+      {
+       "text": "12 weeks’ – 1 year’s custody"
+      }
+     ],
+     [
+      {
+       "text": "Category 2",
+       "th": true
+      },
+      {
+       "text": "High level community order"
+      },
+      {
+       "text": "Medium level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "text": "Category 3",
+       "th": true
+      },
+      {
+       "text": "Medium level community order"
+      },
+      {
+       "text": "Band A fine – High level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "handling-stolen-goods": {
+   "title": "Handling stolen goods",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/handling-stolen-goods/",
+   "source": "Sentencing Council",
+   "maximum": "14 years’ custody",
+   "offenceRange": "Discharge – 8 years’ custody",
+   "startingPoint": null,
+   "effective": "1 February 2016",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1",
+       "detail": "Where the value greatly exceeds £100,000, it may be appropriate to move outside the identified range. Adjustment should be made for any significant additional harm where very high value stolen goods are handled"
+      },
+      {
+       "sp": "5 years’ custody",
+       "range": "3 – 8 years’ custody"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "1 year 6 months’ – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 1 year 6 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "1 year 6 months’ – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B fine – Low level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 4"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – High level community order"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Discharge – Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "theft-from-a-vehicle": {
+   "title": "Theft – general",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/theft-general/",
+   "source": "Sentencing Council",
+   "maximum": "7 years’ custody",
+   "offenceRange": "Discharge – 6 years’ custody",
+   "startingPoint": null,
+   "effective": "1 February 2016",
+   "note": "Theft from a vehicle is sentenced under the general theft guideline.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1",
+       "detail": "Adjustment should be made for any significant additional harm factors where very high value goods are stolen."
+      },
+      {
+       "sp": "3 years 6 months’ custody",
+       "range": "2 years 6 months’ – 6 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 36 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B fine – Low level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 4"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – Medium level community order"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Discharge – Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "theft-by-an-employee": {
+   "title": "Theft – general",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/theft-general/",
+   "source": "Sentencing Council",
+   "maximum": "7 years’ custody",
+   "offenceRange": "Discharge – 6 years’ custody",
+   "startingPoint": null,
+   "effective": "1 February 2016",
+   "note": "Theft by an employee is sentenced under the general theft guideline; abusing a position of trust puts it in higher culpability.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1",
+       "detail": "Adjustment should be made for any significant additional harm factors where very high value goods are stolen."
+      },
+      {
+       "sp": "3 years 6 months’ custody",
+       "range": "2 years 6 months’ – 6 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 36 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B fine – Low level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 4"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – Medium level community order"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Discharge – Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "making-off-without-payment": {
+   "title": "Making Off Without Payment",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/making-off-without-payment/",
+   "source": "Sentencing Council",
+   "maximum": "2 years’ custody",
+   "offenceRange": "Discharge – 36 weeks’ custody",
+   "startingPoint": null,
+   "effective": "1 February 2016",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1",
+       "detail": "Where the value greatly exceeds £200, it may be appropriate to move outside the identified range. Adjustment should be made for any significant additional harm for offences above £200."
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "High level community order – 36 weeks custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – High level community order"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Band A fine – Low level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 12 weeks custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B fine – Low level community order"
+      },
+      {
+       "sp": "Band A fine",
+       "range": "Discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "money-laundering": {
+   "title": "Money laundering",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/money-laundering/",
+   "source": "Sentencing Council",
+   "maximum": "14 years’ custody",
+   "offenceRange": "Band B fine – 13 years’ imprisonment",
+   "startingPoint": null,
+   "effective": "1 October 2014",
+   "note": "Harm categories are set by the amount laundered: category 1 is £10 million or more.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1",
+       "detail": "£10 million or more Starting point based on £30 million"
+      },
+      {
+       "sp": "10 years’ custody",
+       "range": "8 – 13 years’ custody"
+      },
+      {
+       "sp": "7 years’ custody",
+       "range": "6 – 10 years’ custody"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "3 – 6 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2",
+       "detail": "£2 million–£10 million Starting point based on £5 million"
+      },
+      {
+       "sp": "8 years’ custody",
+       "range": "6 – 9 years’ custody"
+      },
+      {
+       "sp": "6 years’ custody",
+       "range": "3 years 6 months’ – 7 years’ custody"
+      },
+      {
+       "sp": "3 years 6 months’ custody",
+       "range": "2 – 5 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3",
+       "detail": "£500,000–£2 million Starting point based on £1 million"
+      },
+      {
+       "sp": "7 years’ custody",
+       "range": "5 – 8 years’ custody"
+      },
+      {
+       "sp": "5 years’ custody",
+       "range": "3 – 6 years’ custody"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "18 months’ – 4 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 4",
+       "detail": "£100,000–£500,000 Starting point based on £300,000"
+      },
+      {
+       "sp": "5 years’ custody",
+       "range": "3 – 6 years’ custody"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "18 months’ – 4 years’ custody"
+      },
+      {
+       "sp": "18 months’ custody",
+       "range": "26 weeks’ – 3 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 5",
+       "detail": "£10,000–£100,000 Starting point based on £50,000"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "18 months’ – 4 years’ custody"
+      },
+      {
+       "sp": "18 months’ custody",
+       "range": "26 weeks’ – 3 years’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 6",
+       "detail": "Less than £10,000 Starting point based on £5,000"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 1 year’s custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band B fine – Medium level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "benefit-fraud": {
+   "title": "Benefit Fraud",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/benefit-fraud/",
+   "source": "Sentencing Council",
+   "maximum": "7 years’ custody",
+   "offenceRange": "Discharge – 6 years 6 months’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2014",
+   "note": "Harm categories are set by the amount obtained or intended. Fraud Act and conspiracy charges have a higher maximum of 10 years’ custody.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1",
+       "detail": "£500,000 or more Starting point based on £1 million"
+      },
+      {
+       "sp": "5 years 6 months’ custody",
+       "range": "4 years’ – 6 years 6 months’ custody"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 years 6 months’ – 5 years’ custody"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "15 months’ – 3 years 6 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2",
+       "detail": "£100,000–£500,000 Starting point based on £300,000"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 years 6 months’ – 5 years’ custody"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "15 months’ – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years 6 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3",
+       "detail": "£50,000–£100,000 Starting point based on £75,000"
+      },
+      {
+       "sp": "2 years 6 months’ custody",
+       "range": "2 years’ – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 2 years 6 months’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "High level community order – 36 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 4",
+       "detail": "£10,000–£50,000 Starting point based on £30,000"
+      },
+      {
+       "sp": "18 months’ custody",
+       "range": "36 weeks’ – 2 years 6 months’ custody"
+      },
+      {
+       "sp": "36 weeks’ custody",
+       "range": "Medium level community order – 21 months’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 5",
+       "detail": "£2,500–£10,000 Starting point based on £5,000"
+      },
+      {
+       "sp": "36 weeks’ custody",
+       "range": "Medium level community order – 18 months’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band B fine – Medium level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 6",
+       "detail": "Less than £2,500 Starting point based on £1,000"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band A fine – Medium level community order"
+      },
+      {
+       "sp": "Band A fine",
+       "range": "Discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "arson": {
+   "title": "Arson (criminal damage by fire)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/arson-criminal-damage-by-fire/",
+   "source": "Sentencing Council",
+   "maximum": "Life imprisonment",
+   "offenceRange": "Discharge – 8 years’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2019",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 – 8 years’ custody"
+      },
+      {
+       "sp": "1 year 6 months’ custody",
+       "range": "9 months – 3 years’ custody"
+      },
+      {
+       "sp": "9 months’ custody",
+       "range": "6 months – 1 year 6 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "9 months’ custody",
+       "range": "6 months – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 9 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "6 months – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level Community order – 9 months’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Discharge – High level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "fly-tipping": {
+   "title": "Individuals: Unauthorised or harmful deposit, treatment or disposal etc of waste / Illegal discharges to air, land and water",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/individuals-unauthorised-or-harmful-deposit-treatment-or-disposal-etc-of-waste-illegal-discharges-to-air-land-and-water/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Conditional discharge – 3 years’ custody",
+   "startingPoint": null,
+   "effective": "1 July 2014",
+   "note": "This table is for deliberate offending. Reckless, negligent and low-culpability offences have lower tables.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Offence category"
+      },
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Range"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Category 1",
+       "th": true
+      },
+      {
+       "text": "18 months’ custody"
+      },
+      {
+       "text": "1 – 3 years’ custody"
+      }
+     ],
+     [
+      {
+       "text": "Category 2",
+       "th": true
+      },
+      {
+       "text": "1 year’s custody"
+      },
+      {
+       "text": "26 weeks’ – 18 months’ custody"
+      }
+     ],
+     [
+      {
+       "text": "Category 3",
+       "th": true
+      },
+      {
+       "text": "High level community order"
+      },
+      {
+       "text": "Medium level community order or Band E fine – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "text": "Category 4",
+       "th": true
+      },
+      {
+       "text": "Medium level community order"
+      },
+      {
+       "text": "Low level community order or Band D fine – Medium level community order or Band E fine"
+      }
+     ]
+    ]
+   }
+  },
+  "supplying-class-b-drugs": {
+   "title": "Supplying or offering to supply a controlled drug / Possession of a controlled drug with intent to supply it to another",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/supplying-or-offering-to-supply-a-controlled-drug-possession-of-a-controlled-drug-with-intent-to-supply-it-to-another/",
+   "source": "Sentencing Council",
+   "maximum": "14 years’ custody and/or unlimited fine",
+   "offenceRange": "Band B fine – 10 years’ custody",
+   "startingPoint": null,
+   "effective": "1 April 2021",
+   "note": "Categories are set by quantity and type of dealing; columns are the offender’s role.",
+   "table": {
+    "grid": true,
+    "corner": "Category",
+    "group": "Role",
+    "cols": [
+     "Leading role",
+     "Significant role",
+     "Lesser role"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "8 years’ custody",
+       "range": "7 – 10 years’ custody"
+      },
+      {
+       "sp": "5 years 6 months’ custody",
+       "range": "5 – 7 years’ custody"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "2 years 6 months’ – 5 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "6 years’ custody",
+       "range": "4 years 6 months’ – 8 years’ custody"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 years 6 months’ – 5 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 3 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 years 6 months’ – 5 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "26 weeks’ – 3 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 4"
+      },
+      {
+       "sp": "18 months’ custody",
+       "range": "26 weeks’ – 3 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band B fine – Medium level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "possession-of-an-offensive-weapon": {
+   "title": "Bladed articles and offensive weapons – having in a public place",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/bladed-articles-and-offensive-weapons-having-in-a-public-place/",
+   "source": "Sentencing Council",
+   "maximum": "4 years’ custody",
+   "offenceRange": "Fine – 2 years 6 months’ custody",
+   "startingPoint": null,
+   "effective": "1 June 2018",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "1 year 6 months’ custody",
+       "range": "1 year – 2 years six months’ custody"
+      },
+      {
+       "sp": "9 months’ custody",
+       "range": "6 months’ – 1 year 6 months’ custody"
+      },
+      {
+       "sp": "3 months’ custody",
+       "range": "High level community order – 6 months’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 3 months’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "6 months’ custody",
+       "range": "3 months’ – 1 year’s custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 6 months’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – High level community order"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – Medium level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "threatening-behaviour": {
+   "title": "Threatening behaviour – fear or provocation of violence / Racially or religiously aggravated threatening behaviour – fear or provocation of violence",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/threatening-behaviour-fear-or-provocation-of-violence-racially-or-religiously-aggravated-threatening-behaviour-fear-or-provocation-of-violence/",
+   "source": "Sentencing Council",
+   "maximum": "6 months’ custody",
+   "offenceRange": "Discharge – 26 weeks’ custody",
+   "startingPoint": null,
+   "effective": "1 January 2020",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Band C fine – 12 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Band C fine – 12 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Discharge – Medium level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "intentional-harassment-alarm-or-distress": {
+   "title": "Disorderly behaviour with intent to cause harassment, alarm or distress / Racially or religiously aggravated disorderly behaviour with intent to cause harassment, alarm or distress",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress-racially-or-religiously-aggravated-disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress/",
+   "source": "Sentencing Council",
+   "maximum": "6 months’ custody",
+   "offenceRange": "Discharge – 26 weeks’ custody",
+   "startingPoint": null,
+   "effective": "1 January 2020",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – 12 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C Fine – 12 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Discharge – Low level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "harassment-alarm-or-distress": {
+   "title": "Disorderly behaviour / Racially or religiously aggravated disorderly behaviour",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/disorderly-behaviour-racially-or-religiously-aggravated-disorderly-behaviour/",
+   "source": "Sentencing Council",
+   "maximum": "Level 3 fine",
+   "offenceRange": "Discharge – Fine",
+   "startingPoint": null,
+   "effective": "1 January 2020",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B – Band C fine"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Band A – Band C fine"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Band A – Band C fine"
+      },
+      {
+       "sp": "Band A fine",
+       "range": "Discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "racially-aggravated-public-order": {
+   "title": "Disorderly behaviour with intent to cause harassment, alarm or distress / Racially or religiously aggravated disorderly behaviour with intent to cause harassment, alarm or distress",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress-racially-or-religiously-aggravated-disorderly-behaviour-with-intent-to-cause-harassment-alarm-or-distress/",
+   "source": "Sentencing Council",
+   "maximum": "2 years’ custody",
+   "offenceRange": "Discharge – 26 weeks’ custody",
+   "startingPoint": null,
+   "effective": "1 January 2020",
+   "note": "The court finds the sentence for the basic offence in this table, then increases it for the racial or religious aggravation. The less serious offence without intent carries a fine only.",
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C fine – 12 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band C Fine – 12 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Discharge – Low level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "violent-disorder": {
+   "title": "Violent disorder",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/violent-disorder/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Community order – 4 years 6 months’ custody",
+   "startingPoint": null,
+   "effective": "1 January 2020",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "3 – 4 years’ 6 months custody"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "2 – 4 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "2 – 4 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 3 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      }
+     ]
+    ]
+   }
+  },
+  "drunk-and-disorderly": {
+   "title": "Drunk and disorderly in a public place (Revised 2017)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/drunk-and-disorderly-in-a-public-place-revised-2017/",
+   "source": "Sentencing Council",
+   "maximum": "Level 3 fine (£1,000)",
+   "offenceRange": "Conditional discharge – Band C fine",
+   "startingPoint": null,
+   "effective": "24 April 2017",
+   "note": null,
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Range"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Band A fine"
+      },
+      {
+       "text": "Conditional discharge – Band C fine"
+      }
+     ]
+    ]
+   }
+  },
+  "failing-to-surrender-to-bail": {
+   "title": "Failure to surrender to bail",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/failure-to-surrender-to-bail/",
+   "source": "Sentencing Council",
+   "maximum": "12 months’ custody in the Crown Court; 3 months’ in a magistrates’ court",
+   "offenceRange": "Discharge – 26 weeks’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "6 weeks’ custody",
+       "range": "28 days’ – 26 weeks’ custody"
+      },
+      {
+       "sp": "21 days’ custody",
+       "range": "High level community order – 13 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – 6 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "21 days’ custody",
+       "range": "High level community order – 13 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Band B fine – 6 weeks’ custody"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Band A fine – Low level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "14 days’ custody",
+       "range": "Low level community order – 6 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band A fine – Medium level community order"
+      },
+      {
+       "sp": "Band A fine",
+       "range": "Discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "perverting-the-course-of-justice": {
+   "title": "Perverting the course of justice",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/perverting-the-course-of-justice/",
+   "source": "Sentencing Council",
+   "maximum": "Life imprisonment",
+   "offenceRange": "Community order – 7 years’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2023",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "4 years’ custody",
+       "range": "2 – 7 years’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "9 months – 2 years’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "9 months – 2 years’ custody"
+      },
+      {
+       "sp": "9 months’ custody",
+       "range": "6 months – 1 year’s custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "9 months – 2 years’ custody"
+      },
+      {
+       "sp": "9 months’ custody",
+       "range": "6 months – 1 year’s custody"
+      },
+      {
+       "sp": "6 months’ custody",
+       "range": "High level community order – 9 months custody"
+      }
+     ]
+    ]
+   }
+  },
+  "breach-of-non-molestation-order": {
+   "title": "Breach of a protective order (restraining and non-molestation orders)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/breach-of-a-protective-order-restraining-and-non-molestation-orders/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Fine – 4 years’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Low level community order",
+       "range": "Band B fine – High level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "breach-of-criminal-behaviour-order": {
+   "title": "Breach of a criminal behaviour order",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/breach-of-a-criminal-behaviour-order/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Fine – 4 years’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "1 – 4 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 1 year’s custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Low level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Band B fine – High level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "breach-of-sexual-harm-prevention-order": {
+   "title": "Breach of a sexual harm prevention order",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/breach-of-a-sexual-harm-prevention-order/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Fine – 4 years 6 months’ custody",
+   "startingPoint": null,
+   "effective": "1 October 2018",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "A",
+     "B",
+     "C"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "3 years’ custody",
+       "range": "2 – 4 years 6 months’ custody"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "36 weeks – 3 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custod y"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "36 weeks – 3 years’ custody"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "High level community order",
+       "range": "Medium level community order – 26 weeks’ custody"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "1 year’s custody",
+       "range": "High level community order – 2 years’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "Medium level community order – 36 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Band B fine – High level community order"
+      }
+     ]
+    ]
+   }
+  },
+  "school-attendance": {
+   "title": "School non-attendance (Revised 2017)",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/school-non-attendance-revised-2017/",
+   "source": "Sentencing Council",
+   "maximum": "Level 3 fine (£1,000), or level 4 (£2,500) and/or 3 months’ custody where the parent knew",
+   "offenceRange": "Conditional discharge – Band C fine; Band A fine – high level community order where the parent knew",
+   "startingPoint": null,
+   "effective": "24 April 2017",
+   "note": "This table is for the basic offence. Where the parent knew the child was missing school and did nothing, a higher table applies.",
+   "table": {
+    "grid": false,
+    "head": [
+     [
+      {
+       "text": "Offence Category"
+      },
+      {
+       "text": "Starting Point"
+      },
+      {
+       "text": "Range"
+      }
+     ]
+    ],
+    "rows": [
+     [
+      {
+       "text": "Category 1",
+       "th": true
+      },
+      {
+       "text": "Band C fine"
+      },
+      {
+       "text": "Band B fine – Band C fine"
+      }
+     ],
+     [
+      {
+       "text": "Category 2",
+       "th": true
+      },
+      {
+       "text": "Band B fine"
+      },
+      {
+       "text": "Band A fine – Band B fine"
+      }
+     ],
+     [
+      {
+       "text": "Category 3",
+       "th": true
+      },
+      {
+       "text": "Band A fine"
+      },
+      {
+       "text": "Conditional Discharge – Band B fine"
+      }
+     ]
+    ]
+   }
+  },
+  "animal-cruelty": {
+   "title": "Animal cruelty",
+   "url": "https://www.sentencingcouncil.org.uk/guidelines/animal-cruelty/",
+   "source": "Sentencing Council",
+   "maximum": "5 years’ custody",
+   "offenceRange": "Band A fine – 3 years 6 months’ custody",
+   "startingPoint": null,
+   "effective": "1 July 2023",
+   "note": null,
+   "table": {
+    "grid": true,
+    "corner": "Harm",
+    "group": "Culpability",
+    "cols": [
+     "High culpability",
+     "Medium culpability",
+     "Lower culpability"
+    ],
+    "rows": [
+     [
+      {
+       "label": "Category 1"
+      },
+      {
+       "sp": "2 years’ custody",
+       "range": "26 weeks’ custody – 3 years 6 months’ custody"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "High level community order – 1 year’s custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – High level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 2"
+      },
+      {
+       "sp": "26 weeks’ custody",
+       "range": "18 weeks’ – 1 year’s custody"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Band C fine",
+       "range": "Band B fine – Low level community order"
+      }
+     ],
+     [
+      {
+       "label": "Category 3"
+      },
+      {
+       "sp": "12 weeks’ custody",
+       "range": "Medium level community order – 26 weeks’ custody"
+      },
+      {
+       "sp": "Medium level community order",
+       "range": "Low level community order – High level community order"
+      },
+      {
+       "sp": "Band B fine",
+       "range": "Band A fine – Band C fine"
       }
      ]
     ]
