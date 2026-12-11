@@ -4,6 +4,7 @@ import { Search } from "@/components/search";
 import { Section } from "@/components/ui";
 import { REGIONS, getCourts, getOpenCourts, national, shortName } from "@/lib/courts";
 import { SITE, fmtInt, fmtPct, quarterEnd } from "@/lib/format";
+import { getCountyCourts } from "@/lib/county";
 import { getMagsCourts } from "@/lib/magistrates";
 import { searchItems } from "@/lib/search-items";
 import { fmtTerm, getOffence, getOffences, sentencing } from "@/lib/sentencing";
@@ -238,6 +239,12 @@ export default function Home() {
               All {getMagsCourts().length} magistrates’ courts
             </Link>
             <span className="text-ink-2">, where almost every criminal case starts.</span>
+          </p>
+          <p className="mt-2">
+            <Link href="/county-courts" className="link">
+              All {getCountyCourts().length} county courts
+            </Link>
+            <span className="text-ink-2">, for civil claims and possession cases.</span>
           </p>
         </Section>
       </div>

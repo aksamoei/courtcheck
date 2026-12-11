@@ -1,5 +1,6 @@
 import type { SearchItem } from "@/components/search";
 import { getCourts } from "@/lib/courts";
+import { getCountyCourts } from "@/lib/county";
 import { getMagsCourts, mags } from "@/lib/magistrates";
 import { getOffences } from "@/lib/sentencing";
 
@@ -21,6 +22,15 @@ export function searchItems(): SearchItem[] {
       href: `/courts/${c.slug}`,
       kind: "Court" as const,
       terms: [c.address.town, c.address.postcode, c.govukName, mags.areas[c.lja]?.name, "magistrates"]
+        .filter(Boolean)
+        .join(" "),
+    })),
+    ...getCountyCourts().map((c) => ({
+      label: c.name,
+      sub: [c.address.town, c.address.postcode?.split(" ")[0]].filter(Boolean).join(" · "),
+      href: `/courts/${c.slug}`,
+      kind: "Court" as const,
+      terms: [c.address.town, c.address.postcode, c.govukName, "county civil small claims possession"]
         .filter(Boolean)
         .join(" "),
     })),

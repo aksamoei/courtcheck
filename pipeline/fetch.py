@@ -4,6 +4,7 @@ Usage:
   python3 pipeline/fetch.py                  # all sets
   python3 pipeline/fetch.py ccsq             # court statistics only (~100 MB)
   python3 pipeline/fetch.py cjs              # sentencing data (large: run on the VPS)
+  python3 pipeline/fetch.py civil            # county court statistics (~6 MB)
   python3 pipeline/fetch.py --seed-dir DIR   # copy already-downloaded files first
 
 Downloads resume after interruption (HTTP Range), so this is safe to re-run on
@@ -26,6 +27,8 @@ CACHE = os.path.join(HERE, ".cache")
 CCSQ_RELEASE = "criminal-court-statistics-quarterly-july-to-september-2026"
 # Criminal justice statistics quarterly: sentencing outcomes by offence and police force area.
 CJS_RELEASE = "criminal-justice-statistics-quarterly-june-2026"
+# Civil justice statistics quarterly: county court timeliness and workload per hearing centre.
+CIVIL_RELEASE = "civil-justice-statistics-quarterly-july-to-september-2026"
 CJS_PERIOD = " ".join(w.capitalize() for w in CJS_RELEASE.split("-")[-2:])  # "June 2026": in the file titles
 
 # set name -> (release slug, {attachment title on GOV.UK: local filename})
@@ -43,6 +46,9 @@ SETS = {
         f"Outcomes by Offence data tool: {CJS_PERIOD}": "cjs_outcomes_by_offence.xlsx",
         f"Crown court data tool: {CJS_PERIOD}": "cjs_crown_court.xlsx",
         f"Data behind interactive tools: Outcomes by Offence {CJS_PERIOD} (csv)": "cjs_outcomes_by_offence_csv.zip",
+    }),
+    "civil": (CIVIL_RELEASE, {
+        "Civil Justice and Judicial Review data (zip file)": "civil_csvs.zip",
     }),
 }
 

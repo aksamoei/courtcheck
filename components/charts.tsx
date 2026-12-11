@@ -3,13 +3,14 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 
 type Point = { label: string; value: number };
-type Format = "int" | "pct" | "months" | "gbp";
+type Format = "int" | "pct" | "months" | "gbp" | "weeks";
 
 const FORMATS: Record<Format, (v: number) => string> = {
   int: (v) => Math.round(v).toLocaleString("en-GB"),
   pct: (v) => `${Math.round(v * 100)}%`,
   months: (v) => `${Number.isInteger(v) ? v : v.toFixed(1)} mo`,
   gbp: (v) => `£${Math.round(v).toLocaleString("en-GB")}`,
+  weeks: (v) => `${Math.round(v)} wk`,
 };
 
 const PAD = { top: 18, right: 58, bottom: 30, left: 50 };

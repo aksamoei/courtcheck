@@ -25,12 +25,7 @@ export type MagsTrials = TrialSummary & {
 /** Median days, for cases completed in one quarter. Null when too few cases to quote. */
 export type Timeliness = {
   asOf?: string;
-  all?: {
-    cases: number;
-    chargeToCompletion: number;
-    offenceToCompletion: number;
-    chargeToFirstListing: number;
-  } | null;
+  all?: { cases: number; chargeToCompletion: number; offenceToCompletion: number; chargeToFirstListing: number } | null;
   notGuilty?: {
     cases: number;
     chargeToCompletion: number;
@@ -71,11 +66,7 @@ type MagsDataset = {
   generated: string;
   source: { release: string; url: string; publisher: string; licence: string };
   rankedAreas: { backlog: number; trials: number };
-  national: {
-    caseload: MagsCaseload;
-    trials: MagsTrials;
-    timeliness: Timeliness;
-  };
+  national: { caseload: MagsCaseload; trials: MagsTrials; timeliness: Timeliness };
   areas: Record<string, MagsArea>;
   timeliness: Record<string, Timeliness>;
   courts: MagsCourt[];
@@ -120,14 +111,11 @@ type Located = { lat: number | null; lon: number | null };
 
 /** Great-circle distance in km. */
 export function distanceKm(a: Located, b: Located): number {
-  if (a.lat == null || a.lon == null || b.lat == null || b.lon == null)
-    return Infinity;
+  if (a.lat == null || a.lon == null || b.lat == null || b.lon == null) return Infinity;
   const rad = Math.PI / 180;
   const dLat = (b.lat - a.lat) * rad;
   const dLon = (b.lon - a.lon) * rad;
-  const h =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.sqrt(h));
 }
 

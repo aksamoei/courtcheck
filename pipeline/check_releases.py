@@ -36,7 +36,8 @@ OVERDUE_DAYS = 125
 
 def ccsq_next(slug: str) -> str:
     # criminal-court-statistics-quarterly-april-to-june-2026 -> ...-july-to-september-2026
-    m = re.fullmatch(r"(criminal-court-statistics-quarterly)-(\w+)-to-(\w+)-(\d{4})", slug)
+    # (civil-justice-statistics-quarterly-... follows the same pattern)
+    m = re.fullmatch(r"([a-z-]+-statistics-quarterly)-(\w+)-to-(\w+)-(\d{4})", slug)
     start = (MONTHS.index(m.group(2)) + 3) % 12
     year = int(m.group(4)) + (1 if start == 0 else 0)
     return f"{m.group(1)}-{MONTHS[start]}-to-{MONTHS[start + 2]}-{year}"
@@ -49,7 +50,7 @@ def cjs_next(slug: str) -> str:
     return f"{m.group(1)}-{MONTHS[i % 12]}-{int(m.group(3)) + i // 12}"
 
 
-SETS = {"CCSQ_RELEASE": ccsq_next, "CJS_RELEASE": cjs_next}
+SETS = {"CCSQ_RELEASE": ccsq_next, "CJS_RELEASE": cjs_next, "CIVIL_RELEASE": ccsq_next}
 
 
 def published(slug: str) -> dt.date | None:

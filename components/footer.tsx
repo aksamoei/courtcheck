@@ -8,6 +8,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
     links: [
       ["/crown-courts", "All Crown Courts"],
       ["/magistrates-courts", "All magistrates’ courts"],
+      ["/county-courts", "All county courts"],
       ["/courts/central-criminal-court", "Old Bailey"],
       ["/courts/snaresbrook-crown-court", "Snaresbrook Crown Court"],
       ["/courts/birmingham-crown-court", "Birmingham Crown Court"],

@@ -58,6 +58,7 @@ jobs:
           python3 -u fetch.py
           python3 -u build_crown.py
           python3 -u build_mags.py
+          python3 -u build_county.py
           python3 -u build_sentencing.py
 
       - name: Check sentencing guidelines

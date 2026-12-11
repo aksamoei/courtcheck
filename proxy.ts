@@ -1,10 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
+import countySlugs from "@/data/county-slugs.json";
 import courtSlugs from "@/data/court-slugs.json";
 import magsSlugs from "@/data/mags-slugs.json";
 import offenceSlugs from "@/data/sentencing-slugs.json";
 
 const known: Record<string, Set<string>> = {
-  courts: new Set<string>([...courtSlugs, ...magsSlugs]),
+  courts: new Set<string>([...courtSlugs, ...magsSlugs, ...countySlugs]),
   sentencing: new Set<string>(offenceSlugs),
 };
 

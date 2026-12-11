@@ -34,8 +34,14 @@ export const viewport: Viewport = {
 const NAV: NavItem[] = [
   { href: "/crown-courts", label: "Crown Courts", short: "Crown", match: ["/crown-courts", "/courts"] },
   { href: "/magistrates-courts", label: "Magistrates", match: ["/magistrates-courts", "/courts/*-magistrates-court"] },
+  {
+    href: "/county-courts",
+    label: "County courts",
+    short: "County",
+    match: ["/county-courts", "/courts/*-county-court", "/courts/mayors-and-city-of-london-court"],
+  },
   { href: "/sentencing", label: "Sentencing", match: ["/sentencing", "/sentencing-guidelines"] },
-  { href: "/about-the-data", label: "About the data", short: "About", match: ["/about-the-data"] },
+  { href: "/about-the-data", label: "About the data", match: ["/about-the-data"], wideOnly: true },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -53,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" aria-label={`${SITE.name} home`} className="rounded-sm">
               <Logo />
             </Link>
-            <nav aria-label="Main" className="flex gap-5 text-sm">
+            <nav aria-label="Main" className="-mb-1 flex max-w-full gap-3.5 overflow-x-auto pb-1 text-sm sm:gap-5">
               <Suspense fallback={<Links items={NAV} />}>
                 <NavLinks items={NAV} />
               </Suspense>

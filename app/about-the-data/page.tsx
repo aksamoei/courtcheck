@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/ui";
 import { dataset } from "@/lib/courts";
+import { county } from "@/lib/county";
 import { fmtDate } from "@/lib/format";
 import { sentencing } from "@/lib/sentencing";
 import { pageMeta } from "@/lib/seo";
@@ -35,6 +36,14 @@ export default function AboutTheData() {
               , the official statistics on the criminal courts. We use the Crown Court and magistrates’ courts receipts,
               disposals and open cases tools, the trial effectiveness tool, the Crown Court open case duration tool and
               the magistrates’ courts timeliness tool.
+            </li>
+            <li>
+              <strong>County courts:</strong>{" "}
+              <a className="link" href={county.source.url}>
+                Ministry of Justice, Civil justice statistics quarterly
+              </a>
+              , the official statistics on civil cases. We use its timeliness and workload data for each county court
+              hearing centre.
             </li>
             <li>
               <strong>Sentencing:</strong>{" "}
@@ -118,6 +127,27 @@ export default function AboutTheData() {
                 The median number of days from charge, or from the offence, to the end of the case, for cases with a
                 hearing completed in the latest quarter. MoJ publishes this for local criminal justice areas, which are
                 larger than local justice areas. We only quote a figure based on at least 30 completed cases.
+              </dd>
+            </div>
+            <div id="county-courts">
+              <dt className="font-semibold">County courts: time from claim to hearing</dt>
+              <dd className="text-ink-2">
+                The average number of weeks from a claim being issued to its small claims hearing, or to its trial for
+                fast, multi and intermediate track claims, for cases heard at that court. MoJ publishes an average for
+                each quarter; our 12-month figure averages the last four quarters, weighted by the hearings held in
+                each. Most money claims are issued centrally, so the time includes the weeks before a case reaches the
+                local court. We only quote a figure for courts with at least {county.minimums.smallClaims} small claims
+                hearings, or {county.minimums.trials} trials, in the year. Claims that settle or are decided without a
+                hearing are not counted.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Possession claims and bailiff repossessions</dt>
+              <dd className="text-ink-2">
+                Claims by mortgage lenders and landlords to take back a home, counted at the county court where they
+                were made, and repossessions carried out by county court bailiffs. Accelerated claims are landlord
+                claims made through the accelerated procedure, without a hearing in most cases. A repossession is
+                counted when it happens, which may be many months after the claim.
               </dd>
             </div>
             <div>

@@ -237,8 +237,8 @@ def legacy(c: dict) -> dict:
         "types": types,
         "addresses": [{"type": "Visit or contact us", "address": "\n".join(lines),
                        "town": WELSH_TOWNS.get(visit.get("townCity"), visit.get("townCity")), "postcode": visit.get("postcode")}] if visit else [],
-        "contacts": [{"description": label(x), "number": x["phoneNumber"], "explanation": x.get("explanation") or ""}
-                     for x in contacts if x.get("phoneNumber")]
+        "contacts": [{"description": label(x), "number": x["phoneNumber"].strip(), "explanation": x.get("explanation") or ""}
+                     for x in contacts if (x.get("phoneNumber") or "").strip()]
                     + [{"description": "Fax", "number": f["faxNumber"], "explanation": ""}
                        for f in c.get("courtFaxNumbers") or [] if f.get("faxNumber")],
         "emails": [{"description": label(x), "address": x["email"], "explanation": x.get("explanation") or ""}
