@@ -374,6 +374,47 @@ export function MagistratesCourtPage({ c }: { c: MagsCourt }) {
         />
       </div>
 
+      <div className="mt-6 max-w-3xl rounded-lg border border-rule bg-surface p-4 text-sm sm:p-5">
+        <h2 className="font-semibold">What these figures mean</h2>
+        <dl className="mt-3 space-y-3 text-ink-2">
+          {cl.backlogMonths != null && (
+            <div>
+              <dt className="inline font-medium text-ink">Months of cases waiting </dt>
+              <dd className="inline">
+                compares the queue with how fast new cases arrive. The {fmtInt(cl.open)} cases waiting for a hearing are
+                about {Math.round(cl.backlogMonths)} months’ worth of new cases at the area’s recent rate. It measures
+                the size of the queue, not how long any one case will take.
+              </dd>
+            </div>
+          )}
+          {tl?.all && (
+            <div>
+              <dt className="inline font-medium text-ink">Charge to completion </dt>
+              <dd className="inline">
+                is the total time for cases that have finished. Half the cases completed in {tlArea} in the quarter to
+                the {quarterEnd(tl.asOf ?? cl.asOf)} took more than {Math.round(tl.all.chargeToCompletion)} days from
+                the defendant being charged to the end of the case. It only counts finished cases, so cases still in the
+                queue aren’t included.
+              </dd>
+            </div>
+          )}
+          {t.ineffectiveRate != null && t.listed > 0 && (
+            <div>
+              <dt className="inline font-medium text-ink">Trials that didn’t go ahead </dt>
+              <dd className="inline">
+                counts trials that were listed for a day but couldn’t start, and had to be moved to a later date. Of the{" "}
+                {fmtInt(t.listed)} trials listed in the area from {t.period}, {fmtInt(t.ineffective)} didn’t go ahead.
+              </dd>
+            </div>
+          )}
+        </dl>
+        <p className="mt-3 text-ink-3">
+          <Link href="/about-the-data" className="link">
+            How we calculate these figures
+          </Link>
+        </p>
+      </div>
+
       {timeRows.length > 0 && (
         <Section id="timeliness" title="How long cases take">
           <p className="max-w-3xl text-ink-2">
