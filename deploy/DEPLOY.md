@@ -38,7 +38,7 @@ everything else runs on the server as `abu`.
 
 ---
 
-## Statistics refresh (already working)
+## Statistics refresh
 
 The MoJ files are too big for a home connection (the sentencing CSVs unpack to
 about 5 GB), so the pipeline runs on the server and only the small JSON comes back.
@@ -52,14 +52,25 @@ deploy/refresh-data.sh ccsq     # court statistics only
 
 It syncs `pipeline/` to the server, downloads anything new at low priority (the
 server is shared), rebuilds `data/*.json` and copies them back. Review the diff,
-commit, push, then deploy.
+commit, push, then deploy. The server needs `unzip`: MoJ's transparency zip uses Deflate64, which Python can't
+read. It is installed for the `abu` user in `~/.local/bin` (from `apt-get download unzip`,
+unpacked with `dpkg-deb -x`), and `refresh-data.sh` puts that on the PATH.
 
-Each quarter, update the release slugs at the top of `pipeline/fetch.py`
-(`CCSQ_RELEASE`, `CJS_RELEASE`, and the dated attachment titles in `SETS`). The
-court statistics come out in late March, June, September and December; the
-sentencing statistics about a month later. Downloads are kept in
-`/srv/apps/courtcheck/pipeline/.cache/`; delete old files there when a new
-release is fetched.
+**Automatic check.** `.github/workflows/data-refresh.yml` runs every Monday. When MoJ
+has published a newer release (found by `pipeline/check_releases.py`), it updates the
+release slugs in `pipeline/fetch.py`, rebuilds `data/` on a GitHub runner and opens a
+pull request. It also re-checks the Sentencing Council guidelines. Review the PR, merge,
+then deploy. It never deploys by itself.
+
+A failed run is the signal to look: a release overdue or renamed (`check_releases.py`
+exits 2), or an MoJ file that changed shape so a build stopped. GitHub emails the repo
+owner on failure. If the run opens an issue instead of a PR, allow Actions to create pull
+requests in Settings › Actions › General, or open the PR from the link in the issue.
+
+The court statistics come out about every three months (late March, June, September and
+December); the sentencing statistics about a month or two later. Downloads are kept in
+`/srv/apps/courtcheck/pipeline/.cache/`, and `fetch.py` downloads again when a release
+changes (it records each file's source in `.cache/sources.json`).
 
 ---
 

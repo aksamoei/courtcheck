@@ -1,0 +1,130 @@
+# Weekly check for new official statistics and revised sentencing guidelines.
+#
+# When MoJ publishes a new release (court statistics roughly every quarter, sentencing
+# about a month later), this rebuilds data/ and opens a pull request. Review the figures,
+# merge, then deploy as usual (deploy/DEPLOY.md). Nothing is deployed from here.
+#
+# A failed run means something needs a look: a release is overdue or was renamed, or an
+# MoJ / Sentencing Council file changed shape so a build stopped. GitHub emails you.
+name: Data refresh
+
+on:
+  schedule:
+    - cron: "0 7 * * 1" # Mondays 07:00 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild the statistics even if no new release was found
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check for new MoJ releases
+        id: releases
+        shell: bash # with pipefail, so an overdue release still fails the run
+        run: python3 pipeline/check_releases.py --update | tee "$RUNNER_TEMP/releases.txt"
+
+      - name: Restore downloaded MoJ files
+        if: steps.releases.outputs.changed == 'true' || inputs.force
+        uses: actions/cache@v4
+        with:
+          path: pipeline/.cache
+          key: moj-${{ hashFiles('pipeline/fetch.py') }}
+          restore-keys: moj-
+
+      - name: Download and build statistics
+        if: steps.releases.outputs.changed == 'true' || inputs.force
+        working-directory: pipeline
+        run: |
+          python3 -u fetch.py
+          python3 -u build_crown.py
+          python3 -u build_mags.py
+          python3 -u build_sentencing.py
+
+      - name: Check sentencing guidelines
+        id: guidelines
+        continue-on-error: true
+        run: |
+          python3 -u pipeline/build_guidelines.py --refresh
+          # The file carries a build timestamp: keep the old one unless the content changed.
+          if python3 - <<'EOF'
+          import json, subprocess, sys
+          old = json.loads(subprocess.run(["git", "show", "HEAD:data/guidelines.json"], capture_output=True, text=True).stdout)
+          new = json.load(open("data/guidelines.json"))
+          old.pop("generated", None); new.pop("generated", None)
+          sys.exit(0 if old == new else 1)
+          EOF
+          then git checkout -- data/guidelines.json; fi
+
+      - name: Open a pull request
+        if: steps.releases.outputs.changed == 'true' || inputs.force || steps.guidelines.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          GUIDELINES: ${{ steps.guidelines.outcome }}
+        run: |
+          if git diff --quiet; then echo "Nothing changed."; exit 0; fi
+          branch="data/refresh-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A data pipeline/fetch.py
+          git commit -m "Data refresh $(date -u +%Y-%m-%d)"
+          git push -f origin "$branch"
+
+          {
+            echo "Automatic data refresh."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/releases.txt"
+            echo '```'
+            echo
+            echo "Changed files:"
+            echo
+            git diff --stat HEAD~1 | sed 's/^/    /'
+            echo
+            echo "Check a few court and offence pages locally (\`pnpm build && pnpm start\`), merge, then deploy:"
+            echo "\`ssh abu@77.216.236.13 /srv/apps/courtcheck/deploy.sh\`"
+          } > body.md
+
+          title="Data refresh $(date -u +%Y-%m-%d)"
+          payload=$(python3 -c 'import json,sys; print(json.dumps({"title": sys.argv[1], "head": sys.argv[2], "base": "main", "body": open("body.md").read()}))' "$title" "$branch")
+          code=$(curl -s -o resp.json -w "%{http_code}" -X POST -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/pulls" -d "$payload")
+          if [ "$code" = 201 ]; then
+            python3 -c 'import json; print("Opened", json.load(open("resp.json"))["html_url"])'
+            exit 0
+          fi
+          # Repos block Actions from opening pull requests by default (Settings > Actions >
+          # General). Fall back to an issue linking to the branch, so the refresh isn't missed.
+          echo "Pull request not created ($code): $(cat resp.json)"
+          printf '\n\nOpen the pull request: https://github.com/%s/compare/main...%s\n' "$REPO" "$branch" >> body.md
+          payload=$(python3 -c 'import json,sys; print(json.dumps({"title": sys.argv[1], "body": open("body.md").read()}))' "$title")
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/issues" -d "$payload" > /dev/null
+          echo "Opened an issue instead."
+
+      - name: Report a failed guideline check
+        if: steps.guidelines.outcome == 'failure'
+        run: |
+          echo "::error::build_guidelines.py failed: a Sentencing Council page probably changed layout. Run it locally with --refresh and check its mapping."
+          exit 1

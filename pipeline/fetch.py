@@ -7,7 +7,9 @@ Usage:
   python3 pipeline/fetch.py --seed-dir DIR   # copy already-downloaded files first
 
 Downloads resume after interruption (HTTP Range), so this is safe to re-run on
-slow connections. Update the release slugs below each quarter.
+slow connections. The release slugs below are updated by check_releases.py (weekly, in
+.github/workflows/data-refresh.yml). A cached file is reused only if it came from the same
+GOV.UK attachment URL, recorded in .cache/sources.json; a new release downloads afresh.
 """
 
 import argparse
@@ -21,9 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, ".cache")
 
 # Criminal court statistics quarterly: caseload and trials per Crown Court and magistrates' area.
-CCSQ_RELEASE = "criminal-court-statistics-quarterly-april-to-june-2026"
+CCSQ_RELEASE = "criminal-court-statistics-quarterly-july-to-september-2026"
 # Criminal justice statistics quarterly: sentencing outcomes by offence and police force area.
 CJS_RELEASE = "criminal-justice-statistics-quarterly-june-2026"
+CJS_PERIOD = " ".join(w.capitalize() for w in CJS_RELEASE.split("-")[-2:])  # "June 2026": in the file titles
 
 # set name -> (release slug, {attachment title on GOV.UK: local filename})
 SETS = {
@@ -32,16 +35,19 @@ SETS = {
         "Trial effectiveness at the criminal courts tool": "trials_tool.xlsx",
         "Crown Court open case duration tool": "cc_open_tool.xlsx",
         "Magistrates' courts receipts, disposals and open cases tool": "mags_rdos_tool.xlsx",
-        "Magistrates' courts timeliness tool": "time_mags_tool.xlsx",
+        # The timeliness tool became an Excel data model in 2026 Q3, with no readable rows; its
+        # data is in the transparency zip (Deflate64-compressed: build_mags.py uses unzip).
+        "Transparency file": "ccsq_transparency.zip",
     }),
     "cjs": (CJS_RELEASE, {
-        "Outcomes by Offence data tool: June 2026": "cjs_outcomes_by_offence.xlsx",
-        "Crown court data tool: June 2026": "cjs_crown_court.xlsx",
-        "Data behind interactive tools: Outcomes by Offence June 2026 (csv)": "cjs_outcomes_by_offence_csv.zip",
+        f"Outcomes by Offence data tool: {CJS_PERIOD}": "cjs_outcomes_by_offence.xlsx",
+        f"Crown court data tool: {CJS_PERIOD}": "cjs_crown_court.xlsx",
+        f"Data behind interactive tools: Outcomes by Offence {CJS_PERIOD} (csv)": "cjs_outcomes_by_offence_csv.zip",
     }),
 }
 
 UA = {"User-Agent": "courtcheck-pipeline/0.1"}
+SOURCES = os.path.join(CACHE, "sources.json")  # local filename -> attachment URL it was downloaded from
 
 
 def attachments(slug: str) -> dict:
@@ -73,6 +79,11 @@ def download(url: str, dest: str) -> None:
     os.replace(part, dest)
 
 
+def save(sources: dict) -> None:
+    with open(SOURCES, "w") as f:
+        json.dump(sources, f, indent=1)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("sets", nargs="*", help=f"which file sets to fetch: {', '.join(SETS)} (default: all)")
@@ -92,15 +103,25 @@ def main() -> None:
                     shutil.copy(src, CACHE)
                     print("seeded", fn)
         links = attachments(release)
+        sources = json.load(open(SOURCES)) if os.path.exists(SOURCES) else {}
         for title, fn in files.items():
-            dest = os.path.join(CACHE, fn)
-            if os.path.exists(dest):
-                print("cached", fn)
-                continue
             if title not in links:
                 sys.exit(f"attachment not found in {release}: {title!r}")
-            print("downloading", fn)
+            dest = os.path.join(CACHE, fn)
+            if os.path.exists(dest) and sources.get(fn) == links[title]:
+                print("cached", fn)
+                continue
+            if os.path.exists(dest):
+                os.remove(dest)  # from an older release (or of unknown origin)
+            part = dest + ".part"
+            if os.path.exists(part) and sources.get(fn + ".part") != links[title]:
+                os.remove(part)  # a partial download of a different file: don't resume it
+            sources[fn + ".part"] = links[title]
+            save(sources)
+            print("downloading", fn, "from", release)
             download(links[title], dest)
+            sources[fn] = sources.pop(fn + ".part")
+            save(sources)
 
 
 if __name__ == "__main__":

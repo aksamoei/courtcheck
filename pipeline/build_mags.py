@@ -3,7 +3,7 @@
 Inputs (pipeline/.cache/, see fetch.py):
   mags_rdos_tool.xlsx  receipts / disposals / open cases per local justice area (LJA)
   trials_tool.xlsx     trial effectiveness per LJA, with reasons
-  time_mags_tool.xlsx  time from offence and charge to completion, per LCJB area
+  ccsq_transparency.zip  (mags_timeliness_*.csv) time from offence and charge to completion, per LCJB area
 Plus the court list in mags_courts.py and court details from GOV.UK Find a
 Court or Tribunal (courts_fct.py).
 
@@ -14,10 +14,15 @@ paper without a hearing; their open count is reported separately.
 Run: python3 pipeline/build_mags.py
 """
 
+import csv
 import datetime as dt
+import io
 import json
 import os
 import re
+import shutil
+import subprocess
+import zipfile
 from collections import Counter, defaultdict
 
 import courts_fct
@@ -90,16 +95,45 @@ def build_trials(path):
 TIME_CASES = {"01. All cases closed": "all", "02a. Trials: not guilty plea": "notGuilty"}
 
 
-def build_timeliness(path):
+def timeliness_rows(zip_path):
+    """Rows of the magistrates' timeliness CSV inside MoJ's transparency zip. Python's zipfile
+    can't read its Deflate64 compression, so this streams it through unzip (or 7z)."""
+    with zipfile.ZipFile(zip_path) as z:
+        names = [n for n in z.namelist() if re.fullmatch(r"mags_timeliness_\d{4}_?Q\d\.csv", n)]
+    if len(names) != 1:
+        raise SystemExit(f"{zip_path}: expected one mags_timeliness CSV, found {names}")
+    if shutil.which("unzip"):
+        cmd = ["unzip", "-p", zip_path, names[0]]
+    elif shutil.which("7z") or shutil.which("7za"):
+        cmd = [shutil.which("7z") or shutil.which("7za"), "e", "-so", zip_path, names[0]]
+    else:
+        raise SystemExit("Install unzip (sudo apt install unzip) to read the MoJ transparency zip.")
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
+        yield from csv.DictReader(io.TextIOWrapper(proc.stdout, encoding="utf-8-sig"))
+    if proc.returncode:
+        raise SystemExit(f"{cmd[0]} failed reading {names[0]} ({proc.returncode})")
+
+
+def timeliness_area(r):
+    """The area a timeliness row covers: an LCJB, "England and Wales", or None for others."""
+    if r["Region"] == "All" and r["LCJB"] == "All":
+        return "England and Wales"
+    return r["LCJB"] if r["LCJB"].endswith("LCJB") else None
+
+
+def build_timeliness(zip_path):
     """Latest-quarter medians (days), per LCJB area and nationally, for cases with a hearing."""
     best = {}  # (area, kind) -> (quarter, record)
-    for r in rows(path):
+    for r in timeliness_rows(zip_path):
         if (r["Annual or quarterly"] != "Quarterly" or r["Offence group"] != ALL
                 or r["Single Justice Procedure"] != "03. Not Single Justice Procedure"
                 or r["Case type"] not in TIME_CASES):
             continue
+        area = timeliness_area(r)
+        if area is None:
+            continue
         k = (year_of(r["Year"]), r["Quarter"])
-        key = (r["Geographic area"], TIME_CASES[r["Case type"]])
+        key = (area, TIME_CASES[r["Case type"]])
         if key not in best or k > best[key][0]:
             best[key] = (k, {
                 "cases": int(num(r["Number of defendants whose cases have completed"])),
@@ -160,7 +194,7 @@ def main():
     print("reading trials…")
     trials, reasons = build_trials(os.path.join(CACHE, "trials_tool.xlsx"))
     print("reading timeliness…")
-    timeliness = build_timeliness(os.path.join(CACHE, "time_mags_tool.xlsx"))
+    timeliness = build_timeliness(os.path.join(CACHE, "ccsq_transparency.zip"))
 
     all_q = sorted({k for a in series.values() for k in a})
     trial_q = sorted({k for a in trials.values() for k in a})

@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 
 import courts_fct
 from fetch import CACHE, CCSQ_RELEASE
-from pivot import num, rows, year_of
+from pivot import num, rows, rows_with, year_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "crown-courts.json")
@@ -104,7 +104,7 @@ def build_trials(path):
 def build_open_age(path):
     """Median/mean age (days) of open trial cases, per LCJB area, latest quarter."""
     latest = {}
-    for r in rows(path, 2):
+    for r in rows_with(path, "2. open duration (median)", "3. open duration (mean)"):
         if r["offence_group"] != ALL or r["receipt_type"] != "02. Trials: total":
             continue
         k = qkey(r)

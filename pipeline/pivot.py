@@ -5,6 +5,7 @@ live in the workbook's pivot cache (xl/pivotCache/*), so we read that directly
 with the standard library instead of depending on openpyxl/pandas.
 """
 
+import os
 import re
 import zipfile
 from typing import Dict, Iterator, List, Optional
@@ -51,6 +52,20 @@ def rows(path: str, n: int = 1) -> Iterator[Dict[str, Optional[str]]]:
                         out[names[i]] = v
                 yield out
                 el.clear()
+
+
+def rows_with(path: str, *needed: str) -> Iterator[Dict[str, Optional[str]]]:
+    """rows() from whichever pivot cache has all the needed fields. MoJ tools hold several
+    caches and their order can change between releases."""
+    n = 1
+    while True:
+        try:
+            fields = cache_fields(path, n)
+        except KeyError:
+            raise SystemExit(f"{os.path.basename(path)}: no pivot cache has fields {needed}")
+        if all(f in fields for f in needed):
+            return rows(path, n)
+        n += 1
 
 
 def num(v: Optional[str]) -> float:
