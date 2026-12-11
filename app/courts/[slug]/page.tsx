@@ -269,46 +269,48 @@ export default async function CourtPage({ params }: PageProps<"/courts/[slug]">)
         />
       </div>
 
-      <div className="mt-6 max-w-3xl rounded-lg border border-rule bg-surface p-4 text-sm sm:p-5">
-        <h2 className="font-semibold">What these figures mean</h2>
-        <dl className="mt-3 space-y-3 text-ink-2">
-          {cl.backlogMonths != null && (
-            <div>
-              <dt className="inline font-medium text-ink">Months of cases waiting </dt>
-              <dd className="inline">
-                compares the queue with how fast new cases arrive. The {fmtInt(cl.open)} open cases are about{" "}
-                {Math.round(cl.backlogMonths)} months’ worth of new cases at this court’s recent rate. It measures the
-                size of the queue, not how long any one case will take.
-              </dd>
-            </div>
-          )}
-          {c.areaOpenAge.medianDays != null && (
-            <div>
-              <dt className="inline font-medium text-ink">Typical wait so far </dt>
-              <dd className="inline">
-                is how long cases have already been waiting, not their total wait. Half the trial cases waiting in{" "}
-                {c.areaOpenAge.area.replace(" LCJB", "")} at the {quarterEnd(c.areaOpenAge.asOf ?? cl.asOf)} had been
-                waiting more than {fmtDays(c.areaOpenAge.medianDays)}, and they hadn’t finished yet. It covers the wider
-                area because MoJ doesn’t publish it for single courts.
-              </dd>
-            </div>
-          )}
-          {t.ineffectiveRate != null && t.listed > 0 && (
-            <div>
-              <dt className="inline font-medium text-ink">Trials that didn’t go ahead </dt>
-              <dd className="inline">
-                counts trials that were listed for a day but couldn’t start, and had to be moved to a later date. Of the{" "}
-                {fmtInt(t.listed)} trials listed from {t.period}, {fmtInt(t.ineffective)} didn’t go ahead.
-              </dd>
-            </div>
-          )}
-        </dl>
-        <p className="mt-3 text-ink-3">
-          <Link href="/about-the-data" className="link">
-            How we calculate these figures
-          </Link>
-        </p>
-      </div>
+      <details className="mt-6 max-w-3xl text-sm">
+        <summary className="cursor-pointer font-medium text-ink-2 hover:text-ink">What do these figures mean?</summary>
+        <div className="mt-3 rounded-lg border border-rule bg-surface p-4 sm:p-5">
+          <dl className="space-y-3 text-ink-2">
+            {cl.backlogMonths != null && (
+              <div>
+                <dt className="inline font-medium text-ink">Months of cases waiting </dt>
+                <dd className="inline">
+                  compares the queue with how fast new cases arrive. The {fmtInt(cl.open)} open cases are about{" "}
+                  {Math.round(cl.backlogMonths)} months’ worth of new cases at this court’s recent rate. It measures the
+                  size of the queue, not how long any one case will take.
+                </dd>
+              </div>
+            )}
+            {c.areaOpenAge.medianDays != null && (
+              <div>
+                <dt className="inline font-medium text-ink">Typical wait so far </dt>
+                <dd className="inline">
+                  is how long cases have already been waiting, not their total wait. Half the trial cases waiting in{" "}
+                  {c.areaOpenAge.area.replace(" LCJB", "")} at the {quarterEnd(c.areaOpenAge.asOf ?? cl.asOf)} had been
+                  waiting more than {fmtDays(c.areaOpenAge.medianDays)}, and they hadn’t finished yet. It covers the
+                  wider area because MoJ doesn’t publish it for single courts.
+                </dd>
+              </div>
+            )}
+            {t.ineffectiveRate != null && t.listed > 0 && (
+              <div>
+                <dt className="inline font-medium text-ink">Trials that didn’t go ahead </dt>
+                <dd className="inline">
+                  counts trials that were listed for a day but couldn’t start, and had to be moved to a later date. Of
+                  the {fmtInt(t.listed)} trials listed from {t.period}, {fmtInt(t.ineffective)} didn’t go ahead.
+                </dd>
+              </div>
+            )}
+          </dl>
+          <p className="mt-3 text-ink-3">
+            <Link href="/about-the-data" className="link">
+              How we calculate these figures
+            </Link>
+          </p>
+        </div>
+      </details>
 
       <Section id="backlog" title="How many cases are waiting">
         <p className="max-w-3xl text-ink-2">
