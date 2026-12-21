@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-11T09:24:57Z",
+ "generated": "2026-12-21T16:29:54Z",
  "source": {
-  "release": "family-court-statistics-quarterly-april-to-june-2026",
-  "url": "https://www.gov.uk/government/statistics/family-court-statistics-quarterly-april-to-june-2026",
+  "release": "family-court-statistics-quarterly-july-to-september-2026",
+  "url": "https://www.gov.uk/government/statistics/family-court-statistics-quarterly-july-to-september-2026",
   "publisher": "Ministry of Justice",
   "licence": "Open Government Licence v3.0"
  },
- "asOf": "2026 Q2",
- "period": "July 2025 to June 2026",
+ "asOf": "2026 Q3",
+ "period": "October 2025 to September 2026",
  "minimums": {
   "childArrangements": 100,
   "care": 40
@@ -18,16 +18,11 @@
  },
  "national": {
   "childArrangements": {
-   "weeks": 34.7,
-   "within26": 0.52,
-   "cases12m": 46816,
-   "medianLatest": 24.7,
+   "weeks": 34.0,
+   "within26": 0.523,
+   "cases12m": 47652,
+   "medianLatest": 24.9,
    "series": [
-    {
-     "q": "2022 Q3",
-     "weeks": 44.2,
-     "cases": 10688
-    },
     {
      "q": "2022 Q4",
      "weeks": 45.7,
@@ -36,7 +31,7 @@
     {
      "q": "2023 Q1",
      "weeks": 46.1,
-     "cases": 12396
+     "cases": 12395
     },
     {
      "q": "2023 Q2",
@@ -46,32 +41,32 @@
     {
      "q": "2023 Q3",
      "weeks": 43.9,
-     "cases": 11471
+     "cases": 11470
     },
     {
      "q": "2023 Q4",
      "weeks": 44.3,
-     "cases": 10803
+     "cases": 10804
     },
     {
      "q": "2024 Q1",
      "weeks": 42.4,
-     "cases": 11846
+     "cases": 11847
     },
     {
      "q": "2024 Q2",
      "weeks": 42.1,
-     "cases": 12223
+     "cases": 12225
     },
     {
      "q": "2024 Q3",
      "weeks": 39.8,
-     "cases": 12383
+     "cases": 12380
     },
     {
      "q": "2024 Q4",
      "weeks": 39.2,
-     "cases": 11370
+     "cases": 11372
     },
     {
      "q": "2025 Q1",
@@ -81,41 +76,41 @@
     {
      "q": "2025 Q2",
      "weeks": 36.8,
-     "cases": 11533
+     "cases": 11536
     },
     {
      "q": "2025 Q3",
-     "weeks": 35.8,
-     "cases": 11977
+     "weeks": 35.7,
+     "cases": 11986
     },
     {
      "q": "2025 Q4",
-     "weeks": 34.9,
-     "cases": 11130
+     "weeks": 34.8,
+     "cases": 11151
     },
     {
      "q": "2026 Q1",
      "weeks": 34.6,
-     "cases": 11704
+     "cases": 11736
     },
     {
      "q": "2026 Q2",
      "weeks": 33.5,
-     "cases": 12005
+     "cases": 12194
+    },
+    {
+     "q": "2026 Q3",
+     "weeks": 33.0,
+     "cases": 12571
     }
    ]
   },
   "care": {
-   "weeks": 36.7,
-   "within26": 0.381,
-   "cases12m": 13060,
-   "medianLatest": 32.0,
+   "weeks": 36.6,
+   "within26": 0.378,
+   "cases12m": 13000,
+   "medianLatest": 30.9,
    "series": [
-    {
-     "q": "2022 Q3",
-     "weeks": 42.3,
-     "cases": 3101
-    },
     {
      "q": "2022 Q4",
      "weeks": 43.5,
@@ -154,7 +149,7 @@
     {
      "q": "2024 Q3",
      "weeks": 40.0,
-     "cases": 3340
+     "cases": 3338
     },
     {
      "q": "2024 Q4",
@@ -174,45 +169,45 @@
     {
      "q": "2025 Q3",
      "weeks": 36.9,
-     "cases": 3304
+     "cases": 3303
     },
     {
      "q": "2025 Q4",
      "weeks": 35.8,
-     "cases": 3372
+     "cases": 3370
     },
     {
      "q": "2026 Q1",
      "weeks": 37.0,
-     "cases": 3233
+     "cases": 3240
     },
     {
      "q": "2026 Q2",
      "weeks": 37.2,
-     "cases": 3151
+     "cases": 3189
+    },
+    {
+     "q": "2026 Q3",
+     "weeks": 36.4,
+     "cases": 3201
     }
    ]
   },
   "openChildArrangements": {
-   "asOf": "2026 Q2",
-   "open": 41637,
-   "overYear": 6984,
-   "overYearShare": 0.168
+   "asOf": "2026 Q3",
+   "open": 42192,
+   "overYear": 7750,
+   "overYearShare": 0.184
   }
  },
  "regions": {
   "London": {
    "childArrangements": {
-    "weeks": 54.3,
-    "within26": 0.325,
-    "cases12m": 5994,
-    "medianLatest": 38.8,
+    "weeks": 53.2,
+    "within26": 0.319,
+    "cases12m": 6140,
+    "medianLatest": 41.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 58.8,
-      "cases": 1126
-     },
      {
       "q": "2022 Q4",
       "weeks": 60.4,
@@ -230,8 +225,8 @@
      },
      {
       "q": "2023 Q3",
-      "weeks": 60.8,
-      "cases": 1400
+      "weeks": 60.9,
+      "cases": 1399
      },
      {
       "q": "2023 Q4",
@@ -241,7 +236,7 @@
      {
       "q": "2024 Q1",
       "weeks": 64.7,
-      "cases": 1320
+      "cases": 1321
      },
      {
       "q": "2024 Q2",
@@ -256,7 +251,7 @@
      {
       "q": "2024 Q4",
       "weeks": 64.2,
-      "cases": 1317
+      "cases": 1318
      },
      {
       "q": "2025 Q1",
@@ -271,36 +266,36 @@
      {
       "q": "2025 Q3",
       "weeks": 56.7,
-      "cases": 1522
+      "cases": 1523
      },
      {
       "q": "2025 Q4",
       "weeks": 54.4,
-      "cases": 1513
+      "cases": 1515
      },
      {
       "q": "2026 Q1",
-      "weeks": 53.5,
-      "cases": 1499
+      "weeks": 53.2,
+      "cases": 1509
      },
      {
       "q": "2026 Q2",
-      "weeks": 52.7,
-      "cases": 1460
+      "weeks": 52.1,
+      "cases": 1499
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 53.0,
+      "cases": 1617
      }
     ]
    },
    "care": {
-    "weeks": 50.2,
-    "within26": 0.172,
-    "cases12m": 1526,
-    "medianLatest": 44.7,
+    "weeks": 49.7,
+    "within26": 0.168,
+    "cases12m": 1486,
+    "medianLatest": 44.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 52.0,
-      "cases": 309
-     },
      {
       "q": "2022 Q4",
       "weeks": 54.0,
@@ -313,8 +308,8 @@
      },
      {
       "q": "2023 Q2",
-      "weeks": 55.3,
-      "cases": 401
+      "weeks": 55.4,
+      "cases": 402
      },
      {
       "q": "2023 Q3",
@@ -363,40 +358,40 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 49.1,
-      "cases": 405
+      "weeks": 48.9,
+      "cases": 404
      },
      {
       "q": "2026 Q1",
-      "weeks": 50.6,
-      "cases": 370
+      "weeks": 50.7,
+      "cases": 372
      },
      {
       "q": "2026 Q2",
       "weeks": 50.1,
-      "cases": 348
+      "cases": 352
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 49.1,
+      "cases": 358
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 8796,
-    "overYear": 2741,
-    "overYearShare": 0.312
+    "asOf": "2026 Q3",
+    "open": 9099,
+    "overYear": 3074,
+    "overYearShare": 0.338
    }
   },
   "Midlands": {
    "childArrangements": {
-    "weeks": 28.1,
-    "within26": 0.579,
-    "cases12m": 9814,
-    "medianLatest": 19.9,
+    "weeks": 27.1,
+    "within26": 0.592,
+    "cases12m": 10102,
+    "medianLatest": 21.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 50.4,
-      "cases": 2032
-     },
      {
       "q": "2022 Q4",
       "weeks": 49.8,
@@ -425,17 +420,17 @@
      {
       "q": "2024 Q1",
       "weeks": 43.3,
-      "cases": 2439
+      "cases": 2438
      },
      {
       "q": "2024 Q2",
       "weeks": 41.0,
-      "cases": 2530
+      "cases": 2532
      },
      {
       "q": "2024 Q3",
       "weeks": 38.5,
-      "cases": 2422
+      "cases": 2421
      },
      {
       "q": "2024 Q4",
@@ -449,46 +444,46 @@
      },
      {
       "q": "2025 Q2",
-      "weeks": 31.6,
-      "cases": 2230
+      "weeks": 31.7,
+      "cases": 2232
      },
      {
       "q": "2025 Q3",
       "weeks": 30.8,
-      "cases": 2340
+      "cases": 2343
      },
      {
       "q": "2025 Q4",
       "weeks": 28.5,
-      "cases": 2210
+      "cases": 2213
      },
      {
       "q": "2026 Q1",
       "weeks": 27.8,
-      "cases": 2560
+      "cases": 2561
      },
      {
       "q": "2026 Q2",
       "weeks": 25.9,
-      "cases": 2704
+      "cases": 2725
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 26.5,
+      "cases": 2603
      }
     ]
    },
    "care": {
-    "weeks": 32.2,
-    "within26": 0.461,
-    "cases12m": 2380,
-    "medianLatest": 28.6,
+    "weeks": 31.8,
+    "within26": 0.459,
+    "cases12m": 2401,
+    "medianLatest": 27.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 43.7,
-      "cases": 589
-     },
      {
       "q": "2022 Q4",
       "weeks": 46.1,
-      "cases": 627
+      "cases": 628
      },
      {
       "q": "2023 Q1",
@@ -548,39 +543,39 @@
      {
       "q": "2025 Q4",
       "weeks": 31.2,
-      "cases": 592
+      "cases": 591
      },
      {
       "q": "2026 Q1",
       "weeks": 32.0,
-      "cases": 579
+      "cases": 581
      },
      {
       "q": "2026 Q2",
       "weeks": 32.4,
-      "cases": 616
+      "cases": 619
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 31.4,
+      "cases": 610
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 5632,
-    "overYear": 441,
-    "overYearShare": 0.078
+    "asOf": "2026 Q3",
+    "open": 5794,
+    "overYear": 511,
+    "overYearShare": 0.088
    }
   },
   "North East": {
    "childArrangements": {
-    "weeks": 24.6,
-    "within26": 0.644,
-    "cases12m": 7008,
-    "medianLatest": 19.6,
+    "weeks": 24.4,
+    "within26": 0.641,
+    "cases12m": 7119,
+    "medianLatest": 19.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 36.5,
-      "cases": 1675
-     },
      {
       "q": "2022 Q4",
       "weeks": 38.5,
@@ -604,7 +599,7 @@
      {
       "q": "2023 Q4",
       "weeks": 33.4,
-      "cases": 1581
+      "cases": 1582
      },
      {
       "q": "2024 Q1",
@@ -624,7 +619,7 @@
      {
       "q": "2024 Q4",
       "weeks": 30.0,
-      "cases": 1615
+      "cases": 1614
      },
      {
       "q": "2025 Q1",
@@ -644,7 +639,7 @@
      {
       "q": "2025 Q4",
       "weeks": 24.4,
-      "cases": 1629
+      "cases": 1631
      },
      {
       "q": "2026 Q1",
@@ -654,21 +649,21 @@
      {
       "q": "2026 Q2",
       "weeks": 24.3,
-      "cases": 1790
+      "cases": 1801
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 23.6,
+      "cases": 1867
      }
     ]
    },
    "care": {
-    "weeks": 30.1,
-    "within26": 0.512,
-    "cases12m": 2639,
-    "medianLatest": 28.4,
+    "weeks": 30.7,
+    "within26": 0.496,
+    "cases12m": 2615,
+    "medianLatest": 26.8,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 36.9,
-      "cases": 630
-     },
      {
       "q": "2022 Q4",
       "weeks": 37.4,
@@ -737,34 +732,34 @@
      {
       "q": "2026 Q1",
       "weeks": 30.8,
-      "cases": 647
+      "cases": 648
      },
      {
       "q": "2026 Q2",
+      "weeks": 31.6,
+      "cases": 635
+     },
+     {
+      "q": "2026 Q3",
       "weeks": 31.5,
-      "cases": 627
+      "cases": 646
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 4161,
-    "overYear": 321,
+    "asOf": "2026 Q3",
+    "open": 4122,
+    "overYear": 317,
     "overYearShare": 0.077
    }
   },
   "North West": {
    "childArrangements": {
-    "weeks": 38.6,
-    "within26": 0.43,
-    "cases12m": 5919,
-    "medianLatest": 31.6,
+    "weeks": 37.8,
+    "within26": 0.431,
+    "cases12m": 6145,
+    "medianLatest": 28.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 39.2,
-      "cases": 1507
-     },
      {
       "q": "2022 Q4",
       "weeks": 39.7,
@@ -792,8 +787,8 @@
      },
      {
       "q": "2024 Q1",
-      "weeks": 39.0,
-      "cases": 1470
+      "weeks": 39.1,
+      "cases": 1471
      },
      {
       "q": "2024 Q2",
@@ -803,12 +798,12 @@
      {
       "q": "2024 Q3",
       "weeks": 36.0,
-      "cases": 1551
+      "cases": 1549
      },
      {
       "q": "2024 Q4",
       "weeks": 38.8,
-      "cases": 1415
+      "cases": 1416
      },
      {
       "q": "2025 Q1",
@@ -827,32 +822,32 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 39.4,
-      "cases": 1278
+      "weeks": 39.3,
+      "cases": 1280
      },
      {
       "q": "2026 Q1",
       "weeks": 38.0,
-      "cases": 1441
+      "cases": 1443
      },
      {
       "q": "2026 Q2",
-      "weeks": 38.4,
-      "cases": 1764
+      "weeks": 38.3,
+      "cases": 1779
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.8,
+      "cases": 1643
      }
     ]
    },
    "care": {
-    "weeks": 39.4,
-    "within26": 0.295,
-    "cases12m": 2040,
-    "medianLatest": 34.3,
+    "weeks": 39.0,
+    "within26": 0.299,
+    "cases12m": 2012,
+    "medianLatest": 34.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 44.7,
-      "cases": 478
-     },
      {
       "q": "2022 Q4",
       "weeks": 45.2,
@@ -890,8 +885,8 @@
      },
      {
       "q": "2024 Q3",
-      "weeks": 41.5,
-      "cases": 490
+      "weeks": 41.6,
+      "cases": 489
      },
      {
       "q": "2024 Q4",
@@ -910,8 +905,8 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 41.8,
-      "cases": 528
+      "weeks": 41.7,
+      "cases": 527
      },
      {
       "q": "2025 Q4",
@@ -921,34 +916,34 @@
      {
       "q": "2026 Q1",
       "weeks": 39.4,
-      "cases": 481
+      "cases": 482
      },
      {
       "q": "2026 Q2",
-      "weeks": 38.8,
-      "cases": 503
+      "weeks": 39.0,
+      "cases": 509
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 39.9,
+      "cases": 493
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 5147,
-    "overYear": 637,
-    "overYearShare": 0.124
+    "asOf": "2026 Q3",
+    "open": 4999,
+    "overYear": 608,
+    "overYearShare": 0.122
    }
   },
   "South East": {
    "childArrangements": {
-    "weeks": 42.3,
-    "within26": 0.406,
-    "cases12m": 8668,
-    "medianLatest": 32.9,
+    "weeks": 41.8,
+    "within26": 0.402,
+    "cases12m": 8729,
+    "medianLatest": 31.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 44.9,
-      "cases": 2215
-     },
      {
       "q": "2022 Q4",
       "weeks": 49.9,
@@ -991,8 +986,8 @@
      },
      {
       "q": "2024 Q4",
-      "weeks": 43.3,
-      "cases": 2366
+      "weeks": 43.4,
+      "cases": 2367
      },
      {
       "q": "2025 Q1",
@@ -1006,37 +1001,37 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 41.6,
-      "cases": 2337
+      "weeks": 41.5,
+      "cases": 2342
      },
      {
       "q": "2025 Q4",
-      "weeks": 41.9,
-      "cases": 2236
+      "weeks": 41.8,
+      "cases": 2247
      },
      {
       "q": "2026 Q1",
-      "weeks": 44.1,
-      "cases": 2111
+      "weeks": 44.2,
+      "cases": 2125
      },
      {
       "q": "2026 Q2",
-      "weeks": 41.8,
-      "cases": 1984
+      "weeks": 42.2,
+      "cases": 2050
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 39.4,
+      "cases": 2307
      }
     ]
    },
    "care": {
-    "weeks": 43.2,
-    "within26": 0.256,
-    "cases12m": 2180,
-    "medianLatest": 39.1,
+    "weeks": 42.7,
+    "within26": 0.269,
+    "cases12m": 2200,
+    "medianLatest": 34.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 46.8,
-      "cases": 497
-     },
      {
       "q": "2022 Q4",
       "weeks": 48.6,
@@ -1100,7 +1095,7 @@
      {
       "q": "2025 Q4",
       "weeks": 42.4,
-      "cases": 555
+      "cases": 556
      },
      {
       "q": "2026 Q1",
@@ -1109,30 +1104,30 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 43.6,
-      "cases": 546
+      "weeks": 43.8,
+      "cases": 553
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 40.7,
+      "cases": 533
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 11882,
-    "overYear": 2137,
-    "overYearShare": 0.18
+    "asOf": "2026 Q3",
+    "open": 12276,
+    "overYear": 2522,
+    "overYearShare": 0.205
    }
   },
   "South West": {
    "childArrangements": {
-    "weeks": 34.5,
-    "within26": 0.506,
-    "cases12m": 5916,
-    "medianLatest": 25.1,
+    "weeks": 33.4,
+    "within26": 0.523,
+    "cases12m": 5936,
+    "medianLatest": 25.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 42.2,
-      "cases": 1266
-     },
      {
       "q": "2022 Q4",
       "weeks": 40.6,
@@ -1141,7 +1136,7 @@
      {
       "q": "2023 Q1",
       "weeks": 41.3,
-      "cases": 1477
+      "cases": 1476
      },
      {
       "q": "2023 Q2",
@@ -1195,32 +1190,32 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 33.9,
-      "cases": 1404
+      "weeks": 33.8,
+      "cases": 1405
      },
      {
       "q": "2026 Q1",
-      "weeks": 33.3,
-      "cases": 1437
+      "weeks": 33.4,
+      "cases": 1441
      },
      {
       "q": "2026 Q2",
-      "weeks": 33.7,
-      "cases": 1412
+      "weeks": 33.6,
+      "cases": 1444
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 32.7,
+      "cases": 1646
      }
     ]
    },
    "care": {
-    "weeks": 33.6,
-    "within26": 0.419,
-    "cases12m": 1517,
-    "medianLatest": 30.0,
+    "weeks": 34.4,
+    "within26": 0.415,
+    "cases12m": 1500,
+    "medianLatest": 29.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.8,
-      "cases": 366
-     },
      {
       "q": "2022 Q4",
       "weeks": 33.4,
@@ -1284,39 +1279,39 @@
      {
       "q": "2025 Q4",
       "weeks": 33.9,
-      "cases": 395
+      "cases": 394
      },
      {
       "q": "2026 Q1",
       "weeks": 34.0,
-      "cases": 391
+      "cases": 392
      },
      {
       "q": "2026 Q2",
-      "weeks": 35.6,
-      "cases": 335
+      "weeks": 35.4,
+      "cases": 344
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 34.6,
+      "cases": 370
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 4826,
-    "overYear": 666,
-    "overYearShare": 0.138
+    "asOf": "2026 Q3",
+    "open": 4604,
+    "overYear": 673,
+    "overYearShare": 0.146
    }
   },
   "Wales": {
    "childArrangements": {
-    "weeks": 14.2,
-    "within26": 0.898,
-    "cases12m": 3497,
-    "medianLatest": 11.0,
+    "weeks": 14.1,
+    "within26": 0.903,
+    "cases12m": 3481,
+    "medianLatest": 11.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 35.6,
-      "cases": 867
-     },
      {
       "q": "2022 Q4",
       "weeks": 34.7,
@@ -1370,7 +1365,7 @@
      {
       "q": "2025 Q2",
       "weeks": 14.5,
-      "cases": 904
+      "cases": 905
      },
      {
       "q": "2025 Q3",
@@ -1385,26 +1380,26 @@
      {
       "q": "2026 Q1",
       "weeks": 14.6,
-      "cases": 836
+      "cases": 837
      },
      {
       "q": "2026 Q2",
       "weeks": 14.5,
-      "cases": 891
+      "cases": 896
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 14.2,
+      "cases": 888
      }
     ]
    },
    "care": {
-    "weeks": 27.1,
-    "within26": 0.6,
-    "cases12m": 778,
-    "medianLatest": 25.0,
+    "weeks": 27.2,
+    "within26": 0.578,
+    "cases12m": 786,
+    "medianLatest": 25.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 30.3,
-      "cases": 170
-     },
      {
       "q": "2022 Q4",
       "weeks": 31.4,
@@ -1443,7 +1438,7 @@
      {
       "q": "2024 Q3",
       "weeks": 26.4,
-      "cases": 200
+      "cases": 199
      },
      {
       "q": "2024 Q4",
@@ -1478,14 +1473,19 @@
      {
       "q": "2026 Q2",
       "weeks": 26.8,
-      "cases": 176
+      "cases": 177
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 27.8,
+      "cases": 191
      }
     ]
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1179,
-    "overYear": 41,
+    "asOf": "2026 Q3",
+    "open": 1281,
+    "overYear": 45,
     "overYearShare": 0.035
    }
   }
@@ -1494,16 +1494,11 @@
   "Birmingham": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 22.8,
-    "within26": 0.686,
-    "cases12m": 1437,
-    "medianLatest": 19.1,
+    "weeks": 23.0,
+    "within26": 0.677,
+    "cases12m": 1454,
+    "medianLatest": 18.8,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 56.0,
-      "cases": 292
-     },
      {
       "q": "2022 Q4",
       "weeks": 58.0,
@@ -1537,12 +1532,12 @@
      {
       "q": "2024 Q2",
       "weeks": 39.5,
-      "cases": 381
+      "cases": 382
      },
      {
       "q": "2024 Q3",
       "weeks": 36.2,
-      "cases": 438
+      "cases": 437
      },
      {
       "q": "2024 Q4",
@@ -1566,8 +1561,8 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 24.4,
-      "cases": 338
+      "weeks": 24.3,
+      "cases": 339
      },
      {
       "q": "2026 Q1",
@@ -1576,23 +1571,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 23.7,
-      "cases": 348
+      "weeks": 23.5,
+      "cases": 350
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 23.2,
+      "cases": 354
      }
     ],
-    "rank": 37
+    "rank": 36
    },
    "care": {
-    "weeks": 36.7,
-    "within26": 0.321,
-    "cases12m": 274,
-    "medianLatest": 31.7,
+    "weeks": 35.1,
+    "within26": 0.336,
+    "cases12m": 289,
+    "medianLatest": 30.2,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 39.4,
-      "cases": 67
-     },
      {
       "q": "2022 Q4",
       "weeks": 42.4,
@@ -1667,30 +1662,30 @@
       "q": "2026 Q2",
       "weeks": 35.7,
       "cases": 74
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 33.0,
+      "cases": 80
      }
     ],
-    "rank": 17
+    "rank": 20
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 706,
-    "overYear": 58,
-    "overYearShare": 0.082
+    "asOf": "2026 Q3",
+    "open": 747,
+    "overYear": 53,
+    "overYearShare": 0.071
    }
   },
   "Blackburn/Lancaster": {
    "region": "North West",
    "childArrangements": {
-    "weeks": 33.6,
-    "within26": 0.464,
-    "cases12m": 1106,
-    "medianLatest": 30.6,
+    "weeks": 34.8,
+    "within26": 0.43,
+    "cases12m": 1136,
+    "medianLatest": 30.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 35.2,
-      "cases": 350
-     },
      {
       "q": "2022 Q4",
       "weeks": 33.6,
@@ -1763,23 +1758,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 34.4,
-      "cases": 280
+      "weeks": 34.5,
+      "cases": 281
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.6,
+      "cases": 330
      }
     ],
-    "rank": 19
+    "rank": 16
    },
    "care": {
-    "weeks": 35.6,
-    "within26": 0.333,
-    "cases12m": 441,
-    "medianLatest": 36.0,
+    "weeks": 37.2,
+    "within26": 0.324,
+    "cases12m": 447,
+    "medianLatest": 35.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 37.7,
-      "cases": 112
-     },
      {
       "q": "2022 Q4",
       "weeks": 38.6,
@@ -1837,8 +1832,8 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 34.8,
-      "cases": 100
+      "weeks": 34.5,
+      "cases": 99
      },
      {
       "q": "2025 Q4",
@@ -1852,32 +1847,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 38.2,
-      "cases": 106
+      "weeks": 38.8,
+      "cases": 109
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 41.1,
+      "cases": 103
      }
     ],
-    "rank": 20
+    "rank": 13
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1153,
-    "overYear": 98,
-    "overYearShare": 0.085
+    "asOf": "2026 Q3",
+    "open": 1196,
+    "overYear": 94,
+    "overYearShare": 0.079
    }
   },
   "Bournemouth and Dorset": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 21.5,
-    "within26": 0.716,
-    "cases12m": 644,
-    "medianLatest": 16.2,
+    "weeks": 21.6,
+    "within26": 0.724,
+    "cases12m": 619,
+    "medianLatest": 17.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 45.8,
-      "cases": 104
-     },
      {
       "q": "2022 Q4",
       "weeks": 41.0,
@@ -1952,21 +1947,21 @@
       "q": "2026 Q2",
       "weeks": 19.9,
       "cases": 158
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 23.2,
+      "cases": 138
      }
     ],
     "rank": 39
    },
    "care": {
-    "weeks": 23.7,
-    "within26": 0.673,
-    "cases12m": 196,
-    "medianLatest": 23.3,
+    "weeks": 23.8,
+    "within26": 0.682,
+    "cases12m": 201,
+    "medianLatest": 22.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 27.0,
-      "cases": 45
-     },
      {
       "q": "2022 Q4",
       "weeks": 31.0,
@@ -2039,32 +2034,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 25.8,
-      "cases": 53
+      "weeks": 25.6,
+      "cases": 54
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 22.7,
+      "cases": 46
      }
     ],
     "rank": 42
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 303,
-    "overYear": 9,
-    "overYearShare": 0.03
+    "asOf": "2026 Q3",
+    "open": 347,
+    "overYear": 11,
+    "overYearShare": 0.032
    }
   },
   "Bristol (A, NS and G)": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 35.2,
-    "within26": 0.448,
-    "cases12m": 1067,
-    "medianLatest": 29.7,
+    "weeks": 37.5,
+    "within26": 0.403,
+    "cases12m": 1138,
+    "medianLatest": 36.8,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 44.3,
-      "cases": 213
-     },
      {
       "q": "2022 Q4",
       "weeks": 39.2,
@@ -2137,23 +2132,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 36.1,
-      "cases": 281
+      "weeks": 36.3,
+      "cases": 285
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 42.4,
+      "cases": 326
      }
     ],
-    "rank": 17
+    "rank": 14
    },
    "care": {
-    "weeks": 36.5,
+    "weeks": 37.1,
     "within26": 0.328,
     "cases12m": 317,
-    "medianLatest": 30.3,
+    "medianLatest": 31.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 39.1,
-      "cases": 72
-     },
      {
       "q": "2022 Q4",
       "weeks": 39.0,
@@ -2226,32 +2221,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 37.4,
-      "cases": 68
+      "weeks": 37.0,
+      "cases": 69
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.9,
+      "cases": 79
      }
     ],
-    "rank": 18
+    "rank": 15
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1300,
-    "overYear": 180,
-    "overYearShare": 0.138
+    "asOf": "2026 Q3",
+    "open": 1202,
+    "overYear": 132,
+    "overYearShare": 0.11
    }
   },
   "Carlisle": {
    "region": "North West",
    "childArrangements": {
-    "weeks": 30.7,
-    "within26": 0.521,
-    "cases12m": 374,
-    "medianLatest": 27.1,
+    "weeks": 30.8,
+    "within26": 0.508,
+    "cases12m": 376,
+    "medianLatest": 24.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 31.4,
-      "cases": 100
-     },
      {
       "q": "2022 Q4",
       "weeks": 27.1,
@@ -2326,21 +2321,21 @@
       "q": "2026 Q2",
       "weeks": 30.4,
       "cases": 120
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 28.9,
+      "cases": 102
      }
     ],
-    "rank": 26
+    "rank": 25
    },
    "care": {
-    "weeks": 38.3,
-    "within26": 0.189,
-    "cases12m": 127,
-    "medianLatest": null,
+    "weeks": 38.8,
+    "within26": 0.195,
+    "cases12m": 123,
+    "medianLatest": 36.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 39.5,
-      "cases": 30
-     },
      {
       "q": "2022 Q4",
       "weeks": 48.1,
@@ -2415,30 +2410,30 @@
       "q": "2026 Q2",
       "weeks": 40.9,
       "cases": 21
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 40.8,
+      "cases": 31
      }
     ],
-    "rank": 13
+    "rank": 12
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 222,
-    "overYear": 20,
-    "overYearShare": 0.09
+    "asOf": "2026 Q3",
+    "open": 219,
+    "overYear": 17,
+    "overYearShare": 0.078
    }
   },
   "Central London": {
    "region": "London",
    "childArrangements": {
-    "weeks": 51.6,
-    "within26": 0.335,
-    "cases12m": 1787,
-    "medianLatest": 36.9,
+    "weeks": 50.6,
+    "within26": 0.318,
+    "cases12m": 1837,
+    "medianLatest": 40.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 55.6,
-      "cases": 424
-     },
      {
       "q": "2022 Q4",
       "weeks": 46.9,
@@ -2481,8 +2476,8 @@
      },
      {
       "q": "2024 Q4",
-      "weeks": 59.5,
-      "cases": 396
+      "weeks": 59.4,
+      "cases": 397
      },
      {
       "q": "2025 Q1",
@@ -2497,7 +2492,7 @@
      {
       "q": "2025 Q3",
       "weeks": 52.6,
-      "cases": 434
+      "cases": 435
      },
      {
       "q": "2025 Q4",
@@ -2506,28 +2501,28 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 52.1,
-      "cases": 494
+      "weeks": 51.6,
+      "cases": 501
      },
      {
       "q": "2026 Q2",
-      "weeks": 51.3,
-      "cases": 419
+      "weeks": 51.1,
+      "cases": 434
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 49.5,
+      "cases": 462
      }
     ],
     "rank": 4
    },
    "care": {
-    "weeks": 51.9,
-    "within26": 0.158,
-    "cases12m": 569,
-    "medianLatest": 47.4,
+    "weeks": 50.9,
+    "within26": 0.159,
+    "cases12m": 554,
+    "medianLatest": 42.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 50.3,
-      "cases": 115
-     },
      {
       "q": "2022 Q4",
       "weeks": 53.9,
@@ -2535,8 +2530,8 @@
      },
      {
       "q": "2023 Q1",
-      "weeks": 52.9,
-      "cases": 146
+      "weeks": 53.0,
+      "cases": 147
      },
      {
       "q": "2023 Q2",
@@ -2600,32 +2595,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 51.5,
-      "cases": 123
+      "weeks": 51.6,
+      "cases": 125
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 49.3,
+      "cases": 118
      }
     ],
     "rank": 3
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 2408,
-    "overYear": 694,
-    "overYearShare": 0.288
+    "asOf": "2026 Q3",
+    "open": 2495,
+    "overYear": 772,
+    "overYearShare": 0.309
    }
   },
   "Cleveland and South Durham": {
    "region": "North East",
    "childArrangements": {
-    "weeks": 25.7,
-    "within26": 0.601,
-    "cases12m": 770,
-    "medianLatest": 21.8,
+    "weeks": 26.9,
+    "within26": 0.578,
+    "cases12m": 803,
+    "medianLatest": 23.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.6,
-      "cases": 186
-     },
      {
       "q": "2022 Q4",
       "weeks": 33.0,
@@ -2700,21 +2695,21 @@
       "q": "2026 Q2",
       "weeks": 24.3,
       "cases": 206
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 28.8,
+      "cases": 229
      }
     ],
-    "rank": 32
+    "rank": 30
    },
    "care": {
-    "weeks": 27.0,
-    "within26": 0.654,
-    "cases12m": 511,
-    "medianLatest": 25.1,
+    "weeks": 26.8,
+    "within26": 0.663,
+    "cases12m": 520,
+    "medianLatest": 24.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 29.2,
-      "cases": 129
-     },
      {
       "q": "2022 Q4",
       "weeks": 28.5,
@@ -2787,32 +2782,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 28.0,
-      "cases": 125
+      "weeks": 27.7,
+      "cases": 128
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 27.1,
+      "cases": 120
      }
     ],
     "rank": 39
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 512,
-    "overYear": 53,
-    "overYearShare": 0.104
+    "asOf": "2026 Q3",
+    "open": 497,
+    "overYear": 48,
+    "overYearShare": 0.097
    }
   },
   "Coventry": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 22.7,
-    "within26": 0.649,
-    "cases12m": 833,
-    "medianLatest": 15.7,
+    "weeks": 23.1,
+    "within26": 0.634,
+    "cases12m": 850,
+    "medianLatest": 22.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 51.3,
-      "cases": 183
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.3,
@@ -2840,13 +2835,13 @@
      },
      {
       "q": "2024 Q1",
-      "weeks": 35.9,
-      "cases": 259
+      "weeks": 35.7,
+      "cases": 258
      },
      {
       "q": "2024 Q2",
-      "weeks": 32.9,
-      "cases": 290
+      "weeks": 33.1,
+      "cases": 291
      },
      {
       "q": "2024 Q3",
@@ -2881,31 +2876,31 @@
      {
       "q": "2026 Q1",
       "weeks": 23.8,
-      "cases": 215
+      "cases": 216
      },
      {
       "q": "2026 Q2",
-      "weeks": 22.4,
-      "cases": 214
-     }
-    ],
-    "rank": 38
-   },
-   "care": {
-    "weeks": 31.5,
-    "within26": 0.392,
-    "cases12m": 166,
-    "medianLatest": 33.4,
-    "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 43.0,
-      "cases": 46
+      "weeks": 22.7,
+      "cases": 216
      },
      {
+      "q": "2026 Q3",
+      "weeks": 24.7,
+      "cases": 224
+     }
+    ],
+    "rank": 35
+   },
+   "care": {
+    "weeks": 33.0,
+    "within26": 0.364,
+    "cases12m": 173,
+    "medianLatest": 29.9,
+    "series": [
+     {
       "q": "2022 Q4",
-      "weeks": 45.9,
-      "cases": 52
+      "weeks": 46.4,
+      "cases": 53
      },
      {
       "q": "2023 Q1",
@@ -2975,31 +2970,31 @@
      {
       "q": "2026 Q2",
       "weeks": 33.1,
-      "cases": 46
+      "cases": 47
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 34.8,
+      "cases": 44
      }
     ],
-    "rank": 29
+    "rank": 25
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 529,
-    "overYear": 35,
-    "overYearShare": 0.066
+    "asOf": "2026 Q3",
+    "open": 538,
+    "overYear": 42,
+    "overYearShare": 0.078
    }
   },
   "Derby": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 29.2,
-    "within26": 0.529,
-    "cases12m": 960,
-    "medianLatest": 22.8,
+    "weeks": 28.5,
+    "within26": 0.539,
+    "cases12m": 1004,
+    "medianLatest": 24.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 36.7,
-      "cases": 174
-     },
      {
       "q": "2022 Q4",
       "weeks": 42.5,
@@ -3074,21 +3069,21 @@
       "q": "2026 Q2",
       "weeks": 28.2,
       "cases": 300
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 28.7,
+      "cases": 256
      }
     ],
-    "rank": 28
+    "rank": 29
    },
    "care": {
-    "weeks": 35.3,
-    "within26": 0.419,
-    "cases12m": 270,
-    "medianLatest": 32.1,
+    "weeks": 32.9,
+    "within26": 0.434,
+    "cases12m": 265,
+    "medianLatest": 26.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 36.9,
-      "cases": 65
-     },
      {
       "q": "2022 Q4",
       "weeks": 38.4,
@@ -3157,36 +3152,36 @@
      {
       "q": "2026 Q1",
       "weeks": 34.3,
-      "cases": 72
+      "cases": 73
      },
      {
       "q": "2026 Q2",
-      "weeks": 32.2,
-      "cases": 72
+      "weeks": 32.1,
+      "cases": 73
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.5,
+      "cases": 57
      }
     ],
-    "rank": 21
+    "rank": 26
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 554,
-    "overYear": 34,
-    "overYearShare": 0.061
+    "asOf": "2026 Q3",
+    "open": 572,
+    "overYear": 54,
+    "overYearShare": 0.094
    }
   },
   "Devon": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 40.9,
-    "within26": 0.445,
-    "cases12m": 1003,
-    "medianLatest": 33.1,
+    "weeks": 39.8,
+    "within26": 0.459,
+    "cases12m": 999,
+    "medianLatest": 25.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 49.4,
-      "cases": 253
-     },
      {
       "q": "2022 Q4",
       "weeks": 47.7,
@@ -3254,28 +3249,28 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 43.4,
-      "cases": 276
+      "weeks": 43.3,
+      "cases": 277
      },
      {
       "q": "2026 Q2",
-      "weeks": 42.3,
-      "cases": 231
+      "weeks": 41.7,
+      "cases": 236
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 33.7,
+      "cases": 253
      }
     ],
-    "rank": 11
+    "rank": 12
    },
    "care": {
-    "weeks": 45.7,
-    "within26": 0.226,
-    "cases12m": 287,
-    "medianLatest": 43.9,
+    "weeks": 47.2,
+    "within26": 0.222,
+    "cases12m": 275,
+    "medianLatest": 40.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 40.4,
-      "cases": 62
-     },
      {
       "q": "2022 Q4",
       "weeks": 39.5,
@@ -3338,8 +3333,8 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 48.4,
-      "cases": 73
+      "weeks": 48.3,
+      "cases": 72
      },
      {
       "q": "2026 Q1",
@@ -3348,32 +3343,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 51.1,
-      "cases": 51
+      "weeks": 51.4,
+      "cases": 53
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 45.5,
+      "cases": 64
      }
     ],
-    "rank": 6
+    "rank": 5
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 872,
-    "overYear": 160,
-    "overYearShare": 0.183
+    "asOf": "2026 Q3",
+    "open": 827,
+    "overYear": 158,
+    "overYearShare": 0.191
    }
   },
   "East London": {
    "region": "London",
    "childArrangements": {
-    "weeks": 59.4,
-    "within26": 0.314,
-    "cases12m": 1707,
-    "medianLatest": 43.1,
+    "weeks": 58.0,
+    "within26": 0.295,
+    "cases12m": 1803,
+    "medianLatest": 47.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 68.7,
-      "cases": 369
-     },
      {
       "q": "2022 Q4",
       "weeks": 75.9,
@@ -3401,8 +3396,8 @@
      },
      {
       "q": "2024 Q1",
-      "weeks": 75.4,
-      "cases": 440
+      "weeks": 75.5,
+      "cases": 441
      },
      {
       "q": "2024 Q2",
@@ -3436,33 +3431,33 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 61.7,
-      "cases": 459
+      "weeks": 61.5,
+      "cases": 461
      },
      {
       "q": "2026 Q1",
-      "weeks": 55.4,
-      "cases": 392
+      "weeks": 55.2,
+      "cases": 395
      },
      {
       "q": "2026 Q2",
-      "weeks": 56.4,
-      "cases": 444
+      "weeks": 55.5,
+      "cases": 456
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 59.5,
+      "cases": 491
      }
     ],
     "rank": 1
    },
    "care": {
-    "weeks": 52.6,
-    "within26": 0.149,
-    "cases12m": 482,
-    "medianLatest": 46.0,
+    "weeks": 53.7,
+    "within26": 0.142,
+    "cases12m": 452,
+    "medianLatest": 52.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 58.9,
-      "cases": 91
-     },
      {
       "q": "2022 Q4",
       "weeks": 57.5,
@@ -3537,30 +3532,30 @@
       "q": "2026 Q2",
       "weeks": 53.8,
       "cases": 115
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 53.9,
+      "cases": 124
      }
     ],
     "rank": 1
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 2314,
-    "overYear": 636,
-    "overYearShare": 0.275
+    "asOf": "2026 Q3",
+    "open": 2369,
+    "overYear": 661,
+    "overYearShare": 0.279
    }
   },
   "Essex and Suffolk": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 45.1,
-    "within26": 0.405,
-    "cases12m": 1570,
-    "medianLatest": 31.7,
+    "weeks": 43.5,
+    "within26": 0.411,
+    "cases12m": 1522,
+    "medianLatest": 30.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 53.1,
-      "cases": 439
-     },
      {
       "q": "2022 Q4",
       "weeks": 61.6,
@@ -3618,38 +3613,38 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 47.0,
-      "cases": 422
+      "weeks": 46.9,
+      "cases": 423
      },
      {
       "q": "2025 Q4",
-      "weeks": 44.2,
-      "cases": 416
+      "weeks": 44.0,
+      "cases": 418
      },
      {
       "q": "2026 Q1",
-      "weeks": 45.0,
-      "cases": 383
+      "weeks": 44.8,
+      "cases": 385
      },
      {
       "q": "2026 Q2",
-      "weeks": 44.0,
-      "cases": 349
+      "weeks": 44.8,
+      "cases": 354
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 40.4,
+      "cases": 365
      }
     ],
     "rank": 8
    },
    "care": {
-    "weeks": 49.1,
-    "within26": 0.172,
-    "cases12m": 326,
-    "medianLatest": 42.4,
+    "weeks": 49.2,
+    "within26": 0.181,
+    "cases12m": 309,
+    "medianLatest": 46.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 49.2,
-      "cases": 67
-     },
      {
       "q": "2022 Q4",
       "weeks": 42.4,
@@ -3724,30 +3719,30 @@
       "q": "2026 Q2",
       "weeks": 46.0,
       "cases": 84
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 48.7,
+      "cases": 68
      }
     ],
     "rank": 4
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 2433,
-    "overYear": 381,
-    "overYearShare": 0.157
+    "asOf": "2026 Q3",
+    "open": 2646,
+    "overYear": 582,
+    "overYearShare": 0.22
    }
   },
   "Humberside": {
    "region": "North East",
    "childArrangements": {
-    "weeks": 24.4,
-    "within26": 0.63,
-    "cases12m": 976,
-    "medianLatest": 22.0,
+    "weeks": 24.3,
+    "within26": 0.61,
+    "cases12m": 971,
+    "medianLatest": 21.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.6,
-      "cases": 213
-     },
      {
       "q": "2022 Q4",
       "weeks": 34.2,
@@ -3810,8 +3805,8 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 23.8,
-      "cases": 236
+      "weeks": 23.7,
+      "cases": 237
      },
      {
       "q": "2026 Q1",
@@ -3820,23 +3815,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 24.7,
-      "cases": 229
+      "weeks": 24.6,
+      "cases": 231
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 23.6,
+      "cases": 244
      }
     ],
     "rank": 34
    },
    "care": {
-    "weeks": 28.4,
-    "within26": 0.602,
-    "cases12m": 387,
-    "medianLatest": 27.6,
+    "weeks": 29.3,
+    "within26": 0.563,
+    "cases12m": 364,
+    "medianLatest": 25.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 48.1,
-      "cases": 71
-     },
      {
       "q": "2022 Q4",
       "weeks": 43.1,
@@ -3911,30 +3906,30 @@
       "q": "2026 Q2",
       "weeks": 32.7,
       "cases": 86
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 28.8,
+      "cases": 78
      }
     ],
-    "rank": 34
+    "rank": 32
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 473,
-    "overYear": 28,
-    "overYearShare": 0.059
+    "asOf": "2026 Q3",
+    "open": 510,
+    "overYear": 27,
+    "overYearShare": 0.053
    }
   },
   "Leicester": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 36.6,
-    "within26": 0.427,
-    "cases12m": 948,
-    "medianLatest": 30.1,
+    "weeks": 34.7,
+    "within26": 0.451,
+    "cases12m": 991,
+    "medianLatest": 27.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 53.7,
-      "cases": 192
-     },
      {
       "q": "2022 Q4",
       "weeks": 49.3,
@@ -4008,22 +4003,22 @@
      {
       "q": "2026 Q2",
       "weeks": 35.5,
-      "cases": 245
+      "cases": 248
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 32.3,
+      "cases": 267
      }
     ],
-    "rank": 16
+    "rank": 18
    },
    "care": {
-    "weeks": 32.2,
-    "within26": 0.421,
-    "cases12m": 190,
-    "medianLatest": 28.1,
+    "weeks": 33.8,
+    "within26": 0.382,
+    "cases12m": 199,
+    "medianLatest": 37.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 44.4,
-      "cases": 37
-     },
      {
       "q": "2022 Q4",
       "weeks": 48.9,
@@ -4098,30 +4093,30 @@
       "q": "2026 Q2",
       "weeks": 33.2,
       "cases": 52
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 38.1,
+      "cases": 49
      }
     ],
-    "rank": 28
+    "rank": 22
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 570,
-    "overYear": 61,
-    "overYearShare": 0.107
+    "asOf": "2026 Q3",
+    "open": 575,
+    "overYear": 46,
+    "overYearShare": 0.08
    }
   },
   "Lincoln": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 28.3,
-    "within26": 0.554,
-    "cases12m": 583,
-    "medianLatest": 24.4,
+    "weeks": 26.4,
+    "within26": 0.557,
+    "cases12m": 628,
+    "medianLatest": 24.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 54.0,
-      "cases": 122
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.8,
@@ -4194,23 +4189,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 26.6,
-      "cases": 176
+      "weeks": 26.7,
+      "cases": 177
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 24.7,
+      "cases": 179
      }
     ],
-    "rank": 30
+    "rank": 31
    },
    "care": {
-    "weeks": 29.4,
-    "within26": 0.541,
-    "cases12m": 157,
-    "medianLatest": 25.4,
+    "weeks": 28.3,
+    "within26": 0.585,
+    "cases12m": 176,
+    "medianLatest": 24.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.3,
-      "cases": 37
-     },
      {
       "q": "2022 Q4",
       "weeks": 42.2,
@@ -4285,30 +4280,30 @@
       "q": "2026 Q2",
       "weeks": 28.8,
       "cases": 42
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 26.7,
+      "cases": 56
      }
     ],
-    "rank": 32
+    "rank": 37
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 340,
-    "overYear": 11,
-    "overYearShare": 0.032
+    "asOf": "2026 Q3",
+    "open": 328,
+    "overYear": 21,
+    "overYearShare": 0.064
    }
   },
   "Liverpool": {
    "region": "North West",
    "childArrangements": {
-    "weeks": 33.5,
-    "within26": 0.505,
-    "cases12m": 1871,
-    "medianLatest": 23.1,
+    "weeks": 32.4,
+    "within26": 0.516,
+    "cases12m": 1916,
+    "medianLatest": 25.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 36.4,
-      "cases": 454
-     },
      {
       "q": "2022 Q4",
       "weeks": 38.3,
@@ -4347,7 +4342,7 @@
      {
       "q": "2024 Q3",
       "weeks": 34.1,
-      "cases": 464
+      "cases": 463
      },
      {
       "q": "2024 Q4",
@@ -4372,32 +4367,32 @@
      {
       "q": "2025 Q4",
       "weeks": 34.9,
-      "cases": 380
+      "cases": 381
      },
      {
       "q": "2026 Q1",
       "weeks": 33.9,
-      "cases": 521
+      "cases": 522
      },
      {
       "q": "2026 Q2",
-      "weeks": 30.6,
-      "cases": 465
+      "weeks": 30.4,
+      "cases": 472
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 31.0,
+      "cases": 541
      }
     ],
     "rank": 20
    },
    "care": {
-    "weeks": 39.0,
-    "within26": 0.346,
-    "cases12m": 595,
-    "medianLatest": 28.9,
+    "weeks": 36.8,
+    "within26": 0.358,
+    "cases12m": 572,
+    "medianLatest": 30.8,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 47.4,
-      "cases": 149
-     },
      {
       "q": "2022 Q4",
       "weeks": 49.6,
@@ -4470,32 +4465,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 35.7,
-      "cases": 152
+      "weeks": 35.5,
+      "cases": 154
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 36.3,
+      "cases": 142
      }
     ],
-    "rank": 12
+    "rank": 17
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1543,
-    "overYear": 156,
+    "asOf": "2026 Q3",
+    "open": 1490,
+    "overYear": 151,
     "overYearShare": 0.101
    }
   },
   "Luton": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 51.6,
-    "within26": 0.261,
-    "cases12m": 399,
-    "medianLatest": 46.0,
+    "weeks": 53.3,
+    "within26": 0.236,
+    "cases12m": 420,
+    "medianLatest": 43.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 48.3,
-      "cases": 138
-     },
      {
       "q": "2022 Q4",
       "weeks": 45.8,
@@ -4553,8 +4548,8 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 44.4,
-      "cases": 124
+      "weeks": 44.3,
+      "cases": 125
      },
      {
       "q": "2025 Q4",
@@ -4563,28 +4558,28 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 59.6,
-      "cases": 92
+      "weeks": 61.4,
+      "cases": 93
      },
      {
       "q": "2026 Q2",
-      "weeks": 53.2,
-      "cases": 91
+      "weeks": 53.3,
+      "cases": 99
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 48.7,
+      "cases": 136
      }
     ],
-    "rank": 5
+    "rank": 3
    },
    "care": {
-    "weeks": 48.5,
-    "within26": 0.161,
-    "cases12m": 143,
-    "medianLatest": 46.9,
+    "weeks": 47.2,
+    "within26": 0.177,
+    "cases12m": 147,
+    "medianLatest": null,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 47.8,
-      "cases": 30
-     },
      {
       "q": "2022 Q4",
       "weeks": 50.0,
@@ -4659,30 +4654,30 @@
       "q": "2026 Q2",
       "weeks": 51.9,
       "cases": 38
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 49.8,
+      "cases": 29
      }
     ],
-    "rank": 5
+    "rank": 6
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 858,
-    "overYear": 196,
-    "overYearShare": 0.228
+    "asOf": "2026 Q3",
+    "open": 876,
+    "overYear": 249,
+    "overYearShare": 0.284
    }
   },
   "Manchester": {
    "region": "North West",
    "childArrangements": {
-    "weeks": 45.6,
-    "within26": 0.347,
-    "cases12m": 2568,
-    "medianLatest": 38.1,
+    "weeks": 43.8,
+    "within26": 0.36,
+    "cases12m": 2717,
+    "medianLatest": 31.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 45.1,
-      "cases": 603
-     },
      {
       "q": "2022 Q4",
       "weeks": 46.3,
@@ -4711,7 +4706,7 @@
      {
       "q": "2024 Q1",
       "weeks": 43.6,
-      "cases": 613
+      "cases": 614
      },
      {
       "q": "2024 Q2",
@@ -4720,13 +4715,13 @@
      },
      {
       "q": "2024 Q3",
-      "weeks": 39.8,
-      "cases": 572
+      "weeks": 39.7,
+      "cases": 571
      },
      {
       "q": "2024 Q4",
-      "weeks": 47.3,
-      "cases": 513
+      "weeks": 47.2,
+      "cases": 514
      },
      {
       "q": "2025 Q1",
@@ -4745,33 +4740,33 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 44.6,
-      "cases": 563
+      "weeks": 44.5,
+      "cases": 564
      },
      {
       "q": "2026 Q1",
-      "weeks": 45.1,
-      "cases": 576
+      "weeks": 45.0,
+      "cases": 577
      },
      {
       "q": "2026 Q2",
-      "weeks": 44.7,
-      "cases": 899
+      "weeks": 44.6,
+      "cases": 906
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 40.9,
+      "cases": 670
      }
     ],
     "rank": 7
    },
    "care": {
-    "weeks": 41.9,
-    "within26": 0.257,
-    "cases12m": 877,
-    "medianLatest": 37.1,
+    "weeks": 41.4,
+    "within26": 0.261,
+    "cases12m": 870,
+    "medianLatest": 35.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 47.5,
-      "cases": 187
-     },
      {
       "q": "2022 Q4",
       "weeks": 44.1,
@@ -4809,8 +4804,8 @@
      },
      {
       "q": "2024 Q3",
-      "weeks": 42.7,
-      "cases": 183
+      "weeks": 42.8,
+      "cases": 182
      },
      {
       "q": "2024 Q4",
@@ -4840,36 +4835,36 @@
      {
       "q": "2026 Q1",
       "weeks": 41.1,
-      "cases": 197
+      "cases": 198
      },
      {
       "q": "2026 Q2",
-      "weeks": 41.1,
-      "cases": 224
+      "weeks": 41.2,
+      "cases": 225
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 41.6,
+      "cases": 217
      }
     ],
     "rank": 9
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 2229,
-    "overYear": 363,
-    "overYearShare": 0.163
+    "asOf": "2026 Q3",
+    "open": 2094,
+    "overYear": 346,
+    "overYearShare": 0.165
    }
   },
   "Medway and Canterbury": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 32.4,
-    "within26": 0.571,
-    "cases12m": 1763,
-    "medianLatest": 13.9,
+    "weeks": 31.5,
+    "within26": 0.578,
+    "cases12m": 1784,
+    "medianLatest": 20.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.4,
-      "cases": 368
-     },
      {
       "q": "2022 Q4",
       "weeks": 41.5,
@@ -4928,37 +4923,37 @@
      {
       "q": "2025 Q3",
       "weeks": 33.1,
-      "cases": 464
+      "cases": 465
      },
      {
       "q": "2025 Q4",
-      "weeks": 32.9,
-      "cases": 460
+      "weeks": 32.7,
+      "cases": 464
      },
      {
       "q": "2026 Q1",
-      "weeks": 35.5,
-      "cases": 396
+      "weeks": 35.4,
+      "cases": 398
      },
      {
       "q": "2026 Q2",
-      "weeks": 28.4,
-      "cases": 443
+      "weeks": 28.9,
+      "cases": 457
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.5,
+      "cases": 465
      }
     ],
-    "rank": 22
+    "rank": 23
    },
    "care": {
-    "weeks": 52.0,
-    "within26": 0.167,
-    "cases12m": 389,
-    "medianLatest": 45.0,
+    "weeks": 51.2,
+    "within26": 0.175,
+    "cases12m": 377,
+    "medianLatest": 44.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 43.9,
-      "cases": 82
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.2,
@@ -5031,32 +5026,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 51.8,
-      "cases": 95
+      "weeks": 51.9,
+      "cases": 98
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 46.5,
+      "cases": 78
      }
     ],
     "rank": 2
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1531,
-    "overYear": 260,
-    "overYearShare": 0.17
+    "asOf": "2026 Q3",
+    "open": 1502,
+    "overYear": 249,
+    "overYearShare": 0.166
    }
   },
   "Milton Keynes": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 40.3,
-    "within26": 0.329,
-    "cases12m": 428,
-    "medianLatest": 38.9,
+    "weeks": 41.3,
+    "within26": 0.317,
+    "cases12m": 458,
+    "medianLatest": 33.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 34.8,
-      "cases": 77
-     },
      {
       "q": "2022 Q4",
       "weeks": 43.0,
@@ -5089,7 +5084,7 @@
      },
      {
       "q": "2024 Q2",
-      "weeks": 39.4,
+      "weeks": 39.3,
       "cases": 109
      },
      {
@@ -5129,23 +5124,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 43.5,
-      "cases": 100
+      "weeks": 43.7,
+      "cases": 101
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 39.2,
+      "cases": 118
      }
     ],
-    "rank": 12
+    "rank": 11
    },
    "care": {
-    "weeks": 37.1,
-    "within26": 0.319,
-    "cases12m": 185,
-    "medianLatest": 30.1,
+    "weeks": 36.6,
+    "within26": 0.339,
+    "cases12m": 174,
+    "medianLatest": 29.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 41.6,
-      "cases": 45
-     },
      {
       "q": "2022 Q4",
       "weeks": 44.1,
@@ -5218,32 +5213,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 32.7,
-      "cases": 40
+      "weeks": 33.6,
+      "cases": 39
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 34.8,
+      "cases": 43
      }
     ],
-    "rank": 14
+    "rank": 19
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 485,
-    "overYear": 63,
-    "overYearShare": 0.13
+    "asOf": "2026 Q3",
+    "open": 482,
+    "overYear": 71,
+    "overYearShare": 0.147
    }
   },
   "North Wales": {
    "region": "Wales",
    "childArrangements": {
-    "weeks": 16.2,
-    "within26": 0.865,
-    "cases12m": 672,
-    "medianLatest": 13.9,
+    "weeks": 16.3,
+    "within26": 0.858,
+    "cases12m": 677,
+    "medianLatest": 12.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 28.5,
-      "cases": 163
-     },
      {
       "q": "2022 Q4",
       "weeks": 27.0,
@@ -5317,22 +5312,22 @@
      {
       "q": "2026 Q2",
       "weeks": 18.5,
-      "cases": 191
+      "cases": 193
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 15.1,
+      "cases": 179
      }
     ],
     "rank": 41
    },
    "care": {
-    "weeks": 27.4,
-    "within26": 0.573,
-    "cases12m": 199,
-    "medianLatest": 26.1,
+    "weeks": 28.8,
+    "within26": 0.531,
+    "cases12m": 194,
+    "medianLatest": 28.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 29.7,
-      "cases": 45
-     },
      {
       "q": "2022 Q4",
       "weeks": 30.4,
@@ -5371,7 +5366,7 @@
      {
       "q": "2024 Q3",
       "weeks": 26.9,
-      "cases": 49
+      "cases": 48
      },
      {
       "q": "2024 Q4",
@@ -5407,30 +5402,30 @@
       "q": "2026 Q2",
       "weeks": 29.5,
       "cases": 38
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 32.1,
+      "cases": 43
      }
     ],
-    "rank": 38
+    "rank": 33
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 251,
-    "overYear": 7,
-    "overYearShare": 0.028
+    "asOf": "2026 Q3",
+    "open": 261,
+    "overYear": 10,
+    "overYearShare": 0.038
    }
   },
   "North Yorkshire": {
    "region": "North East",
    "childArrangements": {
-    "weeks": 28.7,
-    "within26": 0.559,
-    "cases12m": 546,
-    "medianLatest": 24.9,
+    "weeks": 29.4,
+    "within26": 0.55,
+    "cases12m": 587,
+    "medianLatest": 22.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.2,
-      "cases": 156
-     },
      {
       "q": "2022 Q4",
       "weeks": 34.1,
@@ -5503,23 +5498,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 29.7,
-      "cases": 133
+      "weeks": 29.6,
+      "cases": 135
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.1,
+      "cases": 166
      }
     ],
-    "rank": 29
+    "rank": 27
    },
    "care": {
-    "weeks": 34.1,
-    "within26": 0.34,
-    "cases12m": 141,
-    "medianLatest": 32.0,
+    "weeks": 33.5,
+    "within26": 0.375,
+    "cases12m": 136,
+    "medianLatest": 28.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 34.4,
-      "cases": 24
-     },
      {
       "q": "2022 Q4",
       "weeks": 37.9,
@@ -5594,30 +5589,30 @@
       "q": "2026 Q2",
       "weeks": 36.5,
       "cases": 34
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 31.9,
+      "cases": 36
      }
     ],
     "rank": 23
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 440,
-    "overYear": 37,
-    "overYearShare": 0.084
+    "asOf": "2026 Q3",
+    "open": 388,
+    "overYear": 34,
+    "overYearShare": 0.088
    }
   },
   "Northampton": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 32.2,
-    "within26": 0.482,
-    "cases12m": 548,
-    "medianLatest": 24.9,
+    "weeks": 32.0,
+    "within26": 0.472,
+    "cases12m": 625,
+    "medianLatest": 27.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 50.7,
-      "cases": 134
-     },
      {
       "q": "2022 Q4",
       "weeks": 48.0,
@@ -5690,23 +5685,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 30.3,
-      "cases": 159
+      "weeks": 30.2,
+      "cases": 162
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 32.0,
+      "cases": 203
      }
     ],
-    "rank": 23
+    "rank": 21
    },
    "care": {
-    "weeks": 32.8,
-    "within26": 0.456,
-    "cases12m": 193,
-    "medianLatest": 27.6,
+    "weeks": 32.6,
+    "within26": 0.468,
+    "cases12m": 190,
+    "medianLatest": 31.5,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 64.0,
-      "cases": 30
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.7,
@@ -5769,8 +5764,8 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 30.3,
-      "cases": 49
+      "weeks": 30.1,
+      "cases": 48
      },
      {
       "q": "2026 Q1",
@@ -5781,30 +5776,30 @@
       "q": "2026 Q2",
       "weeks": 31.9,
       "cases": 45
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 36.2,
+      "cases": 46
      }
     ],
-    "rank": 26
+    "rank": 27
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 533,
-    "overYear": 45,
-    "overYearShare": 0.084
+    "asOf": "2026 Q3",
+    "open": 485,
+    "overYear": 47,
+    "overYearShare": 0.097
    }
   },
   "Northumbria and North Durham": {
    "region": "North East",
    "childArrangements": {
     "weeks": 30.1,
-    "within26": 0.5,
-    "cases12m": 1183,
-    "medianLatest": 28.2,
+    "within26": 0.48,
+    "cases12m": 1228,
+    "medianLatest": 26.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.3,
-      "cases": 342
-     },
      {
       "q": "2022 Q4",
       "weeks": 41.2,
@@ -5827,8 +5822,8 @@
      },
      {
       "q": "2023 Q4",
-      "weeks": 31.1,
-      "cases": 307
+      "weeks": 31.0,
+      "cases": 308
      },
      {
       "q": "2024 Q1",
@@ -5868,7 +5863,7 @@
      {
       "q": "2025 Q4",
       "weeks": 27.3,
-      "cases": 259
+      "cases": 260
      },
      {
       "q": "2026 Q1",
@@ -5878,22 +5873,22 @@
      {
       "q": "2026 Q2",
       "weeks": 31.1,
-      "cases": 298
+      "cases": 301
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.8,
+      "cases": 346
      }
     ],
-    "rank": 27
+    "rank": 26
    },
    "care": {
-    "weeks": 30.5,
-    "within26": 0.442,
-    "cases12m": 620,
-    "medianLatest": 29.7,
+    "weeks": 31.8,
+    "within26": 0.409,
+    "cases12m": 646,
+    "medianLatest": 29.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.2,
-      "cases": 162
-     },
      {
       "q": "2022 Q4",
       "weeks": 31.9,
@@ -5961,37 +5956,37 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 31.2,
-      "cases": 150
+      "weeks": 30.9,
+      "cases": 151
      },
      {
       "q": "2026 Q2",
-      "weeks": 32.9,
-      "cases": 155
+      "weeks": 33.0,
+      "cases": 160
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 34.6,
+      "cases": 180
      }
     ],
-    "rank": 30
+    "rank": 31
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1094,
-    "overYear": 120,
-    "overYearShare": 0.11
+    "asOf": "2026 Q3",
+    "open": 1038,
+    "overYear": 116,
+    "overYearShare": 0.112
    }
   },
   "Norwich": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 35.2,
-    "within26": 0.492,
-    "cases12m": 652,
-    "medianLatest": 32.1,
+    "weeks": 34.8,
+    "within26": 0.498,
+    "cases12m": 634,
+    "medianLatest": 27.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 45.5,
-      "cases": 175
-     },
      {
       "q": "2022 Q4",
       "weeks": 56.6,
@@ -6064,23 +6059,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 38.9,
-      "cases": 149
+      "weeks": 38.8,
+      "cases": 151
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.1,
+      "cases": 161
      }
     ],
-    "rank": 18
+    "rank": 17
    },
    "care": {
-    "weeks": 44.1,
-    "within26": 0.192,
-    "cases12m": 104,
-    "medianLatest": null,
+    "weeks": 43.1,
+    "within26": 0.216,
+    "cases12m": 111,
+    "medianLatest": 32.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 56.2,
-      "cases": 27
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.5,
@@ -6153,32 +6148,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 53.3,
+      "weeks": 55.7,
       "cases": 24
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 34.8,
+      "cases": 32
      }
     ],
     "rank": 8
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 712,
-    "overYear": 102,
-    "overYearShare": 0.143
+    "asOf": "2026 Q3",
+    "open": 770,
+    "overYear": 140,
+    "overYearShare": 0.182
    }
   },
   "Nottingham": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 36.9,
-    "within26": 0.457,
-    "cases12m": 1058,
-    "medianLatest": 25.6,
+    "weeks": 33.1,
+    "within26": 0.499,
+    "cases12m": 1077,
+    "medianLatest": 22.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 56.1,
-      "cases": 208
-     },
      {
       "q": "2022 Q4",
       "weeks": 53.7,
@@ -6251,23 +6246,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 28.9,
-      "cases": 263
+      "weeks": 29.1,
+      "cases": 268
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 28.1,
+      "cases": 278
      }
     ],
-    "rank": 15
+    "rank": 19
    },
    "care": {
-    "weeks": 29.2,
-    "within26": 0.489,
-    "cases12m": 221,
+    "weeks": 28.8,
+    "within26": 0.498,
+    "cases12m": 209,
     "medianLatest": 26.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 51.8,
-      "cases": 69
-     },
      {
       "q": "2022 Q4",
       "weeks": 60.5,
@@ -6342,30 +6337,30 @@
       "q": "2026 Q2",
       "weeks": 28.2,
       "cases": 49
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.6,
+      "cases": 53
      }
     ],
-    "rank": 33
+    "rank": 34
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 658,
-    "overYear": 56,
-    "overYearShare": 0.085
+    "asOf": "2026 Q3",
+    "open": 666,
+    "overYear": 70,
+    "overYearShare": 0.105
    }
   },
   "Peterborough and Cambridge": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 37.7,
-    "within26": 0.4,
-    "cases12m": 743,
-    "medianLatest": 31.1,
+    "weeks": 39.4,
+    "within26": 0.385,
+    "cases12m": 797,
+    "medianLatest": 31.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 39.2,
-      "cases": 233
-     },
      {
       "q": "2022 Q4",
       "weeks": 36.5,
@@ -6408,8 +6403,8 @@
      },
      {
       "q": "2024 Q4",
-      "weeks": 36.9,
-      "cases": 215
+      "weeks": 37.1,
+      "cases": 216
      },
      {
       "q": "2025 Q1",
@@ -6423,38 +6418,38 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 37.2,
-      "cases": 197
+      "weeks": 37.0,
+      "cases": 198
      },
      {
       "q": "2025 Q4",
       "weeks": 38.0,
-      "cases": 182
+      "cases": 186
      },
      {
       "q": "2026 Q1",
-      "weeks": 38.1,
-      "cases": 192
+      "weeks": 38.4,
+      "cases": 196
      },
      {
       "q": "2026 Q2",
-      "weeks": 37.6,
-      "cases": 172
+      "weeks": 38.4,
+      "cases": 181
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 42.2,
+      "cases": 234
      }
     ],
     "rank": 13
    },
    "care": {
-    "weeks": 39.1,
-    "within26": 0.374,
-    "cases12m": 203,
-    "medianLatest": 37.1,
+    "weeks": 38.9,
+    "within26": 0.366,
+    "cases12m": 202,
+    "medianLatest": 29.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 31.6,
-      "cases": 34
-     },
      {
       "q": "2022 Q4",
       "weeks": 31.5,
@@ -6527,32 +6522,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 37.1,
-      "cases": 54
+      "weeks": 36.7,
+      "cases": 55
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 34.4,
+      "cases": 47
      }
     ],
     "rank": 11
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 940,
-    "overYear": 179,
-    "overYearShare": 0.19
+    "asOf": "2026 Q3",
+    "open": 907,
+    "overYear": 176,
+    "overYearShare": 0.194
    }
   },
   "Portsmouth (Hampshire and IOW)": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 33.3,
-    "within26": 0.514,
-    "cases12m": 1922,
-    "medianLatest": 19.9,
+    "weeks": 29.4,
+    "within26": 0.589,
+    "cases12m": 1802,
+    "medianLatest": 20.8,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 37.8,
-      "cases": 305
-     },
      {
       "q": "2022 Q4",
       "weeks": 38.7,
@@ -6561,7 +6556,7 @@
      {
       "q": "2023 Q1",
       "weeks": 38.9,
-      "cases": 398
+      "cases": 397
      },
      {
       "q": "2023 Q2",
@@ -6620,28 +6615,28 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 29.3,
-      "cases": 406
+      "weeks": 29.7,
+      "cases": 407
      },
      {
       "q": "2026 Q2",
-      "weeks": 29.5,
-      "cases": 464
+      "weeks": 29.4,
+      "cases": 466
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 27.2,
+      "cases": 492
      }
     ],
-    "rank": 21
+    "rank": 28
    },
    "care": {
-    "weeks": 27.8,
+    "weeks": 28.5,
     "within26": 0.511,
-    "cases12m": 378,
-    "medianLatest": 27.6,
+    "cases12m": 356,
+    "medianLatest": 28.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 29.0,
-      "cases": 102
-     },
      {
       "q": "2022 Q4",
       "weeks": 28.0,
@@ -6709,37 +6704,37 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 29.1,
-      "cases": 90
+      "weeks": 28.9,
+      "cases": 91
      },
      {
       "q": "2026 Q2",
-      "weeks": 30.9,
-      "cases": 85
+      "weeks": 30.6,
+      "cases": 87
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.8,
+      "cases": 83
      }
     ],
-    "rank": 37
+    "rank": 35
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1093,
-    "overYear": 109,
-    "overYearShare": 0.1
+    "asOf": "2026 Q3",
+    "open": 1057,
+    "overYear": 146,
+    "overYearShare": 0.138
    }
   },
   "Reading": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 42.0,
-    "within26": 0.435,
-    "cases12m": 1028,
-    "medianLatest": 36.9,
+    "weeks": 42.7,
+    "within26": 0.403,
+    "cases12m": 941,
+    "medianLatest": 34.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 42.6,
-      "cases": 260
-     },
      {
       "q": "2022 Q4",
       "weeks": 47.4,
@@ -6812,23 +6807,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 47.2,
-      "cases": 192
+      "weeks": 47.5,
+      "cases": 196
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 39.1,
+      "cases": 242
      }
     ],
-    "rank": 10
+    "rank": 9
    },
    "care": {
-    "weeks": 40.0,
-    "within26": 0.277,
-    "cases12m": 318,
-    "medianLatest": 40.0,
+    "weeks": 40.8,
+    "within26": 0.284,
+    "cases12m": 341,
+    "medianLatest": 36.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 41.5,
-      "cases": 66
-     },
      {
       "q": "2022 Q4",
       "weeks": 53.7,
@@ -6891,8 +6886,8 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 41.3,
-      "cases": 81
+      "weeks": 41.4,
+      "cases": 82
      },
      {
       "q": "2026 Q1",
@@ -6901,32 +6896,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 42.0,
-      "cases": 85
+      "weeks": 42.3,
+      "cases": 86
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 41.6,
+      "cases": 94
      }
     ],
     "rank": 10
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1384,
-    "overYear": 226,
-    "overYearShare": 0.163
+    "asOf": "2026 Q3",
+    "open": 1486,
+    "overYear": 259,
+    "overYearShare": 0.174
    }
   },
   "Royal Courts of Justice": {
    "region": "London",
    "childArrangements": {
-    "weeks": 31.1,
-    "within26": 0.395,
-    "cases12m": 365,
-    "medianLatest": 26.3,
+    "weeks": 31.4,
+    "within26": 0.405,
+    "cases12m": 378,
+    "medianLatest": 23.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 26.7,
-      "cases": 37
-     },
      {
       "q": "2022 Q4",
       "weeks": 27.9,
@@ -6944,8 +6939,8 @@
      },
      {
       "q": "2023 Q3",
-      "weeks": 28.9,
-      "cases": 73
+      "weeks": 29.0,
+      "cases": 72
      },
      {
       "q": "2023 Q4",
@@ -6999,33 +6994,33 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 32.2,
-      "cases": 80
+      "weeks": 32.1,
+      "cases": 81
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 27.2,
+      "cases": 88
      }
     ],
-    "rank": 25
+    "rank": 24
    },
    "care": null,
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1718,
-    "overYear": 746,
-    "overYearShare": 0.434
+    "asOf": "2026 Q3",
+    "open": 1912,
+    "overYear": 958,
+    "overYearShare": 0.501
    }
   },
   "South East Wales": {
    "region": "Wales",
    "childArrangements": {
-    "weeks": 13.2,
-    "within26": 0.923,
-    "cases12m": 1474,
-    "medianLatest": 10.0,
+    "weeks": 13.6,
+    "within26": 0.913,
+    "cases12m": 1521,
+    "medianLatest": 10.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 40.2,
-      "cases": 377
-     },
      {
       "q": "2022 Q4",
       "weeks": 40.8,
@@ -7099,22 +7094,22 @@
      {
       "q": "2026 Q2",
       "weeks": 13.7,
-      "cases": 416
+      "cases": 417
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 14.1,
+      "cases": 403
      }
     ],
-    "rank": 43
+    "rank": 42
    },
    "care": {
-    "weeks": 27.9,
-    "within26": 0.583,
-    "cases12m": 381,
-    "medianLatest": 25.1,
+    "weeks": 27.4,
+    "within26": 0.556,
+    "cases12m": 403,
+    "medianLatest": 26.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 28.5,
-      "cases": 75
-     },
      {
       "q": "2022 Q4",
       "weeks": 32.1,
@@ -7188,31 +7183,31 @@
      {
       "q": "2026 Q2",
       "weeks": 26.8,
-      "cases": 90
+      "cases": 91
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 27.8,
+      "cases": 100
      }
     ],
-    "rank": 36
+    "rank": 38
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 518,
-    "overYear": 19,
-    "overYearShare": 0.037
+    "asOf": "2026 Q3",
+    "open": 555,
+    "overYear": 15,
+    "overYearShare": 0.027
    }
   },
   "South Yorkshire": {
    "region": "North East",
    "childArrangements": {
-    "weeks": 23.0,
-    "within26": 0.663,
-    "cases12m": 1243,
-    "medianLatest": 19.7,
+    "weeks": 21.8,
+    "within26": 0.673,
+    "cases12m": 1277,
+    "medianLatest": 11.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 34.1,
-      "cases": 302
-     },
      {
       "q": "2022 Q4",
       "weeks": 42.5,
@@ -7287,21 +7282,21 @@
       "q": "2026 Q2",
       "weeks": 23.4,
       "cases": 325
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 17.6,
+      "cases": 349
      }
     ],
-    "rank": 36
+    "rank": 37
    },
    "care": {
-    "weeks": 37.1,
-    "within26": 0.354,
-    "cases12m": 387,
-    "medianLatest": 31.9,
+    "weeks": 37.2,
+    "within26": 0.336,
+    "cases12m": 390,
+    "medianLatest": 33.2,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 45.1,
-      "cases": 105
-     },
      {
       "q": "2022 Q4",
       "weeks": 48.7,
@@ -7374,32 +7369,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 35.8,
+      "weeks": 36.4,
       "cases": 79
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 36.1,
+      "cases": 102
      }
     ],
-    "rank": 15
+    "rank": 14
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 567,
-    "overYear": 33,
-    "overYearShare": 0.058
+    "asOf": "2026 Q3",
+    "open": 537,
+    "overYear": 32,
+    "overYearShare": 0.06
    }
   },
   "Stoke on Trent": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 24.8,
-    "within26": 0.653,
-    "cases12m": 922,
-    "medianLatest": 16.9,
+    "weeks": 25.4,
+    "within26": 0.651,
+    "cases12m": 946,
+    "medianLatest": 20.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 56.4,
-      "cases": 221
-     },
      {
       "q": "2022 Q4",
       "weeks": 56.4,
@@ -7452,13 +7447,13 @@
      },
      {
       "q": "2025 Q2",
-      "weeks": 28.6,
-      "cases": 213
+      "weeks": 28.8,
+      "cases": 215
      },
      {
       "q": "2025 Q3",
-      "weeks": 24.7,
-      "cases": 214
+      "weeks": 24.8,
+      "cases": 216
      },
      {
       "q": "2025 Q4",
@@ -7472,23 +7467,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 22.2,
-      "cases": 280
+      "weeks": 22.3,
+      "cases": 281
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 27.0,
+      "cases": 237
      }
     ],
-    "rank": 33
+    "rank": 32
    },
    "care": {
-    "weeks": 32.6,
-    "within26": 0.468,
-    "cases12m": 282,
-    "medianLatest": 29.0,
+    "weeks": 33.5,
+    "within26": 0.451,
+    "cases12m": 288,
+    "medianLatest": 29.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 47.8,
-      "cases": 87
-     },
      {
       "q": "2022 Q4",
       "weeks": 47.5,
@@ -7561,32 +7556,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 35.2,
-      "cases": 76
+      "weeks": 34.7,
+      "cases": 78
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.6,
+      "cases": 66
      }
     ],
-    "rank": 27
+    "rank": 24
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 507,
-    "overYear": 57,
-    "overYearShare": 0.112
+    "asOf": "2026 Q3",
+    "open": 547,
+    "overYear": 60,
+    "overYearShare": 0.11
    }
   },
   "Surrey and Sussex": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 51.9,
-    "within26": 0.274,
-    "cases12m": 1454,
-    "medianLatest": 42.0,
+    "weeks": 49.9,
+    "within26": 0.291,
+    "cases12m": 1520,
+    "medianLatest": 36.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 45.9,
-      "cases": 334
-     },
      {
       "q": "2022 Q4",
       "weeks": 53.6,
@@ -7644,8 +7639,8 @@
      },
      {
       "q": "2025 Q3",
-      "weeks": 51.9,
-      "cases": 352
+      "weeks": 51.8,
+      "cases": 353
      },
      {
       "q": "2025 Q4",
@@ -7654,28 +7649,28 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 51.3,
-      "cases": 376
+      "weeks": 51.4,
+      "cases": 380
      },
      {
       "q": "2026 Q2",
       "weeks": 50.9,
-      "cases": 352
+      "cases": 358
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 44.2,
+      "cases": 408
      }
     ],
-    "rank": 3
+    "rank": 5
    },
    "care": {
-    "weeks": 37.1,
-    "within26": 0.336,
-    "cases12m": 381,
-    "medianLatest": 35.3,
+    "weeks": 37.0,
+    "within26": 0.35,
+    "cases12m": 400,
+    "medianLatest": 30.2,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 57.9,
-      "cases": 110
-     },
      {
       "q": "2022 Q4",
       "weeks": 51.1,
@@ -7748,32 +7743,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 41.1,
-      "cases": 91
+      "weeks": 40.7,
+      "cases": 93
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.7,
+      "cases": 108
      }
     ],
     "rank": 16
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 2500,
-    "overYear": 482,
-    "overYearShare": 0.193
+    "asOf": "2026 Q3",
+    "open": 2599,
+    "overYear": 575,
+    "overYearShare": 0.221
    }
   },
   "Swansea": {
    "region": "Wales",
    "childArrangements": {
-    "weeks": 14.3,
-    "within26": 0.889,
-    "cases12m": 1351,
-    "medianLatest": 10.6,
+    "weeks": 13.5,
+    "within26": 0.914,
+    "cases12m": 1283,
+    "medianLatest": 11.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.9,
-      "cases": 327
-     },
      {
       "q": "2022 Q4",
       "weeks": 32.5,
@@ -7827,7 +7822,7 @@
      {
       "q": "2025 Q2",
       "weeks": 15.5,
-      "cases": 327
+      "cases": 328
      },
      {
       "q": "2025 Q3",
@@ -7842,27 +7837,27 @@
      {
       "q": "2026 Q1",
       "weeks": 14.2,
-      "cases": 337
+      "cases": 338
      },
      {
       "q": "2026 Q2",
-      "weeks": 13.1,
-      "cases": 284
+      "weeks": 13.0,
+      "cases": 286
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 13.7,
+      "cases": 306
      }
     ],
-    "rank": 42
+    "rank": 43
    },
    "care": {
-    "weeks": 25.2,
-    "within26": 0.662,
-    "cases12m": 198,
-    "medianLatest": 23.7,
+    "weeks": 25.3,
+    "within26": 0.672,
+    "cases12m": 189,
+    "medianLatest": 22.0,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.6,
-      "cases": 50
-     },
      {
       "q": "2022 Q4",
       "weeks": 31.4,
@@ -7937,30 +7932,30 @@
       "q": "2026 Q2",
       "weeks": 24.7,
       "cases": 48
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 23.9,
+      "cases": 48
      }
     ],
     "rank": 40
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 410,
-    "overYear": 15,
-    "overYearShare": 0.037
+    "asOf": "2026 Q3",
+    "open": 465,
+    "overYear": 20,
+    "overYearShare": 0.043
    }
   },
   "Swindon": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 32.0,
-    "within26": 0.561,
-    "cases12m": 437,
-    "medianLatest": 30.5,
+    "weeks": 31.7,
+    "within26": 0.518,
+    "cases12m": 502,
+    "medianLatest": 29.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 33.4,
-      "cases": 166
-     },
      {
       "q": "2022 Q4",
       "weeks": 35.7,
@@ -8023,33 +8018,33 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 31.2,
-      "cases": 106
+      "weeks": 30.9,
+      "cases": 107
      },
      {
       "q": "2026 Q1",
-      "weeks": 30.0,
-      "cases": 102
+      "weeks": 29.7,
+      "cases": 104
      },
      {
       "q": "2026 Q2",
-      "weeks": 38.1,
-      "cases": 74
+      "weeks": 36.1,
+      "cases": 87
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 31.4,
+      "cases": 204
      }
     ],
-    "rank": 24
+    "rank": 22
    },
    "care": {
-    "weeks": 30.2,
-    "within26": 0.427,
-    "cases12m": 117,
-    "medianLatest": null,
+    "weeks": 32.2,
+    "within26": 0.407,
+    "cases12m": 118,
+    "medianLatest": 32.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 32.7,
-      "cases": 30
-     },
      {
       "q": "2022 Q4",
       "weeks": 29.6,
@@ -8122,32 +8117,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 30.3,
-      "cases": 22
+      "weeks": 30.2,
+      "cases": 24
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 35.8,
+      "cases": 31
      }
     ],
-    "rank": 31
+    "rank": 29
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 487,
-    "overYear": 55,
-    "overYearShare": 0.113
+    "asOf": "2026 Q3",
+    "open": 396,
+    "overYear": 58,
+    "overYearShare": 0.146
    }
   },
   "Taunton": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 42.8,
-    "within26": 0.437,
-    "cases12m": 350,
-    "medianLatest": 32.0,
+    "weeks": 41.6,
+    "within26": 0.452,
+    "cases12m": 354,
+    "medianLatest": 32.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 43.2,
-      "cases": 91
-     },
      {
       "q": "2022 Q4",
       "weeks": 42.7,
@@ -8220,23 +8215,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 43.5,
-      "cases": 90
+      "weeks": 42.8,
+      "cases": 93
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 42.7,
+      "cases": 94
      }
     ],
-    "rank": 9
+    "rank": 10
    },
    "care": {
-    "weeks": 35.1,
-    "within26": 0.4,
-    "cases12m": 130,
-    "medianLatest": 33.9,
+    "weeks": 36.8,
+    "within26": 0.371,
+    "cases12m": 143,
+    "medianLatest": 32.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.5,
-      "cases": 26
-     },
      {
       "q": "2022 Q4",
       "weeks": 38.9,
@@ -8309,32 +8304,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 39.0,
-      "cases": 35
+      "weeks": 38.5,
+      "cases": 36
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 38.3,
+      "cases": 42
      }
     ],
-    "rank": 22
+    "rank": 18
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 376,
-    "overYear": 70,
-    "overYearShare": 0.186
+    "asOf": "2026 Q3",
+    "open": 383,
+    "overYear": 84,
+    "overYearShare": 0.219
    }
   },
   "Truro": {
    "region": "South West",
    "childArrangements": {
-    "weeks": 37.7,
-    "within26": 0.458,
-    "cases12m": 493,
-    "medianLatest": 30.6,
+    "weeks": 35.5,
+    "within26": 0.487,
+    "cases12m": 522,
+    "medianLatest": 24.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 43.0,
-      "cases": 134
-     },
      {
       "q": "2022 Q4",
       "weeks": 39.4,
@@ -8408,22 +8403,22 @@
      {
       "q": "2026 Q2",
       "weeks": 36.3,
-      "cases": 114
+      "cases": 119
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 32.9,
+      "cases": 139
      }
     ],
-    "rank": 14
+    "rank": 15
    },
    "care": {
-    "weeks": 33.2,
-    "within26": 0.424,
-    "cases12m": 92,
+    "weeks": 32.5,
+    "within26": 0.422,
+    "cases12m": 90,
     "medianLatest": null,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 31.1,
-      "cases": 29
-     },
      {
       "q": "2022 Q4",
       "weeks": 25.5,
@@ -8498,30 +8493,30 @@
       "q": "2026 Q2",
       "weeks": 35.3,
       "cases": 21
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 33.6,
+      "cases": 25
      }
     ],
-    "rank": 25
+    "rank": 28
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 395,
-    "overYear": 83,
-    "overYearShare": 0.21
+    "asOf": "2026 Q3",
+    "open": 392,
+    "overYear": 84,
+    "overYearShare": 0.214
    }
   },
   "Watford": {
    "region": "South East",
    "childArrangements": {
-    "weeks": 50.2,
-    "within26": 0.265,
-    "cases12m": 631,
-    "medianLatest": 37.5,
+    "weeks": 49.1,
+    "within26": 0.248,
+    "cases12m": 653,
+    "medianLatest": 37.6,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 47.7,
-      "cases": 191
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.2,
@@ -8584,33 +8579,33 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 51.0,
-      "cases": 161
+      "weeks": 50.7,
+      "cases": 162
      },
      {
       "q": "2026 Q1",
-      "weeks": 52.3,
-      "cases": 159
+      "weeks": 52.0,
+      "cases": 160
      },
      {
       "q": "2026 Q2",
-      "weeks": 49.0,
-      "cases": 136
+      "weeks": 48.0,
+      "cases": 153
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 46.0,
+      "cases": 178
      }
     ],
     "rank": 6
    },
    "care": {
-    "weeks": 35.7,
-    "within26": 0.336,
-    "cases12m": 131,
-    "medianLatest": 33.7,
+    "weeks": 34.7,
+    "within26": 0.353,
+    "cases12m": 139,
+    "medianLatest": 33.3,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.2,
-      "cases": 36
-     },
      {
       "q": "2022 Q4",
       "weeks": 52.1,
@@ -8683,32 +8678,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 33.1,
-      "cases": 35
+      "weeks": 33.2,
+      "cases": 36
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 38.3,
+      "cases": 34
      }
     ],
-    "rank": 19
+    "rank": 21
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1039,
-    "overYear": 248,
-    "overYearShare": 0.239
+    "asOf": "2026 Q3",
+    "open": 1008,
+    "overYear": 221,
+    "overYearShare": 0.219
    }
   },
   "West London": {
    "region": "London",
    "childArrangements": {
-    "weeks": 56.6,
-    "within26": 0.313,
-    "cases12m": 2135,
-    "medianLatest": 39.1,
+    "weeks": 55.2,
+    "within26": 0.325,
+    "cases12m": 2122,
+    "medianLatest": 42.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 55.2,
-      "cases": 296
-     },
      {
       "q": "2022 Q4",
       "weeks": 58.2,
@@ -8781,23 +8776,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 53.9,
-      "cases": 517
+      "weeks": 53.2,
+      "cases": 528
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 54.2,
+      "cases": 576
      }
     ],
     "rank": 2
    },
    "care": {
-    "weeks": 45.0,
-    "within26": 0.207,
-    "cases12m": 460,
-    "medianLatest": 40.6,
+    "weeks": 43.6,
+    "within26": 0.202,
+    "cases12m": 465,
+    "medianLatest": 39.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 48.8,
-      "cases": 100
-     },
      {
       "q": "2022 Q4",
       "weeks": 49.9,
@@ -8810,8 +8805,8 @@
      },
      {
       "q": "2023 Q2",
-      "weeks": 50.8,
-      "cases": 126
+      "weeks": 51.2,
+      "cases": 127
      },
      {
       "q": "2023 Q3",
@@ -8860,8 +8855,8 @@
      },
      {
       "q": "2025 Q4",
-      "weeks": 44.9,
-      "cases": 118
+      "weeks": 44.5,
+      "cases": 117
      },
      {
       "q": "2026 Q1",
@@ -8870,32 +8865,32 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 43.9,
-      "cases": 109
+      "weeks": 44.0,
+      "cases": 110
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 43.7,
+      "cases": 115
      }
     ],
     "rank": 7
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 2356,
-    "overYear": 665,
-    "overYearShare": 0.282
+    "asOf": "2026 Q3",
+    "open": 2323,
+    "overYear": 683,
+    "overYearShare": 0.294
    }
   },
   "West Yorkshire": {
    "region": "North East",
    "childArrangements": {
-    "weeks": 21.2,
-    "within26": 0.749,
-    "cases12m": 2290,
-    "medianLatest": 15.1,
+    "weeks": 20.6,
+    "within26": 0.771,
+    "cases12m": 2253,
+    "medianLatest": 15.7,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 38.7,
-      "cases": 476
-     },
      {
       "q": "2022 Q4",
       "weeks": 39.8,
@@ -8939,7 +8934,7 @@
      {
       "q": "2024 Q4",
       "weeks": 32.4,
-      "cases": 510
+      "cases": 509
      },
      {
       "q": "2025 Q1",
@@ -8969,22 +8964,22 @@
      {
       "q": "2026 Q2",
       "weeks": 20.1,
-      "cases": 599
+      "cases": 603
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 19.7,
+      "cases": 533
      }
     ],
     "rank": 40
    },
    "care": {
-    "weeks": 28.1,
-    "within26": 0.548,
-    "cases12m": 593,
-    "medianLatest": 25.9,
+    "weeks": 28.5,
+    "within26": 0.54,
+    "cases12m": 559,
+    "medianLatest": 25.5,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 36.9,
-      "cases": 139
-     },
      {
       "q": "2022 Q4",
       "weeks": 37.4,
@@ -9059,30 +9054,30 @@
       "q": "2026 Q2",
       "weeks": 29.0,
       "cases": 148
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.1,
+      "cases": 130
      }
     ],
-    "rank": 35
+    "rank": 36
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 1075,
-    "overYear": 50,
-    "overYearShare": 0.047
+    "asOf": "2026 Q3",
+    "open": 1152,
+    "overYear": 60,
+    "overYearShare": 0.052
    }
   },
   "Wolverhampton": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 27.3,
-    "within26": 0.595,
-    "cases12m": 1787,
-    "medianLatest": 18.3,
+    "weeks": 25.4,
+    "within26": 0.639,
+    "cases12m": 1781,
+    "medianLatest": 18.9,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 47.3,
-      "cases": 356
-     },
      {
       "q": "2022 Q4",
       "weeks": 44.6,
@@ -9141,12 +9136,12 @@
      {
       "q": "2025 Q3",
       "weeks": 32.2,
-      "cases": 452
+      "cases": 453
      },
      {
       "q": "2025 Q4",
-      "weeks": 27.9,
-      "cases": 392
+      "weeks": 27.8,
+      "cases": 394
      },
      {
       "q": "2026 Q1",
@@ -9155,23 +9150,23 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 24.0,
-      "cases": 511
+      "weeks": 23.9,
+      "cases": 515
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 25.0,
+      "cases": 440
      }
     ],
-    "rank": 31
+    "rank": 33
    },
    "care": {
-    "weeks": 33.3,
-    "within26": 0.479,
+    "weeks": 31.9,
+    "within26": 0.472,
     "cases12m": 434,
-    "medianLatest": 27.4,
+    "medianLatest": 27.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 50.7,
-      "cases": 97
-     },
      {
       "q": "2022 Q4",
       "weeks": 49.6,
@@ -9239,37 +9234,37 @@
      },
      {
       "q": "2026 Q1",
-      "weeks": 31.9,
-      "cases": 98
+      "weeks": 31.6,
+      "cases": 99
      },
      {
       "q": "2026 Q2",
       "weeks": 34.4,
       "cases": 113
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 29.4,
+      "cases": 118
      }
     ],
-    "rank": 24
+    "rank": 30
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 944,
-    "overYear": 70,
-    "overYearShare": 0.074
+    "asOf": "2026 Q3",
+    "open": 1012,
+    "overYear": 95,
+    "overYearShare": 0.094
    }
   },
   "Worcester": {
    "region": "Midlands",
    "childArrangements": {
-    "weeks": 23.2,
-    "within26": 0.686,
-    "cases12m": 738,
-    "medianLatest": 14.2,
+    "weeks": 21.7,
+    "within26": 0.713,
+    "cases12m": 746,
+    "medianLatest": 14.1,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 37.3,
-      "cases": 150
-     },
      {
       "q": "2022 Q4",
       "weeks": 34.1,
@@ -9344,21 +9339,21 @@
       "q": "2026 Q2",
       "weeks": 20.0,
       "cases": 208
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 18.5,
+      "cases": 165
      }
     ],
-    "rank": 35
+    "rank": 38
    },
    "care": {
-    "weeks": 24.1,
-    "within26": 0.679,
-    "cases12m": 193,
-    "medianLatest": 24.4,
+    "weeks": 24.0,
+    "within26": 0.68,
+    "cases12m": 178,
+    "medianLatest": 20.4,
     "series": [
-     {
-      "q": "2022 Q3",
-      "weeks": 19.9,
-      "cases": 54
-     },
      {
       "q": "2022 Q4",
       "weeks": 23.0,
@@ -9431,17 +9426,22 @@
      },
      {
       "q": "2026 Q2",
-      "weeks": 25.2,
-      "cases": 47
+      "weeks": 25.5,
+      "cases": 46
+     },
+     {
+      "q": "2026 Q3",
+      "weeks": 22.2,
+      "cases": 41
      }
     ],
     "rank": 41
    },
    "openChildArrangements": {
-    "asOf": "2026 Q2",
-    "open": 291,
-    "overYear": 14,
-    "overYearShare": 0.048
+    "asOf": "2026 Q3",
+    "open": 324,
+    "overYear": 23,
+    "overYearShare": 0.071
    }
   }
  },

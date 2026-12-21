@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T06:31:21Z",
+ "generated": "2026-12-21T16:28:23Z",
  "source": {
   "release": "criminal-court-statistics-quarterly-july-to-september-2026",
   "url": "https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-july-to-september-2026",
@@ -3618,7 +3618,12 @@
      "number": "0300 332 1156"
     }
    ],
-   "emails": [],
+   "emails": [
+    {
+     "label": "Enquiries",
+     "address": "Enquiries.Cardiff.Crowncourt@justice.gov.uk"
+    }
+   ],
    "openingTimes": [
     {
      "label": "Court open",
@@ -6423,7 +6428,12 @@
      "number": "0870 739 5977"
     }
    ],
-   "emails": [],
+   "emails": [
+    {
+     "label": "Crown Court enquiries",
+     "address": "durhamcrown@justice.gov.uk"
+    }
+   ],
    "openingTimes": [
     {
      "label": "Crown Court open",
@@ -7947,7 +7957,12 @@
      "number": "01483 468500"
     }
    ],
-   "emails": [],
+   "emails": [
+    {
+     "label": "Crown Court enquiries",
+     "address": "listing.guildford.crowncourt@justice.gov.uk"
+    }
+   ],
    "openingTimes": [
     {
      "label": "Crown Court open",
@@ -10168,7 +10183,12 @@
      "number": "0870 324 0150"
     }
    ],
-   "emails": [],
+   "emails": [
+    {
+     "label": "Enquiries",
+     "address": "isleworthcrowncourt@justice.gov.uk"
+    }
+   ],
    "openingTimes": [
     {
      "label": "Court open",
@@ -16282,12 +16302,16 @@
    ],
    "emails": [
     {
+     "label": "Adoption",
+     "address": "OxfordAdoption@justice.gov.uk"
+    },
+    {
      "label": "Financial remedy during divorce",
      "address": "frcthamesvalley@justice.gov.uk"
     },
     {
      "label": "Family public law",
-     "address": "contactfpl@justice.gov.uk"
+     "address": "Oxford_Public_Law@justice.gov.uk"
     },
     {
      "label": "Social Security and Child Support benefit appeals enquiries",
@@ -16299,7 +16323,7 @@
     },
     {
      "label": "Family court enquiries",
-     "address": "family.oxford.countycourt@justice.gov.uk"
+     "address": "tvfamilyenquiries@justice.gov.uk"
     },
     {
      "label": "Enforcement enquiries",
@@ -18936,6 +18960,22 @@
    "phones": [
     {
      "label": "Crown Court enquiries",
+     "number": "01743 260820"
+    },
+    {
+     "label": "Witness Service",
+     "number": "0300 332 1330"
+    },
+    {
+     "label": "Social Security and Child Support Tribunal enquiries",
+     "number": "0300 123 1142"
+    },
+    {
+     "label": "Court lists",
+     "number": "01743 260820"
+    },
+    {
+     "label": "Jury service",
      "number": "01743 260820"
     },
     {
