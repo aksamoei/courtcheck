@@ -31,7 +31,7 @@ CJS_RELEASE = "criminal-justice-statistics-quarterly-june-2026"
 # Civil justice statistics quarterly: county court timeliness and workload per hearing centre.
 CIVIL_RELEASE = "civil-justice-statistics-quarterly-july-to-september-2026"
 # Family court statistics quarterly: child arrangements and care case durations per DFJ area.
-FAMILY_RELEASE = "family-court-statistics-quarterly-april-to-june-2026"
+FAMILY_RELEASE = "family-court-statistics-quarterly-july-to-september-2026"
 # "April to June 2026": in the attachment title
 FAMILY_PERIOD = " ".join(w if w == "to" else w.capitalize() for w in FAMILY_RELEASE.split("-quarterly-")[1].split("-"))
 CJS_PERIOD = " ".join(w.capitalize() for w in CJS_RELEASE.split("-")[-2:])  # "June 2026": in the file titles

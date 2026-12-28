@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T09:24:57Z",
+ "generated": "2026-12-28T17:24:43Z",
  "source": {
   "release": "civil-justice-statistics-quarterly-july-to-september-2026",
   "url": "https://www.gov.uk/government/statistics/civil-justice-statistics-quarterly-july-to-september-2026",
@@ -3686,7 +3686,11 @@
    "lon": -1.895651,
    "phones": [
     {
-     "label": "High Court appointments",
+     "label": "Administrative Court enquiries",
+     "number": "0121 250 6733"
+    },
+    {
+     "label": "High Court enquiries",
      "number": "0121 681 3033"
     },
     {
@@ -3698,8 +3702,8 @@
      "number": "0300 123 5577"
     },
     {
-     "label": "Administrative Court enquiries",
-     "number": "0121 250 6733"
+     "label": "High Court appeals",
+     "number": "0121 681 3147"
     },
     {
      "label": "Family court enquiries",
@@ -3756,6 +3760,10 @@
    ],
    "emails": [
     {
+     "label": "Administrative Court enquiries",
+     "address": "administrativecourtoffice.birmingham@justice.gov.uk"
+    },
+    {
      "label": "Support Through Court",
      "address": "birmingham@supportthroughcourt.org"
     },
@@ -3766,10 +3774,6 @@
     {
      "label": "Debt respite scheme enquiries",
      "address": "birmingham.breathingspace@justice.gov.uk"
-    },
-    {
-     "label": "Administrative Court enquiries",
-     "address": "administrativecourtoffice.birmingham@justice.gov.uk"
     },
     {
      "label": "High Court appeals",
@@ -6755,6 +6759,10 @@
    "lon": -2.590512,
    "phones": [
     {
+     "label": "Employment Tribunal enquiries",
+     "number": "0300 323 0196"
+    },
+    {
      "label": "Business and Property Division enquiries",
      "number": "0117 366 4860"
     },
@@ -6781,13 +6789,13 @@
     {
      "label": "Payments",
      "number": "0117 366 4840"
-    },
-    {
-     "label": "Employment Tribunal enquiries",
-     "number": "0300 323 0196"
     }
    ],
    "emails": [
+    {
+     "label": "Employment Tribunal enquiries",
+     "address": "bristolet@Justice.gov.uk"
+    },
     {
      "label": "Business and Property Division enquiries",
      "address": "bristolspecialist@justice.gov.uk"
@@ -28473,12 +28481,16 @@
    ],
    "emails": [
     {
+     "label": "Adoption",
+     "address": "OxfordAdoption@justice.gov.uk"
+    },
+    {
      "label": "Financial remedy during divorce",
      "address": "frcthamesvalley@justice.gov.uk"
     },
     {
      "label": "Family public law",
-     "address": "contactfpl@justice.gov.uk"
+     "address": "Oxford_Public_Law@justice.gov.uk"
     },
     {
      "label": "Social Security and Child Support benefit appeals enquiries",
@@ -28490,7 +28502,7 @@
     },
     {
      "label": "Family court enquiries",
-     "address": "family.oxford.countycourt@justice.gov.uk"
+     "address": "tvfamilyenquiries@justice.gov.uk"
     },
     {
      "label": "Enforcement enquiries",
@@ -30772,7 +30784,20 @@
      "number": "0870 324 0329"
     }
    ],
-   "emails": [],
+   "emails": [
+    {
+     "label": "Family court enquiries",
+     "address": "tvfamilyenquiries@justice.gov.uk"
+    },
+    {
+     "label": "Family public law",
+     "address": "reading_public_law@justice.gov.uk"
+    },
+    {
+     "label": "Adoption",
+     "address": "ReadingAdoption@justice.gov.uk"
+    }
+   ],
    "openingTimes": [
     {
      "label": "Telephone enquiries answered",
@@ -33101,6 +33126,10 @@
     }
    ],
    "emails": [
+    {
+     "label": "Family court enquiries",
+     "address": "tvfamilyenquiries@justice.gov.uk"
+    },
     {
      "label": "Administration",
      "address": "enquiries.reading.countycourt@justice.gov.uk"

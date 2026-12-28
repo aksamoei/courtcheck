@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T06:32:06Z",
+ "generated": "2026-12-28T17:24:25Z",
  "source": {
   "release": "criminal-court-statistics-quarterly-july-to-september-2026",
   "url": "https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-july-to-september-2026",
@@ -25337,7 +25337,6 @@
    "otherTypes": [],
    "address": {
     "lines": [
-     "Nottingham Magistrates' Court and Family Court",
      "Bishopgate"
     ],
     "town": "Norwich",
@@ -27687,6 +27686,14 @@
      "number": "0300 123 9252"
     },
     {
+     "label": "Magistrates' court enquiries",
+     "number": "0330 808 4407"
+    },
+    {
+     "label": "Single Justice Procedures enquiries",
+     "number": "0300 303 0656"
+    },
+    {
      "label": "Fax",
      "number": "01264 347922"
     }
@@ -27699,6 +27706,10 @@
     {
      "label": "Family court enquiries",
      "address": "family.chelmsford.countycourt@justice.gov.uk"
+    },
+    {
+     "label": "Single Justice Procedures enquiries",
+     "address": "sjs@justice.gov.uk"
     }
    ],
    "openingTimes": [
